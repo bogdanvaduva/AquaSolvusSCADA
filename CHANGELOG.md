@@ -187,6 +187,15 @@ ODBC, WebSockets, widgets). The README shows how to run the bSCADA image instead
 Stored names (PostgreSQL database/user/schema `fuxa` of the examples, tables, `FUXA_*` variables, files) are
 unchanged. `client/test/brand.test.cjs` checks the compose image and the install pages.
 
+Merged with upstream FUXA (2026-12-20): **writing a Bool tag through the S7 nodes7 driver could silently write
+FALSE** (#2805) — a value like `1` or `'1'` reached nodes7 as a number, and its bit writer sets the bit only for a
+strict `true`, so the tag was written as 0. Both S7 drivers now share one value-to-boolean conversion
+(`s7/boolean.js`): `true`, `1`, `'1'`, `'on'` write true and `false`, `0`, `'0'`, `'off'` write false, whichever
+driver the device uses. Also merged: **an MQTT device no longer hangs when the broker closes the socket before the
+connect completes** (#2809) (the pending connect is rejected and a new one can start), and the deprecated `Buffer`
+constructor is gone from the Modbus and S7 datatypes (#2806). Upstream's production build commit was not applied:
+the client build of this fork is committed by its own Build commit.
+
 Merged with upstream FUXA (2026-12-17): **several map cards open at once** — each marker's card stays open beside the
 others and a click brings it to the front; a card's placeholder binding is saved (the location dialog got the
 devices as a list) and the dialog is wider. In this fork a card is kept per point, so each marker of a dynamic
