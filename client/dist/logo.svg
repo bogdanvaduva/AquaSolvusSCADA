@@ -1,70 +1,82 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="AquaSolvusSCADA icon">
   <defs>
-    
-    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#f8d264" />
-      <stop offset="50%" stop-color="#e5aa2b" />
-      <stop offset="100%" stop-color="#c68616" />
+    <linearGradient id="oceanGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B4F6C" />
+      <stop offset="100%" stop-color="#102A43" />
     </linearGradient>
-
-    
-    <linearGradient id="blueGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#3b82f6" />
-      <stop offset="50%" stop-color="#1d56b8" />
-      <stop offset="100%" stop-color="#133d8a" />
+    <linearGradient id="cyanGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00B4D8" />
+      <stop offset="100%" stop-color="#0096C7" />
     </linearGradient>
-
-    
-    <clipPath id="squareClip">
-      <rect x="33" y="33" width="134" height="134" rx="8" />
-    </clipPath>
+    <linearGradient id="waveDarkGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B4F6C" />
+      <stop offset="100%" stop-color="#102A43" />
+    </linearGradient>
   </defs>
 
   
-  <circle cx="100" cy="100" r="96" fill="url(#goldGrad)" stroke="#b37712" stroke-width="2" />
-  <circle cx="100" cy="100" r="85" fill="none" stroke="#fce293" stroke-width="1.5" opacity="0.7" />
-  <circle cx="100" cy="100" r="83" fill="none" stroke="#9e660c" stroke-width="1.5" opacity="0.6" />
-
-  
-  <rect x="33" y="33" width="134" height="134" rx="8" fill="url(#blueGrad)" stroke="#103170" stroke-width="1.5" />
-
-  
-  <g clip-path="url(#squareClip)" stroke="#7dd3fc" stroke-width="1.5" fill="none" opacity="0.45">
-    
-    <line x1="100" y1="62" x2="100" y2="85" />
-    <circle cx="100" cy="60" r="2.5" fill="#7dd3fc" />
-
-    
-    <polyline points="68,144 82,144 90,134" />
-    <circle cx="66" cy="144" r="2.5" fill="#7dd3fc" />
-
-    <polyline points="132,144 118,144 110,134" />
-    <circle cx="134" cy="144" r="2.5" fill="#7dd3fc" />
-
-    
-    <polyline points="72,112 85,112 91,105" />
-    <polyline points="128,112 115,112 109,105" />
-    <polyline points="76,126 88,126" />
-    <polyline points="124,126 112,126" />
-    <polyline points="88,78 94,85 94,95" />
-    <polyline points="112,78 106,85 106,95" />
-
-    
-    <line x1="100" y1="45" x2="55" y2="145" stroke="#bae6fd" stroke-width="2" opacity="0.6" />
-    <line x1="100" y1="45" x2="145" y2="145" stroke="#bae6fd" stroke-width="2" opacity="0.6" />
-    <circle cx="138" cy="108" r="2" fill="#e0f2fe" opacity="0.9" />
+  <g stroke="#102A43" stroke-width="4" stroke-linejoin="round">
+    <polygon points="256,36 154,95 169,121 256,70" fill="url(#oceanGrad)" />
+    <polygon points="256,36 358,95 343,121 256,70" fill="url(#cyanGrad)" />
+    <polygon points="130,109 64,147 64,264 94,264 94,164 145,135" fill="url(#oceanGrad)" />
+    <polygon points="64,284 64,365 130,403 145,377 94,348 94,284" fill="url(#oceanGrad)" />
+    <polygon points="154,417 256,476 256,442 169,391" fill="url(#cyanGrad)" />
+    <polygon points="256,476 358,417 343,391 256,442" fill="url(#oceanGrad)" />
+    <polygon points="382,403 448,365 448,284 418,284 418,348 367,377" fill="url(#oceanGrad)" />
+    <polygon points="448,264 448,147 382,109 367,135 418,164 418,264" fill="url(#oceanGrad)" />
   </g>
 
   
-  <polyline points="75,120 92,120 96,110 101,130 106,116 109,120 125,120" fill="none" stroke="#7dd3fc" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
-
-  
-  <polygon points="100,26 42,155 158,155" fill="none" stroke="#dbeafe" stroke-width="15" stroke-linejoin="miter" stroke-miterlimit="10" />
-  <polygon points="100,26 42,155 158,155" fill="none" stroke="#090d16" stroke-width="11" stroke-linejoin="miter" stroke-miterlimit="10" />
-
-  
-  <g stroke="#dbeafe" stroke-width="3.5" stroke-linejoin="round">
-    <path d="M 65,52 H 78 V 95 A 31,31 0 1,1 65,120 Z M 78,120 A 18,18 0 1,0 114,120 A 18,18 0 1,0 78,120 Z" fill="#090d16" fill-rule="evenodd" />
+  <g fill="#102A43">
+    <circle cx="256" cy="36" r="10" />
+    <circle cx="448" cy="147" r="10" />
+    <circle cx="448" cy="365" r="10" />
+    <circle cx="256" cy="476" r="10" />
+    <circle cx="64" cy="365" r="10" />
+    <circle cx="64" cy="147" r="10" />
   </g>
-  <path d="M 65,52 H 78 V 95 A 31,31 0 1,1 65,120 Z M 78,120 A 18,18 0 1,0 114,120 A 18,18 0 1,0 78,120 Z" fill="#090d16" fill-rule="evenodd" />
+
+  
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="256,55 186,96" stroke="#00B4D8" stroke-width="3" />
+    <circle cx="186" cy="96" r="4.5" fill="#102A43" />
+    <polyline points="256,55 316,90 316,102" stroke="#102A43" stroke-width="2.5" />
+    <polyline points="432,160 390,136" stroke="#00B4D8" stroke-width="3" />
+    <circle cx="390" cy="136" r="4.5" fill="#00B4D8" />
+    <polyline points="432,296 432,350 388,376" stroke="#00B4D8" stroke-width="3" />
+    <circle cx="432" cy="296" r="4" fill="#00B4D8" />
+    <polyline points="256,457 204,426" stroke="#102A43" stroke-width="2.5" />
+    <circle cx="204" cy="426" r="4.5" fill="#102A43" />
+    <polyline points="79,160 79,248" stroke="#00B4D8" stroke-width="3" />
+    <circle cx="79" cy="248" r="4" fill="#00B4D8" />
+    <polyline points="79,302 79,352 126,380" stroke="#00B4D8" stroke-width="3" />
+    <circle cx="126" cy="380" r="4.5" fill="#00B4D8" />
+
+    
+    <polyline points="116,242 116,184 190,141" stroke="#0B4F6C" stroke-width="3" />
+    <circle cx="190" cy="141" r="4.5" fill="#0B4F6C" />
+    <polyline points="194,380 256,416 328,374" stroke="#102A43" stroke-width="3" />
+    <circle cx="194" cy="380" r="4.5" fill="#102A43" />
+
+    
+    <polyline points="326,154 374,182 374,234" stroke="#102A43" stroke-width="3" />
+    <circle cx="326" cy="154" r="4.5" fill="#102A43" />
+    <circle cx="374" cy="234" r="4.5" fill="#102A43" />
+    <polyline points="348,188 348,242" stroke="#102A43" stroke-width="3" />
+    <circle cx="348" cy="188" r="7.5" fill="#F59E0B" stroke="#102A43" stroke-width="3" />
+  </g>
+
+  
+  <g>
+    <polygon points="256,102 124,334 174,334 256,186" fill="url(#oceanGrad)" />
+    <polygon points="256,102 256,186 196,294 174,294" fill="#102A43" opacity="0.35" />
+    <polygon points="256,102 362,290 310,290 256,186" fill="#0B4F6C" />
+    <polygon points="256,102 256,186 310,290 326,290" fill="#102A43" opacity="0.25" />
+  </g>
+
+  
+  <g>
+    <path d="M 114,276 C 162,226 218,228 266,262 C 312,294 358,284 364,234 C 386,258 386,298 352,318 C 314,340 268,318 228,288 C 192,262 152,258 114,276 Z" fill="url(#cyanGrad)" />
+    <path d="M 136,294 C 180,270 226,286 266,314 C 308,342 356,342 384,316 C 368,348 322,362 272,340 C 226,320 184,290 136,294 Z" fill="url(#waveDarkGrad)" />
+  </g>
 </svg>
