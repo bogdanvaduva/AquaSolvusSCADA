@@ -187,6 +187,14 @@ ODBC, WebSockets, widgets). The README shows how to run the bSCADA image instead
 Stored names (PostgreSQL database/user/schema `fuxa` of the examples, tables, `FUXA_*` variables, files) are
 unchanged. `client/test/brand.test.cjs` checks the compose image and the install pages.
 
+Merged with upstream FUXA (2026-12-21): **Arabic translation** (#2835) — the editor is offered in Arabic
+(`ar.json`, Settings › System › Language). **An SVG widget keeps its XHTML controls when it is saved** (#2825): the
+controls inside a `foreignObject` were saved from `innerHTML`, which drops the closing slash of `<input>` and makes
+the SVG invalid XML; the SVG is now serialized, and a widget saved the old way is read with the HTML parser and
+stored as XML again. **A report whose PDF file cannot be written** (#2826) now fails with the error instead of
+waiting forever. **Writing a BOOL tag through the ADS driver** (#2830) converts the value like the other drivers
+(`true`, `1`, `'on'` write 1, `false`, `0`, `'off'` write 0) and `setValue` returns whether the write succeeded.
+
 Merged with upstream FUXA (2026-12-20): **writing a Bool tag through the S7 nodes7 driver could silently write
 FALSE** (#2805) — a value like `1` or `'1'` reached nodes7 as a number, and its bit writer sets the bit only for a
 strict `true`, so the tag was written as 0. Both S7 drivers now share one value-to-boolean conversion
