@@ -1,4 +1,4 @@
-// bSCADA: spec 029 (ADR-005): the Install / Update action of a plugin card on the Plugins page
+// AquaSolvusSCADA: spec 029 (ADR-005): the Install / Update action of a plugin card on the Plugins page
 
 /** the plugin group of the report chart image (chart.js + chartjs-node-canvas, installed and updated together) */
 export const CHART_REPORT_GROUP = 'chart-report';

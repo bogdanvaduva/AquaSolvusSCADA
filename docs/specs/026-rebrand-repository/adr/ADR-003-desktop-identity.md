@@ -1,4 +1,4 @@
-# ADR-003 — The desktop app is identified as bSCADA and copies its old folders once
+# ADR-003 — The desktop app is identified as AquaSolvusSCADA and copies its old folders once
 
 Status: Accepted 2026-12-16. Supersedes spec 025 ADR-003 (which pinned the old profile folder).
 
@@ -17,9 +17,9 @@ folder) / `~/.config` (Electron `appData`) on Linux.
 
 ## Decision
 
-- `build.appId` `com.bogdanvaduva.bscada`, npm name `bscada`.
-- Profile folder `<appData>/bSCADA` packaged, `<appData>/bscada` with `electron .`; config folder
-  `<appData>/bscada-app`. Default name offered for a new project folder: `bSCADA-Project`.
+- `build.appId` `com.bogdanvaduva.aquasolvusscada`, npm name `aquasolvusscada`.
+- Profile folder `<appData>/AquaSolvusSCADA` packaged, `<appData>/aquasolvusscada` with `electron .`; config folder
+  `<appData>/aquasolvusscada-app`. Default name offered for a new project folder: `AquaSolvusSCADA-Project`.
 - Module `app/electron/migrate-profile.js`, `migrateFolder(oldDir, newDir, { skip })`, run
   synchronously at the top of `main.js`, before `app.setPath('userData', …)` and before `app` is ready:
   - does nothing when `newDir` exists (already migrated, or a fresh install that started once) or

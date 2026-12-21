@@ -7,7 +7,7 @@ Status: Accepted 2026-12-17 (owner's choice "Upgrade in spec 029")
 Report charts are drawn by the optional plugin **Chart image for Report**: `chartjs-node-canvas` 3.2.0 with
 `chart.js` 2.9.4, which pulls `canvas` 2.11.2. `canvas` 2.11.2 has no prebuilt binary for Node 22 (ABI 127): the
 download is a 404 on Windows, and Linux falls back to compiling, which needs the Cairo/Pango headers and a
-compiler (absent from both Docker images). bSCADA requires Node 22, so no report could draw a chart, whatever its
+compiler (absent from both Docker images). AquaSolvusSCADA requires Node 22, so no report could draw a chart, whatever its
 data. `chartjs-node-canvas` 5.0.0 uses `canvas` 3 (N-API binaries for Windows, Linux, macOS) and `chart.js` 4;
 checked on Node 22 / Windows: it renders.
 

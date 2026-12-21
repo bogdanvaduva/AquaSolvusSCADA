@@ -1,12 +1,12 @@
 # Architecture and roadmap
 
-bSCADA is moving from a single-user HMI toward a real **SCADA**:
+AquaSolvusSCADA is moving from a single-user HMI toward a real **SCADA**:
 
 * one **main server** holds the projects, and several users open them at the same time;
 * backend-only **gateways** read the devices of the plant and forward the values to the main server.
 
 This page describes the target architecture, the phases of the roadmap and the limits of what is done. It is written
-for those who plan an installation or contribute to bSCADA. What each part does is in
+for those who plan an installation or contribute to AquaSolvusSCADA. What each part does is in
 [What each component does](Components.md), and complete setups in [Setup scenarios](Setup-Scenarios.md).
 
 ## Target architecture
@@ -30,13 +30,13 @@ for those who plan an installation or contribute to bSCADA. What each part does 
 
 * **Main server.** It is the single source of truth for every project in the store. It serves the editor and views, and it runs DAQ, alarms, scripts, the scheduler and reports.
 * **Project store.** All projects live in one SQLite file or one PostgreSQL schema (see [Project storage schema](storage-schema.md)). Several main servers on the same PostgreSQL store stay in sync through `LISTEN`/`NOTIFY` (see [Project storage migration](storage-migration.md)).
-* **Gateways.** A gateway is bSCADA started with the role `gateway`: no web server, no editor. It gets the list of its devices from the main server, reads them, sends the current values and carries out the writes. It opens the connection itself, so the plant network needs no open inbound port. A device has exactly one reader: the gateway named in the device, or the main server when it has none. Values read while disconnected are backfilled into DAQ on reconnection (a resent sample is stored once), tag scale scripts run on the gateway, the plugins its devices need come from the main server (or from a local list, a registry mirror or offline bundles on the gateway, installed again until they are there), and an API key can be bound to one gateway id. See [Gateways](HowTo-Gateway.md).
+* **Gateways.** A gateway is AquaSolvusSCADA started with the role `gateway`: no web server, no editor. It gets the list of its devices from the main server, reads them, sends the current values and carries out the writes. It opens the connection itself, so the plant network needs no open inbound port. A device has exactly one reader: the gateway named in the device, or the main server when it has none. Values read while disconnected are backfilled into DAQ on reconnection (a resent sample is stored once), tag scale scripts run on the gateway, the plugins its devices need come from the main server (or from a local list, a registry mirror or offline bundles on the gateway, installed again until they are there), and an API key can be bound to one gateway id. See [Gateways](HowTo-Gateway.md).
 * **Browsers.** Each user works on a project. Values, alarms and edits reach only the users of that project.
 
 ### Gateways and FuxaRemote
 
 Both spread the device polling over several machines: a gateway is managed from the main server's project and needs no
-open port at the site; FuxaRemote reads another complete bSCADA that has its own screens. Which one to choose:
+open port at the site; FuxaRemote reads another complete AquaSolvusSCADA that has its own screens. Which one to choose:
 [What each component does › Reaching devices that are far away](Components.md#reaching-devices-that-are-far-away).
 
 ## Roadmap

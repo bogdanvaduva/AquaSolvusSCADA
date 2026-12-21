@@ -18,7 +18,7 @@ export class MapsLocation {
     markerColor?: string;
     markerTagValueId?: string;
     actions?: GaugeAction[];
-    /** bSCADA: static (one marker at latitude/longitude) or dynamic (one marker per item of a Repeater data source) */
+    /** AquaSolvusSCADA: static (one marker at latitude/longitude) or dynamic (one marker per item of a Repeater data source) */
     sourceType?: MapsLocationSourceType;
     /** dynamic: id of the Repeater data source */
     repeaterData?: string;

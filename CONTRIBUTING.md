@@ -1,6 +1,6 @@
-# Contributing to bSCADA
+# Contributing to AquaSolvusSCADA
 
-Thank you for your interest in contributing to bSCADA!
+Thank you for your interest in contributing to AquaSolvusSCADA!
 
 We welcome improvements to both the codebase and the documentation.
 
@@ -16,8 +16,8 @@ We welcome improvements to both the codebase and the documentation.
 ## Setup Development Environment
 
 ```bash
-git clone https://github.com/<your-username>/bSCADA.git
-cd bSCADA
+git clone https://github.com/<your-username>/AquaSolvusSCADA.git
+cd AquaSolvusSCADA
 ```
 
 ### Backend
@@ -52,12 +52,12 @@ PostgreSQL store. `test/helpers/scale-cluster.js` starts several front servers a
 To build and try the image locally, from the root of the checkout:
 
 ```bash
-docker build -t bscada:local .
-docker run --rm -p 1881:1881 bscada:local
+docker build -t aquasolvusscada:local .
+docker run --rm -p 1881:1881 aquasolvusscada:local
 ```
 
 Build arguments (`INSTALL_ODBC`, `NODE_SNAP`, `NODE_RED_VERSION`) are described in
-[Installing and running](docs/Installing-and-Running.md). The published image `ghcr.io/bogdanvaduva/bscada` is built
+[Installing and running](docs/Installing-and-Running.md). The published image `ghcr.io/bogdanvaduva/aquasolvusscada` is built
 by `.github/workflows/docker-publish.yml`.
 
 ### Load test
@@ -124,10 +124,10 @@ mkdocs serve
 
 Open:
 ```markdown
-http://127.0.0.1:8000/bSCADA/
+http://127.0.0.1:8000/AquaSolvusSCADA/
 ```
 
-The site is published at `https://bogdanvaduva.github.io/bSCADA/`. Its old address (under the old name `FUXA-B`) is served by redirect
+The site is published at `https://bogdanvaduva.github.io/AquaSolvusSCADA/`. Its old address (under the old name `FUXA-B`) is served by redirect
 pages in the repository `bogdanvaduva.github.io`, made by `tools/docs-redirects` (see its README). Never create a
 repository named `FUXA-B`: it would end GitHub's redirect of the renamed repository.
 

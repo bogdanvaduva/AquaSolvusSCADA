@@ -28,7 +28,7 @@ approve the implementation, verify, test and commit").
 | AC-8 editor: unit, mark, mouse resize, undo | Chromium editor: the canvas shows 100 % at 1024 px with the dashed outline; 50 % typed → 512 px and saved; height switched to % starts at 39.06 % (300 / 768); a mouse drag of the east grip to 666 px shows and saves 65.04 %; the view opened again shows 666.01 px; a drag then Ctrl+Z saves 65.04 % again; all px → `sizing` and the mark removed. Unit: `syncSizing` (changed pixels follow, clamped pixels keep the value), Size component logic | Pass |
 | AC-9 views without sizing unchanged | `view-sizing.test.cjs`: no sized control → no layout, the SVG untouched; `FuxaViewComponent` creates nothing without sized controls | Pass |
 | AC-10 previous build | Previous bundle on the project: the repeater stays at its drawn 900 px with no error; its editor moves another control and saves the view, and `sizing` of both repeaters is still in the project | Pass |
-| AC-11 docs | `docs/HowTo-Views.md` section 7 (how to, what the space is, the two-repeater phone screen, limits), `docs/Code-Architecture.md`, `docs/index.md` (what bSCADA adds, Known limitations), `CHANGELOG.md` Unreleased, `AGENTS.md` | Pass |
+| AC-11 docs | `docs/HowTo-Views.md` section 7 (how to, what the space is, the two-repeater phone screen, limits), `docs/Code-Architecture.md`, `docs/index.md` (what AquaSolvusSCADA adds, Known limitations), `CHANGELOG.md` Unreleased, `AGENTS.md` | Pass |
 
 Other task items: a change of the view size keeps the percentages and copy/paste copies `sizing` — covered by the
 source checks of `control-sizing.test.cjs` and by `applySizingToCanvas`, which the built-app check exercises on every

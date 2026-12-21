@@ -1,5 +1,5 @@
 /**
- * bSCADA: spec 027 (docs/specs/027-percentage-sizing), runtime layout of the controls sized in percent.
+ * AquaSolvusSCADA: spec 027 (docs/specs/027-percentage-sizing), runtime layout of the controls sized in percent.
  * One instance per shown view: resolves GaugeSettings.sizing against the reference area (the element that
  * holds the view), writes the pixels into the control's rect and foreignObject, and sizes the view's SVG to
  * its content. A ResizeObserver on the area runs it again, at most once per animation frame (ADR-001, ADR-003).

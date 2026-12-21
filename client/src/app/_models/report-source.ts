@@ -1,5 +1,5 @@
 /**
- * bSCADA: a Line chart or Bar & Pie chart fed by the rows of a Repeater data line (spec 028, data-model §1).
+ * AquaSolvusSCADA: a Line chart or Bar & Pie chart fed by the rows of a Repeater data line (spec 028, data-model §1).
  * Stored as `source` of the chart / graph definition; absent = the tags of its lines (as before).
  */
 export interface ReportSource {

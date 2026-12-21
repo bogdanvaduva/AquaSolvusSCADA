@@ -1,40 +1,40 @@
-![bSCADA logo](/client/src/favicon.ico)
+![AquaSolvusSCADA logo](/client/src/favicon.ico)
 
-# bSCADA — based on FUXA
+# AquaSolvusSCADA — based on FUXA
 
-**bSCADA** is a multi-user, web-based SCADA/HMI/Dashboard platform forked from [frangoteam/FUXA](https://github.com/frangoteam/FUXA). It keeps the upstream visualization/editor model and focuses on running it in shared environments: multiple users, multiple projects, role-based access, and centralized storage.
+**AquaSolvusSCADA** is a multi-user, web-based SCADA/HMI/Dashboard platform forked from [frangoteam/FUXA](https://github.com/frangoteam/FUXA). It keeps the upstream visualization/editor model and focuses on running it in shared environments: multiple users, multiple projects, role-based access, and centralized storage.
 
-> **Status: beta.** bSCADA is under active development. The fork-specific features (multi-project storage, gateways, role permissions, live multi-instance updates, and more) are still settling: configuration, behavior and storage formats may change between versions, and not every edge case is covered yet. Test before using it to control production processes, and keep backups of your projects and databases.
+> **Status: beta.** AquaSolvusSCADA is under active development. The fork-specific features (multi-project storage, gateways, role permissions, live multi-instance updates, and more) are still settling: configuration, behavior and storage formats may change between versions, and not every edge case is covered yet. Test before using it to control production processes, and keep backups of your projects and databases.
 
 > Upstream reference: [FUXA](https://github.com/frangoteam/FUXA) · [FUXA documentation](https://frangoteam.github.io/FUXA/)
 
-**Documentation:** [bSCADA documentation](https://bogdanvaduva.github.io/bSCADA/) — installation, devices and tags, Repeater, project storage (SQLite/PostgreSQL), OIDC, scheduler, remote bSCADA servers and more.
+**Documentation:** [AquaSolvusSCADA documentation](https://bogdanvaduva.github.io/AquaSolvusSCADA/) — installation, devices and tags, Repeater, project storage (SQLite/PostgreSQL), OIDC, scheduler, remote AquaSolvusSCADA servers and more.
 
-## Why bSCADA
+## Why AquaSolvusSCADA
 
-FUXA works very well for one person at one editor. bSCADA exists to make it work for many: many users, many projects, many servers, one shared store. The reason is less technical than it looks:
+FUXA works very well for one person at one editor. AquaSolvusSCADA exists to make it work for many: many users, many projects, many servers, one shared store. The reason is less technical than it looks:
 
 > “Moving from something that works for one to something that works for many is less a change of tools than a change of heart: it asks us to loosen our grip on what we made, trust others to carry it, and believe that what we build together can outlast what we guard alone.”
 
 ## Multi-user by design
 
-bSCADA is built for teams, not just a single local editor:
+AquaSolvusSCADA is built for teams, not just a single local editor:
 
 - **User authentication & roles** - secure mode with local users, groups, and permission checks across editor/API actions.
-- **Single sign-on (OpenID Connect)** - sign in with Keycloak, Microsoft Entra ID, Okta, Auth0, or any OIDC provider. IdP groups can be mapped to bSCADA roles.
+- **Single sign-on (OpenID Connect)** - sign in with Keycloak, Microsoft Entra ID, Okta, Auth0, or any OIDC provider. IdP groups can be mapped to AquaSolvusSCADA roles.
 - **Multi-project in one store** - all projects live in a single SQLite/PostgreSQL store, with project switching, create/copy/rename/delete, and active-project tracking.
 - **Per-project permissions** - projects can be restricted by user groups/roles; project list and `?projectId=` scoped requests enforce access.
 - **Shared project storage** - PostgreSQL project storage for centralized deployments, with automatic SQLite↔PostgreSQL copy/backup and migration tools.
 - **Operational safety** - secrets are not returned by `GET /api/settings` or written to logs; editor menu is hidden when nobody is logged in.
 
-## Key bSCADA features
+## Key AquaSolvusSCADA features
 
-In addition to upstream FUXA capabilities (Modbus, OPC UA, MQTT, Siemens S7, BACnet, Ethernet/IP, web editor, DAQ, alarms, scripts, dashboards), bSCADA adds:
+In addition to upstream FUXA capabilities (Modbus, OPC UA, MQTT, Siemens S7, BACnet, Ethernet/IP, web editor, DAQ, alarms, scripts, dashboards), AquaSolvusSCADA adds:
 
-- **Gateways** - start bSCADA with `FUXA_ROLE=gateway` as a backend-only reader: it reads the devices assigned to it in the main server's projects, forwards their values and carries out writes. It connects outbound, so the plant network needs no open inbound port. See [docs/HowTo-Gateway.md](docs/HowTo-Gateway.md) and the [architecture and roadmap](docs/Architecture.md).
-- **Remote bSCADA servers** - connect other bSCADA instances as `FuxaRemote` devices for horizontal scaling; mirror selected tags through one central HMI.
-- **Repeater control** - repeat a template view for every item from URL (JSON/CSV), DAQ SQL, or bSCADA App/Project DB, with live tag values and actions; DB lines can carry their own access permission, and the layout side menu itself can be fed from a data set.
-- **Template parameters for a view** - a view declares its interface (parameters with a default value and a required flag) and a Panel instance fills each `@name` with a tag of any device, a fixed value or a Repeater item field; the template library inserts one with its interface already configured. FUXA has the Panel and the Repeater; bSCADA adds the named parameters, the declared interface and the library. See [Templates](docs/HowTo-Templates.md#31-panel-with-parameters).
+- **Gateways** - start AquaSolvusSCADA with `FUXA_ROLE=gateway` as a backend-only reader: it reads the devices assigned to it in the main server's projects, forwards their values and carries out writes. It connects outbound, so the plant network needs no open inbound port. See [docs/HowTo-Gateway.md](docs/HowTo-Gateway.md) and the [architecture and roadmap](docs/Architecture.md).
+- **Remote AquaSolvusSCADA servers** - connect other AquaSolvusSCADA instances as `FuxaRemote` devices for horizontal scaling; mirror selected tags through one central HMI.
+- **Repeater control** - repeat a template view for every item from URL (JSON/CSV), DAQ SQL, or AquaSolvusSCADA App/Project DB, with live tag values and actions; DB lines can carry their own access permission, and the layout side menu itself can be fed from a data set.
+- **Template parameters for a view** - a view declares its interface (parameters with a default value and a required flag) and a Panel instance fills each `@name` with a tag of any device, a fixed value or a Repeater item field; the template library inserts one with its interface already configured. FUXA has the Panel and the Repeater; AquaSolvusSCADA adds the named parameters, the declared interface and the library. See [Templates](docs/HowTo-Templates.md#31-panel-with-parameters).
 - **Dynamic map locations** - create one map marker per Repeater data item, with live tag value, actions, and card/URL placeholders.
 - **PostgreSQL DAQ storage** - store historian/tag data in PostgreSQL.
 - **PostgreSQL project storage** - store the project in PostgreSQL; switch from editor (**Setup → Settings → Project storage**) or via settings.
@@ -55,8 +55,8 @@ In addition to upstream FUXA capabilities (Modbus, OPC UA, MQTT, Siemens S7, BAC
 ### Install from source
 
 ```bash
-git clone https://github.com/bogdanvaduva/bSCADA.git
-cd bSCADA/server
+git clone https://github.com/bogdanvaduva/AquaSolvusSCADA.git
+cd AquaSolvusSCADA/server
 npm install
 npm start
 ```
@@ -69,10 +69,10 @@ On Linux/Raspberry Pi, native dependencies may require build tools. If you don't
 
 ### Docker
 
-The bSCADA image is `ghcr.io/bogdanvaduva/bscada` (tags `latest`, `X.Y.Z` and `X.Y` of each release):
+The AquaSolvusSCADA image is `ghcr.io/bogdanvaduva/aquasolvusscada` (tags `latest`, `X.Y.Z` and `X.Y` of each release):
 
 ```bash
-docker run -d -p 1881:1881 ghcr.io/bogdanvaduva/bscada:latest
+docker run -d -p 1881:1881 ghcr.io/bogdanvaduva/aquasolvusscada:latest
 ```
 
 The repository's `compose.yml` runs it with the data folders kept next to the file (`docker compose up -d`). Volumes and other options: [Installing and running](docs/Installing-and-Running.md).
@@ -109,12 +109,12 @@ secureEnabled: true,
 oidc: {
     enabled: true,
     displayName: 'Company SSO',
-    issuer: 'https://idp.example.com/realms/bscada',
-    clientId: 'bscada',
+    issuer: 'https://idp.example.com/realms/aquasolvusscada',
+    clientId: 'aquasolvusscada',
     clientSecret: '<client secret>',
-    redirectUri: 'https://bscada.example.com/api/auth/oidc/callback',
+    redirectUri: 'https://aquasolvusscada.example.com/api/auth/oidc/callback',
     groupsClaim: 'groups',
-    groupsMapping: { 'bscada-engineers': 'engineer', 'bscada-admins': 'admin' },
+    groupsMapping: { 'aquasolvusscada-engineers': 'engineer', 'aquasolvusscada-admins': 'admin' },
     defaultRole: 'operator'
 }
 ```
@@ -167,10 +167,10 @@ The GitHub workflow `.github/workflows/server_tests.yml` runs them on every serv
 - Upstream FUXA docs: https://frangoteam.github.io/FUXA/
 - Storage migration: [docs/storage-migration.md](docs/storage-migration.md)
 - OIDC security: [docs/oidc-security.md](docs/oidc-security.md)
-- Remote bSCADA: [docs/HowTo-Remote-FUXA.md](docs/HowTo-Remote-FUXA.md)
+- Remote AquaSolvusSCADA: [docs/HowTo-Remote-FUXA.md](docs/HowTo-Remote-FUXA.md)
 - Gateways: [docs/HowTo-Gateway.md](docs/HowTo-Gateway.md)
 - Architecture and roadmap: [docs/Architecture.md](docs/Architecture.md)
 
 ## License
 
-MIT. bSCADA is based on [FUXA](https://github.com/frangoteam/FUXA) by frangoteam.
+MIT. AquaSolvusSCADA is based on [FUXA](https://github.com/frangoteam/FUXA) by frangoteam.

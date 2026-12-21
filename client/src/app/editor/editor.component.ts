@@ -122,7 +122,7 @@ export class EditorComponent implements OnInit, AfterViewInit, OnDestroy {
     panelMarkerOpenState: boolean;
     panelHyperlinkOpenState: boolean;
     panelSizingOpenState = true;
-    /** bSCADA: spec 027, Size section of the selected control (null: not a control that can be sized) */
+    /** AquaSolvusSCADA: spec 027, Size section of the selected control (null: not a control that can be sized) */
     sizingState: { id: string; sizing: GaugeSizing; rect: Rect; designed: Area; autoResize: boolean; disabled: boolean } = null;
     gaugeSettingsHide: boolean = false;
     gaugeSettingsLock: boolean = false;
@@ -300,7 +300,7 @@ export class EditorComponent implements OnInit, AfterViewInit, OnDestroy {
                     if (eleresized && eleresized.id) {
                         let ga: GaugeSettings = this.getGaugeSettings(eleresized);
                         this.gaugesManager.checkElementToResize(ga, this.resolver, this.viewContainerRef, eleresized.size);
-                        // bSCADA: spec 027, the percentages follow the pixels drawn
+                        // AquaSolvusSCADA: spec 027, the percentages follow the pixels drawn
                         this.syncSizingFromCanvas();
                         this.checkSizingSelected();
                     }
@@ -424,12 +424,12 @@ export class EditorComponent implements OnInit, AfterViewInit, OnDestroy {
         } else if (this.currentView.type === ViewType.maps) {
             return this.currentView.svgcontent;
         }
-        // bSCADA: spec 027, percentages of the controls moved or resized on the canvas (mouse, keys, undo)
+        // AquaSolvusSCADA: spec 027, percentages of the controls moved or resized on the canvas (mouse, keys, undo)
         this.syncSizingFromCanvas();
         return RepeaterComponent.stripRenderedContent(this.winRef.nativeWindow.svgEditor.getSvgString());
     }
 
-    //#region bSCADA: spec 027, controls sized in percent (docs/specs/027-percentage-sizing, ADR-004)
+    //#region AquaSolvusSCADA: spec 027, controls sized in percent (docs/specs/027-percentage-sizing, ADR-004)
     private designedArea(): Area {
         return { width: Number(this.currentView?.profile?.width) || 0, height: Number(this.currentView?.profile?.height) || 0 };
     }
@@ -712,7 +712,7 @@ export class EditorComponent implements OnInit, AfterViewInit, OnDestroy {
                             this.checkGaugeAdded(ga);
                         }
                     }
-                    // bSCADA: spec 027, the canvas shows the percent controls at the designed size
+                    // AquaSolvusSCADA: spec 027, the canvas shows the percent controls at the designed size
                     this.applySizingToCanvas();
                     this.winRef.nativeWindow.svgEditor.refreshCanvas();
                     this.checkSvgElementsMap(true);
@@ -902,7 +902,7 @@ export class EditorComponent implements OnInit, AfterViewInit, OnDestroy {
                                     gaDest.property = JSON.parse(JSON.stringify(gaSrc.property));
                                     gaDest.hide = gaSrc.hide;
                                     gaDest.visibility = gaSrc.visibility ? { fn: gaSrc.visibility.fn } : undefined;
-                                    // bSCADA: spec 027
+                                    // AquaSolvusSCADA: spec 027
                                     gaDest.sizing = gaSrc.sizing ? JSON.parse(JSON.stringify(gaSrc.sizing)) : undefined;
                                     this.setGaugeSettings(gaDest);
                                     this.checkGaugeAdded(gaDest);
@@ -1348,7 +1348,7 @@ export class EditorComponent implements OnInit, AfterViewInit, OnDestroy {
     }
 
     onViewPropertyChanged(view: View) {
-        // bSCADA: spec 027, the percent controls keep their percentages in the new designed size
+        // AquaSolvusSCADA: spec 027, the percent controls keep their percentages in the new designed size
         if (view?.id && view.id === this.currentView?.id && this.isSvgEditMode(this.editorMode)) {
             this.applySizingToCanvas();
         }

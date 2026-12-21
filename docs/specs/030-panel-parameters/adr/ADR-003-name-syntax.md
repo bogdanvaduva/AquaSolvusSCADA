@@ -12,7 +12,7 @@ Use `@name` (the marker of `PlaceholderDevice.id = '@'`), and store the paramete
 
 ## Reasons
 
-* It is the syntax bSCADA already resolves: `@field` in a gauge's tag, in a text, in a chart line, in events
+* It is the syntax AquaSolvusSCADA already resolves: `@field` in a gauge's tag, in a text, in a chart line, in events
   and actions (Repeater items, Target Device, map points). A template composes with all of them with no
   translation step, and a control copied between a Repeater template and a Panel template works unchanged.
 * A plain name can collide with a real tag id (`t_...`), a device id (`d_...`) or a project text id; a string

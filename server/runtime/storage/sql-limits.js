@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * bSCADA: bound values and time limit of the read-only SQL runners (spec 028, ADR-004).
+ * AquaSolvusSCADA: bound values and time limit of the read-only SQL runners (spec 028, ADR-004).
  * options = { params, timeoutMs }; without options the runners behave as before.
  */
 

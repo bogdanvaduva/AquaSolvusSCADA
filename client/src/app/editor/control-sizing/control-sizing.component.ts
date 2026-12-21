@@ -1,5 +1,5 @@
 /**
- * bSCADA: spec 027 (docs/specs/027-percentage-sizing, ADR-004), Size section of the editor's side panel:
+ * AquaSolvusSCADA: spec 027 (docs/specs/027-percentage-sizing, ADR-004), Size section of the editor's side panel:
  * width, height, left and top of a control in px (as drawn) or in percent of the space where the view is shown.
  */
 import { Component, EventEmitter, Input, OnChanges, Output } from '@angular/core';

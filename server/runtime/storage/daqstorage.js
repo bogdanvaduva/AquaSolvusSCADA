@@ -266,7 +266,7 @@ async function _queryAppDb(sql, options) {
         }
         await _fillAppDevices(db);
         await run('PRAGMA query_only = ON');
-        // bSCADA: bound values and time limit of a chart load (spec 028)
+        // AquaSolvusSCADA: bound values and time limit of a chart load (spec 028)
         const rows = options ? await sqlLimits.sqliteAll(db, sql, options) : await all(sql);
         db.close();
         return _parseJsonValues(rows);
@@ -389,7 +389,7 @@ function queryTables(tables, sql, options) {
                             return fail(err);
                         }
                         if (options) {
-                            // bSCADA: bound values and time limit of a chart load (spec 028)
+                            // AquaSolvusSCADA: bound values and time limit of a chart load (spec 028)
                             sqlLimits.sqliteAll(db, sql, options).then(rows => {
                                 db.close();
                                 resolve(_parseJsonValues(rows));
@@ -422,7 +422,7 @@ function querySql(id, sql, options) {
 }
 
 /**
- * bSCADA: the SQL dialect of a storage that runs Repeater queries (spec 028): 'postgres' or 'sqlite'
+ * AquaSolvusSCADA: the SQL dialect of a storage that runs Repeater queries (spec 028): 'postgres' or 'sqlite'
  */
 function sqlDialect(id) {
     if (id === PROJECT_PG_ID) {

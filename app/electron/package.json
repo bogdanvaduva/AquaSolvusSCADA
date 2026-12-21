@@ -1,7 +1,7 @@
 {
-    "name": "bscada",
+    "name": "aquasolvusscada",
     "version": "0.0.1",
-    "description": "bSCADA (based on FUXA) is a web-based Process Visualization (SCADA/HMI/Dashboard) software. With bSCADA you can create modern process visualizations with individual designs for your machines and real-time data display.",
+    "description": "AquaSolvusSCADA (based on FUXA) is a web-based Process Visualization (SCADA/HMI/Dashboard) software. With AquaSolvusSCADA you can create modern process visualizations with individual designs for your machines and real-time data display.",
     "main": "main.js",
     "scripts": {
         "start": "electron .",
@@ -22,8 +22,8 @@
         "tar": "7.5.20"
     },
     "build": {
-        "appId": "com.bogdanvaduva.bscada",
-        "productName": "bSCADA",
+        "appId": "com.bogdanvaduva.aquasolvusscada",
+        "productName": "AquaSolvusSCADA",
         "asar": false,
         "files": [
             "main.js",
@@ -61,7 +61,7 @@
                     "arch": ["x64", "arm64"]
                 }
             ],
-            "executableName": "bscada",
+            "executableName": "aquasolvusscada",
             "icon": "icons/fuxa-logo.png"
         },
         "mac": {

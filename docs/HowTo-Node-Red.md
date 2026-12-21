@@ -2,38 +2,38 @@
 
 ## Overview
 
-bSCADA includes full Node-RED integration, allowing you to create powerful automation flows that interact with your SCADA system.
+AquaSolvusSCADA includes full Node-RED integration, allowing you to create powerful automation flows that interact with your SCADA system.
 
 ## Setup and Installation
 
-### Node-RED in bSCADA
-Node-RED is automatically included with bSCADA and requires no additional installation. Access it through the bSCADA settings menu.
+### Node-RED in AquaSolvusSCADA
+Node-RED is automatically included with AquaSolvusSCADA and requires no additional installation. Access it through the AquaSolvusSCADA settings menu.
 
 ### Installing Dashboard 2
 Dashboard 2 must be installed separately if needed:
 
-1. Open Node-RED editor (via bSCADA settings)
+1. Open Node-RED editor (via AquaSolvusSCADA settings)
 2. Click the menu (☰) → **Manage Palette**
 3. Search for: `@flowfuse/node-red-dashboard`
 4. Click **Install**
-5. Restart Node-RED/bSCADA
+5. Restart Node-RED/AquaSolvusSCADA
 
 ### Required Dependencies
 - **@flowfuse/node-red-dashboard**: For modern dashboard creation
-- **node-red-contrib-fuxa**: Automatically included (provides bSCADA integration nodes)
+- **node-red-contrib-fuxa**: Automatically included (provides AquaSolvusSCADA integration nodes)
 
 ### Optional ping requests in Docker
 
-The bSCADA Docker image does not install `ping`. If a Node-RED flow needs the
+The AquaSolvusSCADA Docker image does not install `ping`. If a Node-RED flow needs the
 system executable, build an optional custom image. Installing a palette package
 that invokes `ping` does not install the operating-system executable.
 
-Save the following as `Dockerfile.ping`. This example extends the Debian-based bSCADA
+Save the following as `Dockerfile.ping`. This example extends the Debian-based AquaSolvusSCADA
 image and requires its package manager to be available during the build:
 
 ```dockerfile
-ARG BSCADA_IMAGE=ghcr.io/bogdanvaduva/bscada:latest
-FROM ${BSCADA_IMAGE}
+ARG AQUASOLVUSSCADA_IMAGE=ghcr.io/bogdanvaduva/aquasolvusscada:latest
+FROM ${AQUASOLVUSSCADA_IMAGE}
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends iputils-ping \
@@ -44,16 +44,16 @@ RUN apt-get update \
 Build and check the custom image:
 
 ```bash
-docker build --build-arg BSCADA_IMAGE=ghcr.io/bogdanvaduva/bscada:latest -f Dockerfile.ping -t bscada-with-ping:local .
-docker run --rm --entrypoint ping bscada-with-ping:local -V
-docker run --rm --entrypoint ping bscada-with-ping:local -n -c 1 -W 2 127.0.0.1
+docker build --build-arg AQUASOLVUSSCADA_IMAGE=ghcr.io/bogdanvaduva/aquasolvusscada:latest -f Dockerfile.ping -t aquasolvusscada-with-ping:local .
+docker run --rm --entrypoint ping aquasolvusscada-with-ping:local -V
+docker run --rm --entrypoint ping aquasolvusscada-with-ping:local -n -c 1 -W 2 127.0.0.1
 ```
 
-For a reproducible build, replace the `BSCADA_IMAGE` argument with the release tag or
-digest used by your deployment. Select `bscada-with-ping:local` as its image while
+For a reproducible build, replace the `AQUASOLVUSSCADA_IMAGE` argument with the release tag or
+digest used by your deployment. Select `aquasolvusscada-with-ping:local` as its image while
 retaining the existing data volumes, environment and network settings. Recreate
 the container to use the new image; restarting an existing container does not
-install the executable. The default bSCADA image remains unchanged.
+install the executable. The default AquaSolvusSCADA image remains unchanged.
 
 In the custom image, use the built-in Node-RED **exec** node to check a fixed host
 without installing an additional palette package:
@@ -71,7 +71,7 @@ container itself, not the Docker host or a PLC. A failed ping does not necessari
 mean the device is offline: routing or a firewall can block ICMP replies.
 
 To verify the executable and loopback from outside Node-RED, replace
-`<container-name>` with the running custom bSCADA container name:
+`<container-name>` with the running custom AquaSolvusSCADA container name:
 
 ```bash
 docker exec <container-name> ping -V
@@ -84,10 +84,10 @@ but their Node-RED packages still need to be installed separately. If ping repor
 policy. Installing the executable does not change container capabilities.
 
 ### Configuration
-No additional configuration is required. Node-RED automatically connects to bSCADA's runtime environment.
+No additional configuration is required. Node-RED automatically connects to AquaSolvusSCADA's runtime environment.
 
 ### Security and Access Mode
-Node-RED access can be configured when bSCADA security is enabled.
+Node-RED access can be configured when AquaSolvusSCADA security is enabled.
 
 **Setting**: `nodeRedAuthMode`
 
@@ -98,13 +98,13 @@ Node-RED access can be configured when bSCADA security is enabled.
 - Changes apply after server restart.
 - If `secureEnabled=true` and `nodeRedAuthMode=secure`, external systems can access Node-RED HTTP endpoints using an API key header:
   `x-api-key: <api-key>`
-  API keys are managed in bSCADA from the editor Setup rail under **API Keys**. A key bound to a gateway
+  API keys are managed in AquaSolvusSCADA from the editor Setup rail under **API Keys**. A key bound to a gateway
   (**Bound gateway**) is refused (HTTP 403): it is only that gateway's connection credential.
 
 ## Accessing Node-RED
 
 ### Node-RED Editor
-Access the Node-RED flow editor through the bSCADA settings:
+Access the Node-RED flow editor through the AquaSolvusSCADA settings:
 
 1. Click the **Settings** button in the editor header
 2. Navigate to **Node-RED** section
@@ -118,16 +118,16 @@ This opens the Node-RED flow editor in a new window/tab.
 #### Installation
 1. In Node-RED, go to **Menu → Manage Palette**
 2. Search for and install: `@flowfuse/node-red-dashboard`
-3. Restart Node-RED/bSCADA
+3. Restart Node-RED/AquaSolvusSCADA
 
 #### Accessing Dashboard 2
 Once installed, view your Node-RED dashboards:
 
-**Embedded in bSCADA Views**: Add an iframe component to any bSCADA view
+**Embedded in AquaSolvusSCADA Views**: Add an iframe component to any AquaSolvusSCADA view
 
-#### Embedding Dashboard in bSCADA View
+#### Embedding Dashboard in AquaSolvusSCADA View
 
-1. Open your bSCADA project in the editor
+1. Open your AquaSolvusSCADA project in the editor
 2. Add an iframe component to your view
 3. Set the URL to: `/dashboard`
 4. Configure the iframe size and properties as needed
@@ -135,18 +135,18 @@ Once installed, view your Node-RED dashboards:
 
 **Important**: Dashboard 2 must be installed before attempting to access `/dashboard`
 
-## bSCADA Contrib Nodes
+## AquaSolvusSCADA Contrib Nodes
 
-The bSCADA contrib package provides specialized nodes for SCADA integration, this package is designed to only work with the bSCADA Node-Red Integration and will not work in a standalone Node-Red installation
+The AquaSolvusSCADA contrib package provides specialized nodes for SCADA integration, this package is designed to only work with the AquaSolvusSCADA Node-Red Integration and will not work in a standalone Node-Red installation
 
 ### Tags Nodes
 
 #### get-tag
-**Purpose**: Retrieve the current value of a bSCADA tag
+**Purpose**: Retrieve the current value of a AquaSolvusSCADA tag
 
 **Parameters**:
 - **Name**: Optional node name for identification
-- **Tag**: Tag name (dropdown populated from bSCADA devices)
+- **Tag**: Tag name (dropdown populated from AquaSolvusSCADA devices)
 
 **Input**: Any message (triggers tag read)
 **Output**: `msg.payload` contains the tag value
@@ -160,11 +160,11 @@ The bSCADA contrib package provides specialized nodes for SCADA integration, thi
 ```
 
 #### set-tag
-**Purpose**: Write a value to a bSCADA tag
+**Purpose**: Write a value to a AquaSolvusSCADA tag
 
 **Parameters**:
 - **Name**: Optional node name for identification
-- **Tag**: Tag name (dropdown populated from bSCADA devices)
+- **Tag**: Tag name (dropdown populated from AquaSolvusSCADA devices)
 
 **Input**: `msg.payload` contains the value to write
 **Output**: `msg.payload` contains the written value
@@ -177,16 +177,16 @@ The bSCADA contrib package provides specialized nodes for SCADA integration, thi
 ```
 
 #### get-tag-change
-**Purpose**: Monitor a bSCADA tag for value changes based on device polling events
+**Purpose**: Monitor a AquaSolvusSCADA tag for value changes based on device polling events
 
 **Parameters**:
 - **Name**: Optional node name for identification
-- **Tag**: Tag name (dropdown populated from bSCADA devices)
+- **Tag**: Tag name (dropdown populated from AquaSolvusSCADA devices)
 
 **Input**: None (event-driven)
 **Output**: `msg.payload` contains the new tag value when it changes
 
-**How it works**: This node subscribes to bSCADA's device polling events. When devices are polled and a tag value has changed since the last poll, the node outputs a message with the new value. The timing depends on the device's polling interval (typically 1-5 seconds).
+**How it works**: This node subscribes to AquaSolvusSCADA's device polling events. When devices are polled and a tag value has changed since the last poll, the node outputs a message with the new value. The timing depends on the device's polling interval (typically 1-5 seconds).
 
 **Example Output**:
 ```json
@@ -207,7 +207,7 @@ The bSCADA contrib package provides specialized nodes for SCADA integration, thi
 
 **Parameters**:
 - **Name**: Optional node name for identification
-- **Tag**: Tag name (dropdown populated from bSCADA devices)
+- **Tag**: Tag name (dropdown populated from AquaSolvusSCADA devices)
 
 **Input**: Any message
 **Output**: `msg.payload` contains the tag ID
@@ -274,7 +274,7 @@ The bSCADA contrib package provides specialized nodes for SCADA integration, thi
 
 **Parameters**:
 - **Name**: Optional node name for identification
-- **Tag**: Tag name (dropdown populated from bSCADA devices)
+- **Tag**: Tag name (dropdown populated from AquaSolvusSCADA devices)
 
 **Input**: Any message
 **Output**: `msg.payload` contains DAQ settings object
@@ -284,7 +284,7 @@ The bSCADA contrib package provides specialized nodes for SCADA integration, thi
 
 **Parameters**:
 - **Name**: Optional node name for identification
-- **Tag**: Tag name (dropdown populated from bSCADA devices)
+- **Tag**: Tag name (dropdown populated from AquaSolvusSCADA devices)
 - **Enabled**: Checkbox to enable/disable DAQ for this tag
 - **Interval**: Sampling interval in milliseconds
 - **Deadband**: Minimum change threshold for data updates
@@ -304,7 +304,7 @@ The bSCADA contrib package provides specialized nodes for SCADA integration, thi
 
 **Parameters**:
 - **Name**: Optional node name for identification
-- **Device Name**: Device name (dropdown populated from bSCADA devices)
+- **Device Name**: Device name (dropdown populated from AquaSolvusSCADA devices)
 - **Enabled**: Checkbox to enable/disable the device
 
 **Input**: Any message or override with `msg.deviceName`, `msg.enabled`
@@ -313,11 +313,11 @@ The bSCADA contrib package provides specialized nodes for SCADA integration, thi
 **Enable/Disable**: Check the box to enable device, uncheck to disablenterface for connecting devices, processing data, and controlling your industrial processes.
 
 #### get-device
-**Purpose**: Get information about a bSCADA device
+**Purpose**: Get information about a AquaSolvusSCADA device
 
 **Parameters**:
 - **Name**: Optional node name for identification
-- **Device Name**: Device name (dropdown populated from bSCADA devices)
+- **Device Name**: Device name (dropdown populated from AquaSolvusSCADA devices)
 - **Include Tags**: Checkbox to include tag information in the response
 
 **Input**: Any message or override with `msg.deviceName`, `msg.includeTags`
@@ -330,7 +330,7 @@ The bSCADA contrib package provides specialized nodes for SCADA integration, thi
 
 **Parameters**:
 - **Name**: Optional node name for identification
-- **Device**: Device name (dropdown populated from bSCADA devices)
+- **Device**: Device name (dropdown populated from AquaSolvusSCADA devices)
 - **Enable**: Checkbox to enable/disable
 
 **Input**: Any message or override with `msg.enable`
@@ -341,7 +341,7 @@ The bSCADA contrib package provides specialized nodes for SCADA integration, thi
 
 **Parameters**:
 - **Name**: Optional node name for identification
-- **Device Name**: Device name (dropdown populated from bSCADA devices)
+- **Device Name**: Device name (dropdown populated from AquaSolvusSCADA devices)
 - **Property**: Property name to retrieve
 
 **Input**: Any message or override with `msg.deviceName`, `msg.property`
@@ -354,7 +354,7 @@ The bSCADA contrib package provides specialized nodes for SCADA integration, thi
 
 **Parameters**:
 - **Name**: Optional node name for identification
-- **Device Name**: Device name (dropdown populated from bSCADA devices)
+- **Device Name**: Device name (dropdown populated from AquaSolvusSCADA devices)
 - **Property**: Property name to set
 - **Value**: Value to set for the property
 
@@ -399,11 +399,11 @@ The bSCADA contrib package provides specialized nodes for SCADA integration, thi
 **Output**: `msg.payload` contains historical alarms array
 
 #### ack-alarm
-**Purpose**: Acknowledge alarms in bSCADA
+**Purpose**: Acknowledge alarms in AquaSolvusSCADA
 
 **Parameters**:
 - **Name**: Optional node name for identification
-- **Alarm Name**: Alarm name (dropdown populated from bSCADA alarms)
+- **Alarm Name**: Alarm name (dropdown populated from AquaSolvusSCADA alarms)
 - **Types**: Comma-separated alarm types (optional)
 
 **Input**: Any message or override with `msg.alarmName`, `msg.types`
@@ -414,21 +414,21 @@ The bSCADA contrib package provides specialized nodes for SCADA integration, thi
 ### Views Nodes
 
 #### set-view
-**Purpose**: Change the current view in bSCADA
+**Purpose**: Change the current view in AquaSolvusSCADA
 
 **Parameters**:
 - **Name**: Optional node name for identification
-- **View Name**: View name (dropdown populated from bSCADA views)
+- **View Name**: View name (dropdown populated from AquaSolvusSCADA views)
 
 **Input**: Any message or override with `msg.viewName`
 **Output**: `msg.payload` contains operation result
 
 #### open-card
-**Purpose**: Open a specific card/dialog in bSCADA
+**Purpose**: Open a specific card/dialog in AquaSolvusSCADA
 
 **Parameters**:
 - **Name**: Optional node name for identification
-- **Card**: Card name (dropdown populated from bSCADA cards)
+- **Card**: Card name (dropdown populated from AquaSolvusSCADA cards)
 
 **Input**: Any message or override with `msg.cardName`
 **Output**: `msg.payload` contains operation result
@@ -436,11 +436,11 @@ The bSCADA contrib package provides specialized nodes for SCADA integration, thi
 ### Scripts Nodes
 
 #### execute-script
-**Purpose**: Execute a bSCADA script
+**Purpose**: Execute a AquaSolvusSCADA script
 
 **Parameters**:
 - **Name**: Optional node name for identification
-- **Script**: Script name (dropdown populated from bSCADA scripts)
+- **Script**: Script name (dropdown populated from AquaSolvusSCADA scripts)
 
 **Input**: Any message or override with `msg.scriptName`
 **Output**: `msg.payload` contains execution result
@@ -464,7 +464,7 @@ The bSCADA contrib package provides specialized nodes for SCADA integration, thi
 
 **Parameters**:
 - **Name**: Optional node name for identification
-- **Tag**: Single tag name (dropdown populated from bSCADA devices)
+- **Tag**: Single tag name (dropdown populated from AquaSolvusSCADA devices)
 - **From Time**: Start of DAQ period (datetime-local picker)
 - **To Time**: End of DAQ period (datetime-local picker)
 
@@ -486,7 +486,7 @@ The bSCADA contrib package provides specialized nodes for SCADA integration, thi
 ### Events Nodes
 
 #### emit-event
-**Purpose**: Emit custom events through bSCADA's event system for inter-system communication and automation triggering
+**Purpose**: Emit custom events through AquaSolvusSCADA's event system for inter-system communication and automation triggering
 
 **Parameters**:
 - **Name**: Optional node name for identification
@@ -497,7 +497,7 @@ The bSCADA contrib package provides specialized nodes for SCADA integration, thi
 
 **Event Types and Usage**:
 
-**System Events** (built-in bSCADA events):
+**System Events** (built-in AquaSolvusSCADA events):
 - `device-status` - Device connection status changes
 - `device-property` - Device property updates
 - `device-values` - Tag value changes
@@ -551,8 +551,8 @@ The bSCADA contrib package provides specialized nodes for SCADA integration, thi
 ```
 
 **How Events Work**:
-1. Events are emitted to bSCADA's internal event system
-2. Other bSCADA components can listen for these events
+1. Events are emitted to AquaSolvusSCADA's internal event system
+2. Other AquaSolvusSCADA components can listen for these events
 3. Events can trigger scripts, update displays, or initiate automation sequences
 4. Events persist until consumed or the system restarts
 
@@ -564,10 +564,10 @@ The bSCADA contrib package provides specialized nodes for SCADA integration, thi
 - **Data Integration**: Send structured data to external systems
 
 **Integration with Scripts**:
-Events can be consumed by bSCADA scripts using the event system. Scripts can listen for specific event types and execute automated responses.
+Events can be consumed by AquaSolvusSCADA scripts using the event system. Scripts can listen for specific event types and execute automated responses.
 
 #### send-message
-**Purpose**: Send email notifications or messages through bSCADA's notification system
+**Purpose**: Send email notifications or messages through AquaSolvusSCADA's notification system
 
 **Parameters**:
 - **Name**: Optional node name for identification
@@ -639,24 +639,24 @@ All nodes output errors to the debug tab. Common error patterns:
 1. Open Node-RED editor
 2. Go to **Manage Palette**
 3. Install `@flowfuse/node-red-dashboard`
-4. Restart Node-RED/bSCADA
+4. Restart Node-RED/AquaSolvusSCADA
 
-### bSCADA Nodes Not Appearing
-**Problem**: bSCADA contrib nodes not visible in palette
+### AquaSolvusSCADA Nodes Not Appearing
+**Problem**: AquaSolvusSCADA contrib nodes not visible in palette
 
-**Solution**: Check Node-RED logs for errors. The nodes are automatically registered when bSCADA starts Node-RED.
+**Solution**: Check Node-RED logs for errors. The nodes are automatically registered when AquaSolvusSCADA starts Node-RED.
 
 ### Dropdowns Not Populated
 **Problem**: Tag/device dropdowns are empty
 
-**Solution**: Ensure you have devices and tags configured in bSCADA. The dropdowns populate from your bSCADA project data.
+**Solution**: Ensure you have devices and tags configured in AquaSolvusSCADA. The dropdowns populate from your AquaSolvusSCADA project data.
 
 ### Events Not Working
 **Problem**: Emitted events not triggering expected behavior
 
-**Solution**: Check that other bSCADA components (scripts, views) are listening for the correct event types. Events are case-sensitive.
+**Solution**: Check that other AquaSolvusSCADA components (scripts, views) are listening for the correct event types. Events are case-sensitive.
 
 ### Email Notifications Not Sending
 **Problem**: send-message node not delivering emails
 
-**Solution**: Configure SMTP settings in bSCADA server configuration. Check bSCADA logs for SMTP connection errors.
+**Solution**: Configure SMTP settings in AquaSolvusSCADA server configuration. Check AquaSolvusSCADA logs for SMTP connection errors.

@@ -340,7 +340,7 @@ function PostgreSQL(_settings, _log, _currentStorate, _runtime) {
      * Refused when the login can read the FUXA project tables (credentials, e.g. DAQ and project storage in the same
      * database with the same login) or is superuser; statement_timeout reader.statementTimeout (default 30 s)
      */
-    // bSCADA: the parameters of a Repeater line are compiled for PostgreSQL (spec 028)
+    // AquaSolvusSCADA: the parameters of a Repeater line are compiled for PostgreSQL (spec 028)
     this.sqlDialect = 'postgres';
 
     this.query = async function (sql, options) {
@@ -350,7 +350,7 @@ function PostgreSQL(_settings, _log, _currentStorate, _runtime) {
         const reader = settings.daqstore.reader;
         const pool = (reader && reader.user) ? getReaderPool(reader) : client;
         const login = (reader && reader.user) ? reader.user : daqConnection.connection(settings).user;
-        // bSCADA: a chart load (spec 028) may set a smaller time limit and bound values
+        // AquaSolvusSCADA: a chart load (spec 028) may set a smaller time limit and bound values
         const timeout = sqlLimits.pgStatementTimeout(Number(reader && reader.statementTimeout) || DEFAULT_STATEMENT_TIMEOUT, options);
         const run = async () => {
             const conn = await pool.connect();

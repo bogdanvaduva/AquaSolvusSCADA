@@ -1,5 +1,5 @@
 :host {
-    // bSCADA: as large as before on a desktop, never larger than the window (same rules as the Settings
+    // AquaSolvusSCADA: as large as before on a desktop, never larger than the window (same rules as the Settings
     // dialog, spec 023 ADR-004): the title and OK / Cancel stay on screen, a long tab scrolls inside
     .content {
         width: 100%;
@@ -253,7 +253,7 @@
             border-left-style: solid;
             padding-left: 10px;
             padding-right: 10px;
-            // bSCADA: same as the runtime header (home.component.scss): a wrapped
+            // AquaSolvusSCADA: same as the runtime header (home.component.scss): a wrapped
             // date and time stay inside the header.
             display: flex;
             align-items: center;

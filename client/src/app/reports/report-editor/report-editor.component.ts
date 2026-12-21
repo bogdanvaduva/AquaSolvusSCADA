@@ -39,7 +39,7 @@ export class ReportEditorComponent implements OnInit, AfterViewInit, OnDestroy {
     chartImageAvailable$: Observable<boolean>;
     private destroy$ = new Subject<void>();
 
-    /** bSCADA (spec 029): the preview of each chart item by chartPreviewKey (definition and period) */
+    /** AquaSolvusSCADA (spec 029): the preview of each chart item by chartPreviewKey (definition and period) */
     private imagesList: { [key: string]: ChartPreview } = {};
 
     constructor(public dialogRef: MatDialogRef<ReportEditorComponent>,
@@ -111,7 +111,7 @@ export class ReportEditorComponent implements OnInit, AfterViewInit, OnDestroy {
     }
 
     onSchedulingChanged() {
-        // bSCADA (spec 029): charts too (a Repeater data chart draws the rows of its period)
+        // AquaSolvusSCADA (spec 029): charts too (a Repeater data chart draws the rows of its period)
         applySchedulingRange(<any[]>this.report.content.items, this.myForm.controls.scheduling.value,
                              [this.itemTableType, this.itemAlarmsType, this.itemChartType]);
         this.onReportChanged();
@@ -138,7 +138,7 @@ export class ReportEditorComponent implements OnInit, AfterViewInit, OnDestroy {
     getPdfContent(report: Report): Observable<Object>  {
         return new Observable((observer) => {
             let docDefinition = {...report.docproperty };
-            docDefinition['header'] = { text: 'bSCADA (based on FUXA by frangoteam)', style:[{fontSize: 6}]};
+            docDefinition['header'] = { text: 'AquaSolvusSCADA (based on FUXA by frangoteam)', style:[{fontSize: 6}]};
             docDefinition['footer'] = (currentPage, pageCount) => ({ text: currentPage.toString() + ' / ' + pageCount, style:[{alignment: 'right', fontSize: 8}]});
             // first resolve async images from server
             this.checkImages(report.content.items.filter(item => item.type === this.itemChartType)).subscribe((images: ImageItem[] ) => {

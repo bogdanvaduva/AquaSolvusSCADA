@@ -1,18 +1,18 @@
-# PRD 026 — bSCADA gets its own repository, docs site, Docker image and desktop identity
+# PRD 026 — AquaSolvusSCADA gets its own repository, docs site, Docker image and desktop identity
 
 Status: Approved 2026-12-16 by the project owner ("approved, use ghcr and the github.io redirect repo. approve
-everything"). Follows spec 025 (`docs/specs/025-rebrand-bscada`), which renamed
+everything"). Follows spec 025 (`docs/specs/025-rebrand-aquasolvusscada`), which renamed
 everything people read but kept the addresses and the identities that existing users depend on.
 
 ## Problem
 
-After spec 025 the product is called bSCADA, but:
+After spec 025 the product is called AquaSolvusSCADA, but:
 
 - the GitHub repository and the docs site are still at `bogdanvaduva/FUXA-B` and
   `bogdanvaduva.github.io/FUXA-B`, so every link, clone command and Help menu entry carries the old name;
 - the install docs tell people to run upstream's Docker image (`frangoteam/fuxa`) and upstream's npm
-  package (`@frangoteam/fuxa`), which do **not** contain anything bSCADA adds (PostgreSQL project store,
-  editing together, high availability, scaling, gateways, ...). There is no bSCADA image to run: the
+  package (`@frangoteam/fuxa`), which do **not** contain anything AquaSolvusSCADA adds (PostgreSQL project store,
+  editing together, high availability, scaling, gateways, ...). There is no AquaSolvusSCADA image to run: the
   image workflows only produce a 7-day download, and the GHCR workflow never runs (it waits for a `main`
   branch) and is named `my-app`;
 - the desktop app is still identified as FUXA by the operating system (application id, npm name, the
@@ -20,8 +20,8 @@ After spec 025 the product is called bSCADA, but:
 
 ## Users
 
-- People who find, clone, link to or install bSCADA.
-- Docker users who want the bSCADA features in a container.
+- People who find, clone, link to or install AquaSolvusSCADA.
+- Docker users who want the AquaSolvusSCADA features in a container.
 - Desktop users, whose settings and projects must survive the change.
 - Existing links in bookmarks, issues, posts and other sites.
 
@@ -29,9 +29,9 @@ After spec 025 the product is called bSCADA, but:
 
 ### Repository and docs site
 
-- **FR-1** The GitHub repository is named **bSCADA** (`bogdanvaduva/bSCADA`). Existing clones, remotes
+- **FR-1** The GitHub repository is named **AquaSolvusSCADA** (`bogdanvaduva/AquaSolvusSCADA`). Existing clones, remotes
   and links to the old repository address keep working (GitHub's redirect from the old name).
-- **FR-2** The docs site is served at `bogdanvaduva.github.io/bSCADA/`.
+- **FR-2** The docs site is served at `bogdanvaduva.github.io/AquaSolvusSCADA/`.
 - **FR-3** Every link to an old docs page (`bogdanvaduva.github.io/FUXA-B/<page>/`, with or without an
   anchor, including the older `Using-FUXA-B` page) lands on the same page and anchor of the new site.
 - **FR-4** Every link the project itself gives (README, docs, CONTRIBUTING, SECURITY, CHANGELOG
@@ -42,20 +42,20 @@ After spec 025 the product is called bSCADA, but:
 
 ### Docker image
 
-- **FR-6** A bSCADA Docker image is published to a public registry under the name **bscada**, for the
+- **FR-6** A AquaSolvusSCADA Docker image is published to a public registry under the name **aquasolvusscada**, for the
   same platforms the image is built for today, with a version tag (the release version) and `latest`.
 - **FR-7** A release publishes the image automatically; publishing can also be started by hand. The
   workflows that publish nothing, or publish under a wrong name, are removed or fixed.
-- **FR-8** The install docs (Docker, docker compose, base path, Node-RED example) use the bSCADA image.
+- **FR-8** The install docs (Docker, docker compose, base path, Node-RED example) use the AquaSolvusSCADA image.
   The volume paths inside the container stay as they are, so existing compose files and volumes keep
   working with the new image.
-- **FR-9** The docs no longer tell people to install upstream's npm package as if it were bSCADA: they
-  say bSCADA is installed from source, the desktop / headless builds or Docker, and mention the npm
+- **FR-9** The docs no longer tell people to install upstream's npm package as if it were AquaSolvusSCADA: they
+  say AquaSolvusSCADA is installed from source, the desktop / headless builds or Docker, and mention the npm
   package only as upstream FUXA (or not at all).
 
 ### Desktop identity
 
-- **FR-10** The desktop app is identified as bSCADA by the operating system: application id, npm name and
+- **FR-10** The desktop app is identified as AquaSolvusSCADA by the operating system: application id, npm name and
   the folder that holds its settings and projects.
 - **FR-11** The first start of the renamed desktop app finds the settings, projects and data of the
   FUXA-identified app on that computer and carries them over, without the user doing anything. The old
@@ -76,20 +76,20 @@ After spec 025 the product is called bSCADA, but:
   `FuxaRemote` and the built-in device `FUXA`, `fuxaScriptAPI`, Node-RED node types, the paths inside the
   Docker image). Spec 025 ADR-001 keeps them; renaming them would break existing installations and every
   upstream merge.
-- Publishing bSCADA to npm.
+- Publishing AquaSolvusSCADA to npm.
 - Deleting or rewriting old releases, tags and the git history.
 
 ## Acceptance criteria
 
-- **AC-1** The repository is reachable at `github.com/bogdanvaduva/bSCADA`; `git fetch` from a clone
+- **AC-1** The repository is reachable at `github.com/bogdanvaduva/AquaSolvusSCADA`; `git fetch` from a clone
   whose remote is the old address still works. (FR-1)
-- **AC-2** `bogdanvaduva.github.io/bSCADA/` serves the docs; the old address of a page, with an anchor,
+- **AC-2** `bogdanvaduva.github.io/AquaSolvusSCADA/` serves the docs; the old address of a page, with an anchor,
   lands on the same page and anchor of the new site, checked in a browser for the home page, a deep page
   and `Using-FUXA-B`. (FR-2, FR-3)
 - **AC-3** The brand check fails on "FUXA-B" in an address outside the allowed places, and passes on
   the repository. (FR-4, FR-5)
 - **AC-4** The editor's and the desktop app's Help links open the new site. (FR-4)
-- **AC-5** The image `bscada:<version>` and `bscada:latest` can be pulled from the registry and start a
+- **AC-5** The image `aquasolvusscada:<version>` and `aquasolvusscada:latest` can be pulled from the registry and start a
   working server; an existing compose file with only the image name changed starts with its volumes'
   data. (FR-6, FR-8)
 - **AC-6** The publishing workflow runs on a release and by hand; no workflow publishes under another
@@ -98,7 +98,7 @@ After spec 025 the product is called bSCADA, but:
   renamed app shows them; the old folder is still there afterwards; a second start does not copy again
   over newer data. (FR-10, FR-11)
 - **AC-8** The docs list how to install, upgrade and remove, and name no upstream package or image as
-  bSCADA. (FR-8, FR-9, FR-12, FR-13)
+  AquaSolvusSCADA. (FR-8, FR-9, FR-12, FR-13)
 - **AC-9** Client and server test suites pass at their baselines. (all)
 
 ## Steps only the project owner can do

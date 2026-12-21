@@ -30,7 +30,7 @@ export class MapsLocationPropertyComponent implements OnInit {
     /** fields of the items of the selected Repeater data (suggestions for the field inputs) */
     itemFields: string[] = [];
     itemFieldsError = '';
-    /** bSCADA: the Maps views (to choose where the location is shown) */
+    /** AquaSolvusSCADA: the Maps views (to choose where the location is shown) */
     mapViews: View[] = [];
     private defaultMapViewId: string;
     @ViewChild('flexActionsStandalone', { static: false }) flexActionsStandalone: FlexActionsStandaloneComponent;
@@ -198,13 +198,13 @@ export class MapsLocationPropertyComponent implements OnInit {
     }
 }
 
-/** bSCADA: the location to edit and the Maps view where it is added (preselected) */
+/** AquaSolvusSCADA: the location to edit and the Maps view where it is added (preselected) */
 export interface MapsLocationPropertyData {
     location: MapsLocation;
     mapViewId?: string;
 }
 
-/** bSCADA: the edited location and the Maps views that show it */
+/** AquaSolvusSCADA: the edited location and the Maps views that show it */
 export interface MapsLocationPropertyResult {
     location: MapsLocation;
     mapViewIds: string[];

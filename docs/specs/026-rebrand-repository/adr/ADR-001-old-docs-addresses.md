@@ -15,17 +15,17 @@ links to files).
   default branch). A path that no project site claims (`/FUXA-B/…` after the rename) is served from it.
 - It holds `FUXA-B/<page>/index.html` for every page of the site as built at the move, generated once by
   `tools/docs-redirects` from `mkdocs build` output. Each page redirects to the same path under
-  `/bSCADA/`, keeping the query and the `#anchor` (script), with a `meta refresh` and a canonical link
+  `/AquaSolvusSCADA/`, keeping the query and the `#anchor` (script), with a `meta refresh` and a canonical link
   for clients without script.
-- A root `404.html` redirects any other `/FUXA-B/…` path to `/bSCADA/…` the same way (pages added
+- A root `404.html` redirects any other `/FUXA-B/…` path to `/AquaSolvusSCADA/…` the same way (pages added
   later, mistyped pages land on the new site's 404), and a root `index.html` sends the bare user site to
-  `/bSCADA/`.
-- The `Using-FUXA-B/` stub targets `Using-bSCADA/` directly (no chain through the new site's own
+  `/AquaSolvusSCADA/`.
+- The `Using-FUXA-B/` stub targets `Using-AquaSolvusSCADA/` directly (no chain through the new site's own
   redirect).
 - The set of old addresses is fixed at the move: the generator is run once, not on every docs build.
 
 ## Consequences
 
-- No credentials or new workflow in the bSCADA repository.
+- No credentials or new workflow in the AquaSolvusSCADA repository.
 - `bogdanvaduva.github.io/` itself now shows something (a redirect to the docs) instead of 404.
 - No repository named `FUXA-B` may be created later.

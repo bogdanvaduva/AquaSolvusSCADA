@@ -258,9 +258,9 @@ if (oidcErrors.length) {
 }
 const version = FUXA.version();
 if (version.indexOf('beta') > 0) {
-    logger.warn('bSCADA V.' + version);
+    logger.warn('AquaSolvusSCADA V.' + version);
 } else {
-    logger.info('bSCADA V.' + version);
+    logger.info('AquaSolvusSCADA V.' + version);
 }
 
 // Check storage Database dir
@@ -378,7 +378,7 @@ settings.uiHost = settings.uiHost || "0.0.0.0";
 
 // Wait ending initialization
 events.once('init-runtime-ok', function () {
-    logger.info('bSCADA init in  ' + utils.endTime(startTime) + 'ms.');
+    logger.info('AquaSolvusSCADA init in  ' + utils.endTime(startTime) + 'ms.');
     startFuxa();
     initWebcamSnapshotCleanup();
 });
@@ -389,9 +389,9 @@ try {
 } catch (err) {
     if (err.code == 'unsupported_version') {
         logger.error('Unsupported version of node.js:', process.version);
-        logger.error('bSCADA requires node.js v6 or later');
+        logger.error('AquaSolvusSCADA requires node.js v6 or later');
     } else if (err.code == 'not_built') {
-        logger.error('bSCADA has not been built. See README.md for details');
+        logger.error('AquaSolvusSCADA has not been built. See README.md for details');
     } else {
         logger.error('Failed to start server:');
         if (err.stack) {

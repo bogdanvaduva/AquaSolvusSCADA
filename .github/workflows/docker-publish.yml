@@ -1,4 +1,4 @@
-# spec 026 ADR-002: publishes the bSCADA image ghcr.io/<owner>/bscada
+# spec 026 ADR-002: publishes the AquaSolvusSCADA image ghcr.io/<owner>/aquasolvusscada
 name: Publish Docker image
 
 on:
@@ -26,7 +26,7 @@ jobs:
         id: image
         run: |
           OWNER='${{ github.repository_owner }}'
-          echo "name=ghcr.io/${OWNER,,}/bscada" >> "$GITHUB_OUTPUT"
+          echo "name=ghcr.io/${OWNER,,}/aquasolvusscada" >> "$GITHUB_OUTPUT"
 
       - name: Set up QEMU
         uses: docker/setup-qemu-action@v3
@@ -52,8 +52,8 @@ jobs:
             type=raw,value=latest,enable=${{ github.event_name == 'release' }}
             type=raw,value=${{ inputs.tag }},enable=${{ github.event_name == 'workflow_dispatch' }}
           labels: |
-            org.opencontainers.image.title=bSCADA
-            org.opencontainers.image.description=bSCADA (based on FUXA): web SCADA/HMI
+            org.opencontainers.image.title=AquaSolvusSCADA
+            org.opencontainers.image.description=AquaSolvusSCADA (based on FUXA): web SCADA/HMI
 
       - name: Build and push
         uses: docker/build-push-action@v6

@@ -2,7 +2,7 @@
 
 /**
  * The image of a report chart, drawn by the plugin "Chart image for Report" (chartjs-node-canvas 5, chart.js 4).
- * bSCADA (spec 029, ADR-005): one configuration for tag and Repeater data charts; the x axis is linear in
+ * AquaSolvusSCADA (spec 029, ADR-005): one configuration for tag and Repeater data charts; the x axis is linear in
  * milliseconds with our own ticks at whole hours or days (chart.js 4's time axis would need a date adapter).
  */
 

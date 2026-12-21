@@ -2,7 +2,7 @@
 'use strict';
 
 /**
- * bSCADA version: <major.minor.patch>-<commit count>. The base comes from server/package.json
+ * AquaSolvusSCADA version: <major.minor.patch>-<commit count>. The base comes from server/package.json
  * (any '-N' suffix dropped), the number is the commit count of the git checkout
  * (`git rev-list --count HEAD`).
  *

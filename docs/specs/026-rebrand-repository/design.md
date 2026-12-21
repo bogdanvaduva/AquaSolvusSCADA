@@ -22,21 +22,21 @@ function migrateFolder(oldDir, newDir, { skip = SKIP, log = console } = {}) → 
 
 ```js
 const { migrateFolder } = require('./migrate-profile');
-// spec 026 ADR-003: bSCADA folders; the first start copies those of the FUXA-named app once
+// spec 026 ADR-003: AquaSolvusSCADA folders; the first start copies those of the FUXA-named app once
 const appDataDir = app.getPath('appData');
-const profileDir = path.join(appDataDir, app.isPackaged ? 'bSCADA' : 'bscada');
+const profileDir = path.join(appDataDir, app.isPackaged ? 'AquaSolvusSCADA' : 'aquasolvusscada');
 migrateFolder(path.join(appDataDir, app.isPackaged ? 'FUXA' : 'fuxa'), profileDir);
 app.setPath('userData', profileDir);
 ...
-const configDir = path.join(appData, 'bscada-app');
+const configDir = path.join(appData, 'aquasolvusscada-app');
 migrateFolder(path.join(appData, 'fuxa-app'), configDir);
 ```
 
-Both run at module load, before `whenReady`. Default project folder `bSCADA-Project`.
+Both run at module load, before `whenReady`. Default project folder `AquaSolvusSCADA-Project`.
 
 ### `app/electron/package.json`
 
-`"name": "bscada"`, `build.appId` `com.bogdanvaduva.bscada`, `build.files` + `"migrate-profile.js"`,
+`"name": "aquasolvusscada"`, `build.appId` `com.bogdanvaduva.aquasolvusscada`, `build.files` + `"migrate-profile.js"`,
 `author` `Bogdan Vaduva` (as client / server). `package-lock.json` name updated.
 
 ### Test `client/test/desktop-migrate.test.cjs`
@@ -69,13 +69,13 @@ jobs:
       - id: meta
         uses: docker/metadata-action@v5
         with:
-          images: ghcr.io/${{ github.repository_owner }}/bscada
+          images: ghcr.io/${{ github.repository_owner }}/aquasolvusscada
           tags: |
             type=semver,pattern={{version}},enable=${{ github.event_name == 'release' }}
             type=semver,pattern={{major}}.{{minor}},enable=${{ github.event_name == 'release' }}
             type=raw,value=latest,enable=${{ github.event_name == 'release' }}
             type=raw,value=${{ inputs.tag }},enable=${{ github.event_name == 'workflow_dispatch' }}
-          labels: org.opencontainers.image.title=bSCADA
+          labels: org.opencontainers.image.title=AquaSolvusSCADA
       - uses: docker/build-push-action@v6   # platforms linux/amd64,linux/arm64,linux/arm/v7, push true, gha cache
 ```
 
@@ -86,17 +86,17 @@ Removed: `docker-ghcr.yml`, `docker_image.yml`, `docker_rc.yml`, `docker_release
 `branches: [master]`.
 
 Docs: `Installing-and-Running.md` (compose `image:`, `docker pull/run`, volumes line, base path),
-`HowTo-Node-Red.md` (`FUXA_IMAGE` build arg default and example → bscada image; the arg name is a
-technical name and stays). The npm section is replaced by "bSCADA is not published to npm; the
-`@frangoteam/fuxa` packages are upstream FUXA without bSCADA's features".
+`HowTo-Node-Red.md` (`FUXA_IMAGE` build arg default and example → aquasolvusscada image; the arg name is a
+technical name and stays). The npm section is replaced by "AquaSolvusSCADA is not published to npm; the
+`@frangoteam/fuxa` packages are upstream FUXA without AquaSolvusSCADA's features".
 
 ## 3. Redirect pages (ADR-001)
 
-`tools/docs-redirects/build.js <siteDir> <outDir> [--from FUXA-B] [--to bSCADA] [--host https://bogdanvaduva.github.io]`
+`tools/docs-redirects/build.js <siteDir> <outDir> [--from FUXA-B] [--to AquaSolvusSCADA] [--host https://bogdanvaduva.github.io]`
 
 - For every `index.html` under `siteDir` (relative dir `d`, `''` for the home page), write
   `outDir/<from>/<d>/index.html` redirecting to `<host>/<to>/<target>`; target = `d`, except the
-  mkdocs-redirects page `Using-FUXA-B/` → `Using-bSCADA/` (from `--map Using-FUXA-B/=Using-bSCADA/`,
+  mkdocs-redirects page `Using-FUXA-B/` → `Using-AquaSolvusSCADA/` (from `--map Using-FUXA-B/=Using-AquaSolvusSCADA/`,
   default as given).
 - Writes `outDir/404.html` (script: `/<from>/rest` → `/<to>/rest` + search + hash; anything else →
   `/<to>/`), `outDir/index.html` (→ `/<to>/`), `outDir/README.md` (what this repository is, never
@@ -110,18 +110,18 @@ anchor kept, the 404 rule for `/FUXA-B/x/y` and for other paths.
 
 ## 4. Switching the links (after the owner's rename)
 
-Every address in §5 of `data-model.md` → `bSCADA`. `git remote set-url origin
-https://github.com/bogdanvaduva/bSCADA.git`. Client change (Help link) → Build commit.
+Every address in §5 of `data-model.md` → `AquaSolvusSCADA`. `git remote set-url origin
+https://github.com/bogdanvaduva/AquaSolvusSCADA.git`. Client change (Help link) → Build commit.
 
 Brand test: drop the allowed matches for the repository, site and raw links and `cd FUXA-B/server`;
 allowed files add `docs/specs/026-rebrand-repository/` and `tools/docs-redirects/`; spec 025's
 protected `"name": "fuxa"` / `com.frangoteam.fuxa` and the `setPath` pin test are replaced by the
 ADR-003 checks; new test: the README, mkdocs `site_url` / `repo_url` and both package.json
-`repository.url` point to `bogdanvaduva/bSCADA`.
+`repository.url` point to `bogdanvaduva/AquaSolvusSCADA`.
 
 ## 5. Docs
 
 CHANGELOG Unreleased; `Installing-and-Running.md` (Docker, desktop: side by side install, the folders,
 removing the old app); `index.md` Known limitations entry; `Code-Architecture.md` "Names that stay
 fuxa" (desktop moved out, addresses); CONTRIBUTING (redirect repository warning, docs preview
-`/bSCADA/`); AGENTS.md brand rule (local).
+`/AquaSolvusSCADA/`); AGENTS.md brand rule (local).

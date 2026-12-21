@@ -102,7 +102,7 @@ export class MapsViewComponent implements AfterViewInit, OnDestroy {
             this.map = L.map('map').setView(startLocation, this.view.property?.startZoom || 13);
 
             L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                attribution: '&copy; bSCADA'
+                attribution: '&copy; AquaSolvusSCADA'
             }).addTo(this.map);
 
             this.loadMapsResources();
@@ -258,7 +258,7 @@ export class MapsViewComponent implements AfterViewInit, OnDestroy {
     }
 
     /**
-     * bSCADA: one marker for every item of the Repeater data of the location, at the latitude/longitude fields
+     * AquaSolvusSCADA: one marker for every item of the Repeater data of the location, at the latitude/longitude fields
      * of the item, with the name and the tag of the item (value and actions)
      */
     private loadDynamicLocation(loc: MapsLocation, token: number) {
@@ -479,7 +479,7 @@ export class MapsViewComponent implements AfterViewInit, OnDestroy {
                 return;
             }
             const point: MarkerPoint = marker?.['mapPoint'];
-            // bSCADA: one card per point (a dynamic location has a point per Repeater item)
+            // AquaSolvusSCADA: one card per point (a dynamic location has a point per Repeater item)
             const cardKey = location.id + (point?.key !== undefined ? '_' + point.key : '');
             if (this.cardPopups.has(cardKey)) {
                 this.bringPopupToFront(this.cardPopups.get(cardKey).popup);
@@ -505,7 +505,7 @@ export class MapsViewComponent implements AfterViewInit, OnDestroy {
             componentRef.instance.child = true;
             componentRef.instance.variablesMapping = variablesMapping;
             if (point?.item) {
-                // bSCADA: the item fields as placeholder values of the card ('@name', '@tags.Temperature' bound to the tag)
+                // AquaSolvusSCADA: the item fields as placeholder values of the card ('@name', '@tags.Temperature' bound to the tag)
                 componentRef.instance.placeholderValues = RepeaterComponent.getPlaceholderValues(point.item);
             }
             // unique ids for each card, so cards of the same view bound to different tags don't conflict

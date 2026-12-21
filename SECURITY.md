@@ -2,11 +2,11 @@
 
 ## Reporting a Vulnerability
 
-If you discover a security vulnerability in bSCADA, please report it privately through GitHub:
+If you discover a security vulnerability in AquaSolvusSCADA, please report it privately through GitHub:
 
-[Report a vulnerability](https://github.com/bogdanvaduva/bSCADA/security/advisories/new) (repository **Security** tab → **Report a vulnerability**)
+[Report a vulnerability](https://github.com/bogdanvaduva/AquaSolvusSCADA/security/advisories/new) (repository **Security** tab → **Report a vulnerability**)
 
-bSCADA is based on [FUXA](https://github.com/frangoteam/FUXA). If the issue is also in upstream FUXA, report it to the FUXA maintainers as their [security policy](https://github.com/frangoteam/FUXA/blob/master/SECURITY.md) describes.
+AquaSolvusSCADA is based on [FUXA](https://github.com/frangoteam/FUXA). If the issue is also in upstream FUXA, report it to the FUXA maintainers as their [security policy](https://github.com/frangoteam/FUXA/blob/master/SECURITY.md) describes.
 
 Please **do not open a public GitHub issue for security vulnerabilities**.
 
@@ -18,7 +18,7 @@ Responsible disclosure helps us fix vulnerabilities before they are publicly dis
 
 ## Scope
 
-bSCADA is an industrial SCADA/HMI platform intended to run in **trusted environments** managed by system administrators.
+AquaSolvusSCADA is an industrial SCADA/HMI platform intended to run in **trusted environments** managed by system administrators.
 
 Certain features such as server-side scripting, automation logic, or device integrations are **intentional capabilities** of the platform and not considered vulnerabilities when used as designed.
 
@@ -33,13 +33,13 @@ The following configurations are considered insecure by design and are out of sc
 - Scenarios requiring the administrator to explicitly disable security features
 - Reports demonstrating access to functionality that is intentionally exposed when security is disabled
 
-When `secureEnabled=false`, bSCADA operates in an unsecured mode intended only for trusted environments. Behavior resulting from the absence of authentication or authorization in this mode is not considered a security vulnerability.
+When `secureEnabled=false`, AquaSolvusSCADA operates in an unsecured mode intended only for trusted environments. Behavior resulting from the absence of authentication or authorization in this mode is not considered a security vulnerability.
 
 ---
 
 ## Supported Versions
 
-The **latest stable release** of bSCADA is the only version that receives security updates.
+The **latest stable release** of AquaSolvusSCADA is the only version that receives security updates.
 
 Before reporting a vulnerability, please verify that the issue still exists in the latest version.
 
@@ -53,4 +53,4 @@ When appropriate, security-related fixes will be documented in the release notes
 
 ---
 
-Thank you for helping improve the security of bSCADA.
+Thank you for helping improve the security of AquaSolvusSCADA.

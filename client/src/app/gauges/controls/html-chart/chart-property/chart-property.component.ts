@@ -99,14 +99,14 @@ export class ChartPropertyComponent implements OnInit, OnDestroy {
         }
     }
 
-    /** bSCADA: the chosen definition draws the rows of a Repeater data line (spec 028) */
+    /** AquaSolvusSCADA: the chosen definition draws the rows of a Repeater data line (spec 028) */
     isReportChart(): boolean {
         return isReportSource(this.chartCtrl.value?.source);
     }
 
     onChartChanged() {
         if (this.isReportChart()) {
-            // bSCADA: Repeater data is drawn as History, Last range is the period it opens with (spec 028)
+            // AquaSolvusSCADA: Repeater data is drawn as History, Last range is the period it opens with (spec 028)
             this.chartViewValue = ChartViewType.history;
             if (!ChartRangeType[this.options.lastRange]) {
                 this.options.lastRange = <any>Utils.getEnumKey(ChartRangeType, ChartRangeType.last8h);

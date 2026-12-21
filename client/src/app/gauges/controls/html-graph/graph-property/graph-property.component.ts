@@ -36,7 +36,7 @@ export class GraphPropertyComponent implements OnInit, OnDestroy {
     defaultColor = Utils.defaultColor;
     lastRangeType = GraphRangeType;
     dateGroupType = GraphDateGroupType;
-    /** bSCADA: the periods of a graph fed by Repeater data, as in its toolbar (spec 028) */
+    /** AquaSolvusSCADA: the periods of a graph fed by Repeater data, as in its toolbar (spec 028) */
     reportRangeType = ChartRangeType;
     dataXType = Utils.getEnumKey(GraphBarXType, GraphBarXType.date);
 
@@ -109,7 +109,7 @@ export class GraphPropertyComponent implements OnInit, OnDestroy {
             this.data.settings.property.type = this.graphCtrl.value.type;
             if (this.data.settings.type.endsWith('bar')) {
                 if (this.isReportGraph(this.graphCtrl.value)) {
-                    // bSCADA: Last range is the period a Repeater data graph opens with; group and offline don't apply
+                    // AquaSolvusSCADA: Last range is the period a Repeater data graph opens with; group and offline don't apply
                     this.options.lastRange = <any>(ChartRangeType[this.options.lastRange] ? this.options.lastRange : 'last1d');
                     this.options.dateGroup = null;
                 } else if (!this.isDateTime(this.graphCtrl.value)) {

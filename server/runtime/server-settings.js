@@ -294,7 +294,7 @@ function validate(body, current) {
             if (o.groupsMapping !== undefined) {
                 const mapping = o.groupsMapping;
                 if (!_isObject(mapping) || Object.keys(mapping).length > 200) {
-                    error('oidc.groupsMapping', 'must be at most 200 lines "IdP group = bSCADA group"');
+                    error('oidc.groupsMapping', 'must be at most 200 lines "IdP group = AquaSolvusSCADA group"');
                 } else {
                     const map = {};
                     Object.keys(mapping).forEach(name => {
@@ -302,7 +302,7 @@ function validate(body, current) {
                         const okName = name.trim() && name.length <= 128 && !CONTROL.test(name);
                         const okGroup = Number.isInteger(group) || (typeof group === 'string' && group.trim() && group.length <= 128 && !CONTROL.test(group));
                         if (!okName || !okGroup) {
-                            error('oidc.groupsMapping', `'${name.slice(0, 60)}' is not a valid line "IdP group = bSCADA group"`);
+                            error('oidc.groupsMapping', `'${name.slice(0, 60)}' is not a valid line "IdP group = AquaSolvusSCADA group"`);
                         } else {
                             map[name.trim()] = typeof group === 'string' ? group.trim() : group;
                         }

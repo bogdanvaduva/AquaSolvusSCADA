@@ -26,12 +26,12 @@ module.exports = {
     },
     start: function () {
         return runtime.start().then(function () {
-            logger.info('bSCADA started!');
+            logger.info('AquaSolvusSCADA started!');
         });
     },
     stop: function () {
         return runtime.stop().then(function () {
-            logger.info('bSCADA stopped!');
+            logger.info('AquaSolvusSCADA stopped!');
         })
     },
     /** process end: give up the high availability lease (docs/specs/004-high-availability) */

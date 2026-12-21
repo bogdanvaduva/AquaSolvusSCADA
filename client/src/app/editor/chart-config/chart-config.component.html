@@ -15,7 +15,7 @@
                 </span>
                 <mat-icon (click)="onSelectChart(chart)" [matMenuTriggerFor]="optionsgMenu">more_vert</mat-icon>
                 <mat-menu #optionsgMenu [overlapTrigger]="false">
-                    <!-- bSCADA: tag lines first, then the switch to Repeater data, which hides them (spec 028) -->
+                    <!-- AquaSolvusSCADA: tag lines first, then the switch to Repeater data, which hides them (spec 028) -->
                     <button mat-menu-item *ngIf="!chart.source" (click)="onAddChartLine(chart)" style="font-size: 14px;">
                         <mat-icon style="margin-right: unset">link</mat-icon>
                         {{'chart.config-addline' | translate}} {{'report.menu-tag' | translate}}
@@ -48,7 +48,7 @@
                     <span class="list-item-color">{{'chart.config-line-color' | translate}}</span>
                     <span class="list-item-color">{{'chart.config-line-fill' | translate}}</span>
                 </mat-list-item>
-                <!-- bSCADA: a chart fed by Repeater data shows its value columns (spec 028) -->
+                <!-- AquaSolvusSCADA: a chart fed by Repeater data shows its value columns (spec 028) -->
                 <div class="list-panel" *ngIf="selectedChart.source">
                     <mat-list-item class="list-item list-item-hover" (click)="onEditSource(selectedChart)">
                         <span class="list-item-remove"></span>

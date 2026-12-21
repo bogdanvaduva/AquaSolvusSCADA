@@ -4,14 +4,14 @@
 
 | Where | Old | New |
 |---|---|---|
-| GitHub repository | `bogdanvaduva/FUXA-B` | `bogdanvaduva/bSCADA` |
-| Docs site | `bogdanvaduva.github.io/FUXA-B/` | `bogdanvaduva.github.io/bSCADA/` |
-| Docker image | `frangoteam/fuxa` (upstream, in docs) | `ghcr.io/bogdanvaduva/bscada` |
-| Desktop `appId` | `com.frangoteam.fuxa` | `com.bogdanvaduva.bscada` |
-| Desktop npm name | `fuxa` | `bscada` |
-| Desktop profile folder | `<appData>/FUXA` (packaged), `<appData>/fuxa` (`electron .`) | `<appData>/bSCADA`, `<appData>/bscada` |
-| Desktop config folder | `<appData>/fuxa-app` | `<appData>/bscada-app` |
-| Desktop default project folder | `~/FUXA-Project` | `~/bSCADA-Project` |
+| GitHub repository | `bogdanvaduva/FUXA-B` | `bogdanvaduva/AquaSolvusSCADA` |
+| Docs site | `bogdanvaduva.github.io/FUXA-B/` | `bogdanvaduva.github.io/AquaSolvusSCADA/` |
+| Docker image | `frangoteam/fuxa` (upstream, in docs) | `ghcr.io/bogdanvaduva/aquasolvusscada` |
+| Desktop `appId` | `com.frangoteam.fuxa` | `com.bogdanvaduva.aquasolvusscada` |
+| Desktop npm name | `fuxa` | `aquasolvusscada` |
+| Desktop profile folder | `<appData>/FUXA` (packaged), `<appData>/fuxa` (`electron .`) | `<appData>/AquaSolvusSCADA`, `<appData>/aquasolvusscada` |
+| Desktop config folder | `<appData>/fuxa-app` | `<appData>/aquasolvusscada-app` |
+| Desktop default project folder | `~/FUXA-Project` | `~/AquaSolvusSCADA-Project` |
 
 ## 2. Added
 

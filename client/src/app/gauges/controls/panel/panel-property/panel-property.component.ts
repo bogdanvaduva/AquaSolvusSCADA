@@ -5,7 +5,7 @@ import { FlexDeviceTagValueType } from '../../../gauge-property/flex-device-tag/
 import { TemplateParams } from '../../../../_helpers/template-params';
 
 /**
- * bSCADA: spec 030. A Panel embeds a view; this dialog also fills the template parameters of that view
+ * AquaSolvusSCADA: spec 030. A Panel embeds a view; this dialog also fills the template parameters of that view
  * (designed with '@name' placeholders only): each name gets a tag of any device, a fixed value or a field
  * of the hosting view/item, and the values of the hosting view can be inherited.
  */

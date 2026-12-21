@@ -1,6 +1,6 @@
-site_name: bSCADA Documentation
-site_description: bSCADA is a web-based SCADA / HMI / Dashboard / IIoT platform, based on FUXA (an open-source fork) with OpenID Connect SSO, PostgreSQL project storage and migration, scheduler, remote bSCADA servers and Node-RED.
-site_url: https://bogdanvaduva.github.io/bSCADA/
+site_name: AquaSolvusSCADA Documentation
+site_description: AquaSolvusSCADA is a web-based SCADA / HMI / Dashboard / IIoT platform, based on FUXA (an open-source fork) with OpenID Connect SSO, PostgreSQL project storage and migration, scheduler, remote AquaSolvusSCADA servers and Node-RED.
+site_url: https://bogdanvaduva.github.io/AquaSolvusSCADA/
 
 theme:
   name: material
@@ -31,7 +31,7 @@ nav:
   - Getting Started:
       - Installing and Running: Installing-and-Running.md
       - First project: Getting-Started.md
-      - Using the SCADA features: Using-bSCADA.md
+      - Using the SCADA features: Using-AquaSolvusSCADA.md
       - Setup scenarios: Setup-Scenarios.md
   - HowTo:
       - Working in the editor: Editor.md
@@ -64,7 +64,7 @@ nav:
           - Project storage schema: storage-schema.md
       - Several servers and sites:
           - Gateways: HowTo-Gateway.md
-          - Remote bSCADA servers: HowTo-Remote-FUXA.md
+          - Remote AquaSolvusSCADA servers: HowTo-Remote-FUXA.md
           - Several projects running: HowTo-Project-Runtimes.md
           - Editing together: HowTo-Editing-Together.md
           - High availability: HowTo-High-Availability.md
@@ -75,7 +75,7 @@ plugins:
   - search
   - redirects:
       redirect_maps:
-        Using-FUXA-B.md: Using-bSCADA.md
+        Using-FUXA-B.md: Using-AquaSolvusSCADA.md
         HowTo-View.md: HowTo-Views.md
         HowTo-bind-Controls.md: HowTo-Views.md
         HowTo-bind-Shapes.md: HowTo-Views.md
@@ -87,7 +87,7 @@ plugins:
 extra:
   social:
     - icon: fontawesome/brands/github
-      link: https://github.com/bogdanvaduva/bSCADA
+      link: https://github.com/bogdanvaduva/AquaSolvusSCADA
       name: GitHub Repository
 
     - icon: fontawesome/brands/discord
@@ -95,6 +95,6 @@ extra:
       name: Discord Community
 
 copyright: >
-  <a href="https://github.com/bogdanvaduva/bSCADA" target="_blank" rel="noopener">bSCADA</a>
+  <a href="https://github.com/bogdanvaduva/AquaSolvusSCADA" target="_blank" rel="noopener">AquaSolvusSCADA</a>
   — based on <a href="https://github.com/frangoteam/FUXA" target="_blank" rel="noopener">FUXA</a>
   by frangoteam

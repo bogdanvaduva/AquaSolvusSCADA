@@ -16,7 +16,7 @@ function Report(_property, _runtime, _deps) {
     var property = _property;
     var runtime = _runtime;
     var logger = runtime.logger;
-    // bSCADA (spec 029): replaceable for tests
+    // AquaSolvusSCADA (spec 029): replaceable for tests
     var images = (_deps && _deps.imageGenerator) || imageGenerator;
     var repeaterRows = (_deps && _deps.repeaterRows) || repeaterRowsModule;
     var currentTime = 0;
@@ -60,7 +60,7 @@ function Report(_property, _runtime, _deps) {
     }
 
     /**
-     * bSCADA (spec 029): the preview of a chart item in the report editor: { image (base64 or null), notes };
+     * AquaSolvusSCADA (spec 029): the preview of a chart item in the report editor: { image (base64 or null), notes };
      * a Repeater data chart draws the rows of the item's period, a tag chart sample values (as getChartImage)
      */
     this.getChartPreview = function (item) {
@@ -514,7 +514,7 @@ const ReportSchedulingType = {
     month: 'month',
 }
 
-/** bSCADA (spec 029): the notes under a chart, when the server translations are not available */
+/** AquaSolvusSCADA (spec 029): the notes under a chart, when the server translations are not available */
 const NOTES_EN = {
     'report-chart-not-found': "Chart '{{chart}}': its definition or its Repeater data line no longer exists.",
     'report-chart-timeout': "Chart '{{chart}}': the data took longer than the time per load and was not drawn.",

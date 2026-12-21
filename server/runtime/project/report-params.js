@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * bSCADA: parameters of the Repeater data lines that feed a Chart or Graph (spec 028, ADR-002).
+ * AquaSolvusSCADA: parameters of the Repeater data lines that feed a Chart or Graph (spec 028, ADR-002).
  * '@name' in the SQL of a line is compiled into the database's own bound parameter ('?N' for SQLite, '$N' for
  * PostgreSQL): a value never becomes part of the SQL text. Strings, quoted names, comments and PostgreSQL dollar
  * quotes are copied unchanged. No dependencies.

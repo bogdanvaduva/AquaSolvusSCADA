@@ -21,7 +21,7 @@
                     </mat-option>
                 </mat-select>
             </div>
-            <!-- bSCADA: a bar graph fed by Repeater data opens with this period, the toolbar changes it (spec 028) -->
+            <!-- AquaSolvusSCADA: a bar graph fed by Repeater data opens with this period, the toolbar changes it (spec 028) -->
             <ng-container *ngIf="graphType === graphBarType && isReportGraph(graphCtrl.value)">
                 <div class="my-form-field section-item mt5 inbk" style="width: 120px">
                     <span>{{'graph.property-date-last-range' | translate}}</span>

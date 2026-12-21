@@ -71,7 +71,7 @@ Each level can run **actions** when it becomes active:
 
 ![](images/fuxa-alarms3.gif)
 
-Keep protective actions (stopping a machine) in the PLC: an alarm action runs only while the bSCADA server runs.
+Keep protective actions (stopping a machine) in the PLC: an alarm action runs only while the AquaSolvusSCADA server runs.
 
 ## Notifications
 

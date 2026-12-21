@@ -177,7 +177,7 @@ export class GraphConfigComponent implements OnInit {
         });
     }
 
-    /** bSCADA: the tags of the sources or the rows of a Repeater data line (spec 028) */
+    /** AquaSolvusSCADA: the tags of the sources or the rows of a Repeater data line (spec 028) */
     onEditSource(graph: Graph) {
         this.onSelectGraph(graph);
         const dialogRef = this.dialog.open(ReportSourceComponent, {

@@ -10,10 +10,10 @@ need migrations for every store and break scripts, reverse proxies, Node-RED flo
 
 ## Decision
 
-**Changes to bSCADA** — any text whose job is to name this product to a person: page and window titles,
+**Changes to AquaSolvusSCADA** — any text whose job is to name this product to a person: page and window titles,
 loading screen, menu and dialog titles, help texts, log lines, CLI help, docs, README, release artifact
-names, code comments marking fork-specific code (`FUXA-B:` → `bSCADA:`), and the **labels** of the
-device types "FUXA Server" / "FUXA Remote" ("bSCADA server", "Remote bSCADA server").
+names, code comments marking fork-specific code (`FUXA-B:` → `AquaSolvusSCADA:`), and the **labels** of the
+device types "FUXA Server" / "FUXA Remote" ("AquaSolvusSCADA server", "Remote AquaSolvusSCADA server").
 
 **Stays "fuxa"** — every technical name:
 
@@ -33,15 +33,15 @@ Text naming **upstream FUXA** (credits, its wiki, compatibility) keeps saying FU
 ## Consequences
 
 No migration and no compatibility layer. Existing installations update without any action. The two
-names coexist in the code (bSCADA in texts, fuxa in identifiers); the list above goes into AGENTS.md and
+names coexist in the code (AquaSolvusSCADA in texts, fuxa in identifiers); the list above goes into AGENTS.md and
 `docs/Code-Architecture.md`, and a regression test checks that the protected names are still present.
 A deeper rename (environment variable aliases, Docker image names) stays possible later as its own spec.
 
 ## Amendment (2026-12-16, approved)
 
 The client and server npm package names are brand, not technical names: nothing installs, requires or
-stores them (both packages are private apps, never published or depended on). They become `bscada`
-(client) and `bscada-server` (server), the `author` of both is Bogdan Vaduva, and the server's
+stores them (both packages are private apps, never published or depended on). They become `aquasolvusscada`
+(client) and `aquasolvusscada-server` (server), the `author` of both is Bogdan Vaduva, and the server's
 `repository.url` points to the fork (`github.com/bogdanvaduva/FUXA-B`). The desktop package keeps the
 name `fuxa`, because Electron derives the `electron .` profile folder from it (ADR-003). The brand test
 checks the new names and the kept desktop name.

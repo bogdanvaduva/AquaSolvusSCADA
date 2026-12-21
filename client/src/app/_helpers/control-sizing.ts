@@ -1,5 +1,5 @@
 /**
- * bSCADA: spec 027 (docs/specs/027-percentage-sizing), rules of the controls sized in percent of the space
+ * AquaSolvusSCADA: spec 027 (docs/specs/027-percentage-sizing), rules of the controls sized in percent of the space
  * where the view is shown. Pure functions: used by the runtime layout (view-sizing-layout.ts) and the editor.
  */
 import type { GaugeSizing, SizeValue } from '../_models/hmi';

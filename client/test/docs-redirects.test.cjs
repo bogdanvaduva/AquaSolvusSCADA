@@ -11,8 +11,8 @@ const root = path.join(__dirname, '../..');
 const { build, redirectPage, targetFor } = require(path.join(root, 'tools/docs-redirects/build.js'));
 
 function fakeSite() {
-    const site = fs.mkdtempSync(path.join(os.tmpdir(), 'bscada-site-'));
-    for (const page of ['', 'Using-bSCADA/', 'Using-FUXA-B/', 'specs/024-draggable-dialogs/prd/']) {
+    const site = fs.mkdtempSync(path.join(os.tmpdir(), 'aquasolvusscada-site-'));
+    for (const page of ['', 'Using-AquaSolvusSCADA/', 'Using-FUXA-B/', 'specs/024-draggable-dialogs/prd/']) {
         fs.mkdirSync(path.join(site, page), { recursive: true });
         fs.writeFileSync(path.join(site, page, 'index.html'), '<html></html>');
     }
@@ -32,25 +32,25 @@ function follow(html, href) {
     return replaced;
 }
 
-test('every page of the site gets a redirect to the same page under /bSCADA/', () => {
+test('every page of the site gets a redirect to the same page under /AquaSolvusSCADA/', () => {
     const site = fakeSite();
-    const out = fs.mkdtempSync(path.join(os.tmpdir(), 'bscada-redirects-'));
+    const out = fs.mkdtempSync(path.join(os.tmpdir(), 'aquasolvusscada-redirects-'));
     const written = build({ siteDir: site, outDir: out });
-    assert.deepEqual(written.map(w => w.from), ['/FUXA-B/', '/FUXA-B/Using-FUXA-B/', '/FUXA-B/Using-bSCADA/', '/FUXA-B/specs/024-draggable-dialogs/prd/']);
+    assert.deepEqual(written.map(w => w.from), ['/FUXA-B/', '/FUXA-B/Using-AquaSolvusSCADA/', '/FUXA-B/Using-FUXA-B/', '/FUXA-B/specs/024-draggable-dialogs/prd/']);
     const deep = fs.readFileSync(path.join(out, 'FUXA-B/specs/024-draggable-dialogs/prd/index.html'), 'utf8');
-    assert.match(deep, /content="0; url=https:\/\/bogdanvaduva\.github\.io\/bSCADA\/specs\/024-draggable-dialogs\/prd\/"/);
-    assert.match(deep, /rel="canonical" href="https:\/\/bogdanvaduva\.github\.io\/bSCADA\/specs\/024-draggable-dialogs\/prd\/"/);
+    assert.match(deep, /content="0; url=https:\/\/bogdanvaduva\.github\.io\/AquaSolvusSCADA\/specs\/024-draggable-dialogs\/prd\/"/);
+    assert.match(deep, /rel="canonical" href="https:\/\/bogdanvaduva\.github\.io\/AquaSolvusSCADA\/specs\/024-draggable-dialogs\/prd\/"/);
     assert.equal(follow(deep, 'https://bogdanvaduva.github.io/FUXA-B/specs/024-draggable-dialogs/prd/?q=1#ac-3'),
-        'https://bogdanvaduva.github.io/bSCADA/specs/024-draggable-dialogs/prd/?q=1#ac-3');
+        'https://bogdanvaduva.github.io/AquaSolvusSCADA/specs/024-draggable-dialogs/prd/?q=1#ac-3');
     // the old in-site redirect goes straight to its target
     const using = fs.readFileSync(path.join(out, 'FUXA-B/Using-FUXA-B/index.html'), 'utf8');
     assert.equal(follow(using, 'https://bogdanvaduva.github.io/FUXA-B/Using-FUXA-B/#moving-dialogs'),
-        'https://bogdanvaduva.github.io/bSCADA/Using-bSCADA/#moving-dialogs');
+        'https://bogdanvaduva.github.io/AquaSolvusSCADA/Using-AquaSolvusSCADA/#moving-dialogs');
     // home page, root of the user site, extras
     assert.equal(follow(fs.readFileSync(path.join(out, 'FUXA-B/index.html'), 'utf8'), 'https://bogdanvaduva.github.io/FUXA-B/'),
-        'https://bogdanvaduva.github.io/bSCADA/');
+        'https://bogdanvaduva.github.io/AquaSolvusSCADA/');
     assert.equal(follow(fs.readFileSync(path.join(out, 'index.html'), 'utf8'), 'https://bogdanvaduva.github.io/'),
-        'https://bogdanvaduva.github.io/bSCADA/');
+        'https://bogdanvaduva.github.io/AquaSolvusSCADA/');
     assert.ok(fs.existsSync(path.join(out, '.nojekyll')));
     assert.match(fs.readFileSync(path.join(out, 'README.md'), 'utf8'), /Never create a repository named `FUXA-B`/);
     assert.ok(!fs.existsSync(path.join(out, 'FUXA-B/assets')));
@@ -60,19 +60,19 @@ test('every page of the site gets a redirect to the same page under /bSCADA/', (
 
 test('404.html sends any other old address to the same path on the new site', () => {
     const site = fakeSite();
-    const out = fs.mkdtempSync(path.join(os.tmpdir(), 'bscada-redirects-'));
+    const out = fs.mkdtempSync(path.join(os.tmpdir(), 'aquasolvusscada-redirects-'));
     build({ siteDir: site, outDir: out });
     const notFound = fs.readFileSync(path.join(out, '404.html'), 'utf8');
-    assert.equal(follow(notFound, 'https://bogdanvaduva.github.io/FUXA-B/HowTo-New/#x'), 'https://bogdanvaduva.github.io/bSCADA/HowTo-New/#x');
-    assert.equal(follow(notFound, 'https://bogdanvaduva.github.io/FUXA-B'), 'https://bogdanvaduva.github.io/bSCADA/');
-    assert.equal(follow(notFound, 'https://bogdanvaduva.github.io/other/page/'), 'https://bogdanvaduva.github.io/bSCADA/');
+    assert.equal(follow(notFound, 'https://bogdanvaduva.github.io/FUXA-B/HowTo-New/#x'), 'https://bogdanvaduva.github.io/AquaSolvusSCADA/HowTo-New/#x');
+    assert.equal(follow(notFound, 'https://bogdanvaduva.github.io/FUXA-B'), 'https://bogdanvaduva.github.io/AquaSolvusSCADA/');
+    assert.equal(follow(notFound, 'https://bogdanvaduva.github.io/other/page/'), 'https://bogdanvaduva.github.io/AquaSolvusSCADA/');
     fs.rmSync(site, { recursive: true, force: true });
     fs.rmSync(out, { recursive: true, force: true });
 });
 
 test('targets and escaping', () => {
-    assert.equal(targetFor('Using-FUXA-B/'), 'Using-bSCADA/');
+    assert.equal(targetFor('Using-FUXA-B/'), 'Using-AquaSolvusSCADA/');
     assert.equal(targetFor('HowTo-Gateway/'), 'HowTo-Gateway/');
     assert.match(redirectPage('https://x/a"b<c'), /url=https:\/\/x\/a&quot;b&lt;c/);
-    assert.throws(() => build({ siteDir: fs.mkdtempSync(path.join(os.tmpdir(), 'bscada-empty-')), outDir: os.tmpdir() }), /mkdocs build/);
+    assert.throws(() => build({ siteDir: fs.mkdtempSync(path.join(os.tmpdir(), 'aquasolvusscada-empty-')), outDir: os.tmpdir() }), /mkdocs build/);
 });

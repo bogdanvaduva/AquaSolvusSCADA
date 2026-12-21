@@ -13,7 +13,7 @@ identifies the app by `appId` (`com.frangoteam.fuxa`).
 
 ## Decision
 
-- `productName` becomes `bSCADA`; window titles, dialogs and the Help menu say bSCADA.
+- `productName` becomes `AquaSolvusSCADA`; window titles, dialogs and the Help menu say AquaSolvusSCADA.
 - Before the app is ready, `main.js` pins `userData` to the folder the app used so far
   (`<appData>/FUXA` packaged, `<appData>/fuxa` unpackaged), so nothing is moved or lost.
 - `appId` stays, so the new installer replaces the old installation; `fuxa-app` and the project

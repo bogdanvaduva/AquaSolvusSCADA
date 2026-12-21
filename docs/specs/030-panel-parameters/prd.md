@@ -6,7 +6,7 @@ everything for panel" (extend the Panel instead of a separate Template control, 
 
 ## 1. Why
 
-A bSCADA view is designed once and reused in many ways (Repeater, Panel, Target Device, variables mapping).
+A AquaSolvusSCADA view is designed once and reused in many ways (Repeater, Panel, Target Device, variables mapping).
 The Panel already embeds a view; it cannot hand it *named* values from several devices. With parameters, a
 view becomes a **template**: designed with names only (`@p1`, `@label`), instantiated by a Panel that fills
 each name with a tag of any device, a fixed value, or a field of the hosting view/Repeater item. An

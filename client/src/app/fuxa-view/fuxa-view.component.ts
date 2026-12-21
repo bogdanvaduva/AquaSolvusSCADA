@@ -58,7 +58,7 @@ export class FuxaViewComponent implements OnInit, AfterViewInit, OnDestroy {
     /** values of placeholders (e.g. { '@country': 'Italy' }) shown by the controls bound to them, set by a Repeater item click */
     @Input() placeholderValues: { [placeholder: string]: any } = null;
     @Input() viewIdPrefix: string;
-    /** bSCADA: spec 027, the view is scaled by its container (panel contain/stretch): percent sizes follow the designed size */
+    /** AquaSolvusSCADA: spec 027, the view is scaled by its container (panel contain/stretch): percent sizes follow the designed size */
     @Input() scaledByParent = false;
     @Output() onclose = new EventEmitter();
     @Output() ongoto: EventEmitter<string> = new EventEmitter();
@@ -83,7 +83,7 @@ export class FuxaViewComponent implements OnInit, AfterViewInit, OnDestroy {
     gaugeInput = '';
     gaugeInputCurrent = '';
     parent: FuxaViewComponent;
-    /** bSCADA: URL query params of the view (e.g. ?tagName=<tag id>), see applyVariableMappingTo */
+    /** AquaSolvusSCADA: URL query params of the view (e.g. ?tagName=<tag id>), see applyVariableMappingTo */
     windowParams = {};
     cardViewType = Utils.getEnumKey(ViewType, ViewType.cards);
 
@@ -98,7 +98,7 @@ export class FuxaViewComponent implements OnInit, AfterViewInit, OnDestroy {
     private zIndexCounter = 1000;
 
     private buttonActionDisposers: Array<() => void> = [];
-    /** bSCADA: spec 027, layout of the controls sized in percent */
+    /** AquaSolvusSCADA: spec 027, layout of the controls sized in percent */
     private sizingLayout: ViewSizingLayout = null;
 
     constructor(
@@ -115,7 +115,7 @@ export class FuxaViewComponent implements OnInit, AfterViewInit, OnDestroy {
     }
 
     ngOnInit() {
-        // bSCADA: URL query params of the view
+        // AquaSolvusSCADA: URL query params of the view
         const queryParams = this.route.snapshot?.queryParamMap;
         queryParams?.keys.forEach(key => {
             const value = queryParams.get(key);
@@ -311,7 +311,7 @@ export class FuxaViewComponent implements OnInit, AfterViewInit, OnDestroy {
                 this.viewRenderDelay = view.profile?.viewRenderDelay || 0;
             }
         } catch (err) {
-            console.error('bSCADA loadHmi error', err);
+            console.error('AquaSolvusSCADA loadHmi error', err);
         } finally {
             // Garantisce sempre il completamento
             setTimeout(() => {
@@ -322,7 +322,7 @@ export class FuxaViewComponent implements OnInit, AfterViewInit, OnDestroy {
     }
 
 
-    /** bSCADA: spec 027, size the controls set in percent to the space where the view is shown */
+    /** AquaSolvusSCADA: spec 027, size the controls set in percent to the space where the view is shown */
     private startSizingLayout(view: View) {
         this.stopSizingLayout();
         try {
@@ -348,7 +348,7 @@ export class FuxaViewComponent implements OnInit, AfterViewInit, OnDestroy {
             });
             this.sizingLayout.start();
         } catch (err) {
-            console.error('bSCADA sizing layout error', err);
+            console.error('AquaSolvusSCADA sizing layout error', err);
         }
     }
 
@@ -373,7 +373,7 @@ export class FuxaViewComponent implements OnInit, AfterViewInit, OnDestroy {
         return typeof value === 'object' ? JSON.stringify(value) : String(value);
     }
 
-    /** bSCADA: the value passed to the view for a text '@field' (also a dotted path), null otherwise */
+    /** AquaSolvusSCADA: the value passed to the view for a text '@field' (also a dotted path), null otherwise */
     private placeholderText(text: string): string {
         if (!this.placeholderValues || typeof text !== 'string' || !text.startsWith('@') || text.length < 2) {
             return null;
@@ -388,7 +388,7 @@ export class FuxaViewComponent implements OnInit, AfterViewInit, OnDestroy {
     }
 
     /**
-     * bSCADA: the '@' signals of a control's own definition (lines of a chart or graph) resolved to the tags of the
+     * AquaSolvusSCADA: the '@' signals of a control's own definition (lines of a chart or graph) resolved to the tags of the
      * placeholder values passed to the view (a Repeater item: { '@tags': '{"PR":{"id":..}}', ... }); null without
      */
     private placeholderSignals(settings: GaugeSettings): Record<string, string> {
@@ -444,11 +444,11 @@ export class FuxaViewComponent implements OnInit, AfterViewInit, OnDestroy {
                         continue;
                     }
                     // check language translation
-                    // bSCADA: a text '@field' that is no project text shows the value passed to the view (a Repeater
+                    // AquaSolvusSCADA: a text '@field' that is no project text shows the value passed to the view (a Repeater
                     // item or a map point: '@device' -> PMP_Siromex), as the Repeater does in its items
                     const textTranslated = this.languageService.getTranslation(items[key].property?.text)
                         ?? this.placeholderText(items[key].property?.text);
-                    // bSCADA: the '@' lines of a chart or graph take the tags of the values passed to the view
+                    // AquaSolvusSCADA: the '@' lines of a chart or graph take the tags of the values passed to the view
                     // (e.g. the item of a Repeater whose button opened it: '@PR' or '@tags.PR' -> that item's tag)
                     const itemSignals = this.placeholderSignals(items[key]);
                     // init gauge and TagId
@@ -638,7 +638,7 @@ export class FuxaViewComponent implements OnInit, AfterViewInit, OnDestroy {
         if (!target || !target['variableId']) {
             return;
         }
-        // bSCADA: a control bound to 'tagName' shows the tag given by the URL param (?tagName=<tag id>)
+        // AquaSolvusSCADA: a control bound to 'tagName' shows the tag given by the URL param (?tagName=<tag id>)
         if (target.variableId === 'tagName' && this.windowParams['tagName']) {
             target.variableId = this.windowParams['tagName'];
             return;

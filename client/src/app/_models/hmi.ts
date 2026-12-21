@@ -218,13 +218,13 @@ export class GaugeSettings {
     lock = false;
     /** spec 008: database function (PostgreSQL) that decides this element's visibility for the signed-in user */
     visibility?: { fn: string };
-    /** bSCADA: spec 027, width/height/left/top in percent of the space where the view is shown */
+    /** AquaSolvusSCADA: spec 027, width/height/left/top in percent of the space where the view is shown */
     sizing?: GaugeSizing;
     constructor(public id: string, public type: string) {
     }
 }
 
-/** bSCADA: spec 027, unit of a control dimension; 'px' keeps the designed pixels of the SVG */
+/** AquaSolvusSCADA: spec 027, unit of a control dimension; 'px' keeps the designed pixels of the SVG */
 export type SizeUnit = 'px' | '%';
 
 export interface SizeValue {
@@ -553,7 +553,7 @@ export enum TemplateParamKind {
     item = 'item'
 }
 
-/** bSCADA: spec 030, one named parameter of a Template instance */
+/** AquaSolvusSCADA: spec 030, one named parameter of a Template instance */
 export interface GaugeTemplateParam {
     /** the placeholder name of the content view, with or without '@' */
     name: string;

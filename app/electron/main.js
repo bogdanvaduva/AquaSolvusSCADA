@@ -7,10 +7,10 @@ const { pathToFileURL } = require('url');
 const http = require('http');
 const { migrateFolder } = require('./migrate-profile');
 
-// spec 026 ADR-003: bSCADA profile folder; the first start copies the one of the FUXA-named app once
+// spec 026 ADR-003: AquaSolvusSCADA profile folder; the first start copies the one of the FUXA-named app once
 // (packaged: "FUXA"; started with `electron .`: "fuxa")
 const profileRoot = app.getPath('appData');
-const profileDir = path.join(profileRoot, app.isPackaged ? 'bSCADA' : 'bscada');
+const profileDir = path.join(profileRoot, app.isPackaged ? 'AquaSolvusSCADA' : 'aquasolvusscada');
 migrateFolder(path.join(profileRoot, app.isPackaged ? 'FUXA' : 'fuxa'), profileDir);
 app.setPath('userData', profileDir);
 
@@ -43,7 +43,7 @@ function getRecentProjectsMenuItems(win) {
                     await restartApp(dataDir, win);
                 } catch (error) {
                     console.error('Failed to open recent project:', error.message);
-                    await dialog.showErrorBox('bSCADA Error', `Failed to open project: ${error.message}`);
+                    await dialog.showErrorBox('AquaSolvusSCADA Error', `Failed to open project: ${error.message}`);
                     
                     // Remove invalid project from recent list
                     removeRecentProject(project.path);
@@ -58,7 +58,7 @@ function getRecentProjectsMenuItems(win) {
 
 // App configuration directory (stores config.json for recent projects)
 const appData = process.env.APPDATA || (process.platform === 'darwin' ? os.homedir() + '/Library/Application Support' : os.homedir() + '/.local/share');
-const configDir = path.join(appData, 'bscada-app');
+const configDir = path.join(appData, 'aquasolvusscada-app');
 // spec 026 ADR-003: recent projects and options of the FUXA-named app, copied once
 migrateFolder(path.join(appData, 'fuxa-app'), configDir);
 const configPath = path.join(configDir, 'config.json');
@@ -154,9 +154,9 @@ async function createNewProject(parentWin) {
     try {
         const { canceled, filePath } = await dialog.showSaveDialog(parentWin, {
             title: 'Create New Project',
-            defaultPath: path.join(os.homedir(), 'bSCADA-Project'),
+            defaultPath: path.join(os.homedir(), 'AquaSolvusSCADA-Project'),
             buttonLabel: 'Create',
-            filters: [{ name: 'bSCADA Project', extensions: [''] }],
+            filters: [{ name: 'AquaSolvusSCADA Project', extensions: [''] }],
             properties: ['createDirectory']
         });
         if (canceled || !filePath) return null;
@@ -170,7 +170,7 @@ async function createNewProject(parentWin) {
         return dataDir;
     } catch (error) {
         console.error('Error:', error.message);
-        await dialog.showErrorBox('bSCADA Error', `Failed to create project: ${error.message}`);
+        await dialog.showErrorBox('AquaSolvusSCADA Error', `Failed to create project: ${error.message}`);
         return null;
     }
 }
@@ -200,7 +200,7 @@ async function openProject(parentWin) {
         const dataDir = path.join(projectDir, 'data');
         const appDataDir = path.join(dataDir, '_appdata');
         
-        // Check if this is a valid bSCADA project
+        // Check if this is a valid AquaSolvusSCADA project
         await fs.access(dataDir);
         await fs.access(appDataDir);
         
@@ -208,7 +208,7 @@ async function openProject(parentWin) {
         return dataDir;
     } catch (error) {
         console.error('Failed to open project:', error.message);
-        await dialog.showErrorBox('bSCADA Error', `Invalid project: The selected folder is not a valid bSCADA project. Please select a folder containing a 'data/_appdata' directory.`);
+        await dialog.showErrorBox('AquaSolvusSCADA Error', `Invalid project: The selected folder is not a valid AquaSolvusSCADA project. Please select a folder containing a 'data/_appdata' directory.`);
         return null;
     }
 }
@@ -402,7 +402,7 @@ function createWindow() {
                             }
                         } catch (error) {
                             console.error('New project failed:', error.message);
-                            await dialog.showErrorBox('bSCADA Error', `New project failed: ${error.message}`);
+                            await dialog.showErrorBox('AquaSolvusSCADA Error', `New project failed: ${error.message}`);
                         }
                     }
                 },
@@ -419,7 +419,7 @@ function createWindow() {
                                     }
                                 } catch (error) {
                                     console.error('Open project failed:', error.message);
-                                    await dialog.showErrorBox('bSCADA Error', `Open project failed: ${error.message}`);
+                                    await dialog.showErrorBox('AquaSolvusSCADA Error', `Open project failed: ${error.message}`);
                                 }
                             }
                         },
@@ -457,8 +457,8 @@ function createWindow() {
             label: 'Help',
             submenu: [
                 {
-                    label: 'bSCADA Documentation',
-                    click: () => shell.openExternal('https://bogdanvaduva.github.io/bSCADA/')
+                    label: 'AquaSolvusSCADA Documentation',
+                    click: () => shell.openExternal('https://bogdanvaduva.github.io/AquaSolvusSCADA/')
                 }
             ]
         }
@@ -468,7 +468,7 @@ function createWindow() {
     return win;
 }
 
-// Wait for bSCADA HTTP server to become reachable
+// Wait for AquaSolvusSCADA HTTP server to become reachable
 async function waitForServer(url, timeoutMs = 30000, intervalMs = 1000) {
     const start = Date.now();
 
@@ -495,7 +495,7 @@ async function waitForServer(url, timeoutMs = 30000, intervalMs = 1000) {
     return false;
 }
 
-// Restart bSCADA server with new dataDir
+// Restart AquaSolvusSCADA server with new dataDir
 async function restartApp(dataDir, win) {
     console.log(`Restarting app with dataDir: ${dataDir}`);
 
@@ -529,13 +529,13 @@ async function restartApp(dataDir, win) {
         console.log(`Server started with dataDir: ${dataDir}`);
     } catch (error) {
         console.error(`Failed to start server: ${error.message}`);
-        await dialog.showErrorBox('bSCADA Error', `Failed to start server: ${error.message}`);
+        await dialog.showErrorBox('AquaSolvusSCADA Error', `Failed to start server: ${error.message}`);
         return;
     }
 
     // Reload UI
     try {
-        // Update loading screen to show bSCADA is loading
+        // Update loading screen to show AquaSolvusSCADA is loading
         const htmlPath = getHtmlPath('loading.html');
         await win.loadURL(pathToFileURL(htmlPath).href);
         
@@ -566,11 +566,11 @@ async function restartApp(dataDir, win) {
         }
     } catch (error) {
         console.error('Failed to load UI:', error.message);
-        await dialog.showErrorBox('bSCADA Error', `Failed to load UI: ${error.message}`);
+        await dialog.showErrorBox('AquaSolvusSCADA Error', `Failed to load UI: ${error.message}`);
     }
 }
 
-// Start bSCADA server and load UI
+// Start AquaSolvusSCADA server and load UI
 async function startApp(dataDir, win) {
     await restartApp(dataDir, win);
 }

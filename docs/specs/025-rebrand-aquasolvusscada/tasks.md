@@ -24,15 +24,15 @@ CHANGELOG, mkdocs), 2, 3, 4, 5. Then `npm run build`, check in Chromium, Build c
 
 - **Given** the sources outside the docs, **when** `brand.test.cjs` searches them, **then** no "FUXA-B"
   is found except the repository / site links (AC-1, code part).
-- **Given** every language file, **then** `sidenav.title` and `dlg.info-title` are `bSCADA` and the help,
-  tutorial and server property titles name bSCADA, not FUXA (AC-2).
+- **Given** every language file, **then** `sidenav.title` and `dlg.info-title` are `AquaSolvusSCADA` and the help,
+  tutorial and server property titles name AquaSolvusSCADA, not FUXA (AC-2).
 - **Given** the built app in Chromium, **when** it loads and the info dialog opens, **then** the tab
-  title, loading text, side menu title and dialog title say bSCADA and the dialog says "Based on FUXA by
+  title, loading text, side menu title and dialog title say AquaSolvusSCADA and the dialog says "Based on FUXA by
   frangoteam" (AC-2).
 - **Given** a device of type `FuxaServer` / `FuxaRemote`, **when** the device table and the type dropdown
-  are shown, **then** they read "bSCADA server" / "Remote bSCADA server" and the stored
+  are shown, **then** they read "AquaSolvusSCADA server" / "Remote AquaSolvusSCADA server" and the stored
   type is unchanged (FR-1, FR-7).
-- **Given** the server starts, **then** its log shows `bSCADA V.<version>` and `bSCADA init in` (AC-3).
+- **Given** the server starts, **then** its log shows `AquaSolvusSCADA V.<version>` and `AquaSolvusSCADA init in` (AC-3).
 - **Given** `app/electron/main.js`, **then** `userData` is set to `<appData>/FUXA` (packaged) or
   `<appData>/fuxa` (unpackaged) before the app is ready; `appId` is unchanged (AC-4).
 - **Given** the protected names of design §8.3, **then** each is still in its file (AC-8).
@@ -44,17 +44,17 @@ Commits: `feat(brand): ...` (code and test), then `Build`.
 ## TASK-002 Docs, page rename with redirect, contributor notes (FR-4, FR-5, FR-9, FR-11; AC-1, AC-5, AC-9)
 
 Design §7: `mkdocs.yml` (site name, description, nav labels, footer credit, `plugins` with `search` and
-`redirects`), `git mv docs/Using-FUXA-B.md docs/Using-bSCADA.md` and every link to it, every docs page,
+`redirects`), `git mv docs/Using-FUXA-B.md docs/Using-AquaSolvusSCADA.md` and every link to it, every docs page,
 README, CONTRIBUTING (docs build dependencies), `Code-Architecture.md` section "Names that stay fuxa",
 Known limitations entry in `docs/index.md`, CHANGELOG Unreleased entry, AGENTS.md Project Notes. Extend
 `brand.test.cjs` check 1 to the whole repository with the history exceptions of design §8.1.
 
 - **Given** the whole repository, **when** `brand.test.cjs` runs, **then** "FUXA-B" is found only in the
   CHANGELOG history, specs 001–024, the repository / site links and the redirect key (AC-1).
-- **Given** `mkdocs build --strict`, **then** the site builds without warnings, is titled "bSCADA
+- **Given** `mkdocs build --strict`, **then** the site builds without warnings, is titled "AquaSolvusSCADA
   Documentation" and its footer credits FUXA (AC-5).
 - **Given** the built site, **when** `Using-FUXA-B/#moving-dialogs` is opened, **then** the browser lands
-  on `Using-bSCADA/#moving-dialogs`; every other old page URL still opens its page (AC-5).
+  on `Using-AquaSolvusSCADA/#moving-dialogs`; every other old page URL still opens its page (AC-5).
 - **Given** AGENTS.md and `docs/Code-Architecture.md`, **then** both list the names that stay "fuxa" and
   point to data-model.md (AC-9).
 

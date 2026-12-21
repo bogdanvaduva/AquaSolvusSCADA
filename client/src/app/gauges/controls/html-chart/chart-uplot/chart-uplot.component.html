@@ -40,7 +40,7 @@
             <mat-icon  [ngClass]="{'reload-active': reloadActive}">autorenew</mat-icon>
         </button>
     </div>
-    <!-- bSCADA: what a chart fed by Repeater data left out, or why it could not load (spec 028) -->
+    <!-- AquaSolvusSCADA: what a chart fed by Repeater data left out, or why it could not load (spec 028) -->
     <div *ngIf="reportNote" class="report-note" [title]="reportNote" [style.color]="reportNoteWarn ? '#e6a100' : options.axisLabelColor">
         <mat-icon>{{ reportNoteWarn ? 'warning' : 'info' }}</mat-icon>
     </div>

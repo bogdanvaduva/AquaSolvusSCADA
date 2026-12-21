@@ -425,7 +425,7 @@ function DaqNode(_settings, _log, _id, _currentStorate, _tableName) {
                     // no further ATTACH from the query (e.g. users.fuxap.db)
                     db.configure('limit', sqlite3.LIMIT_ATTACHED, 1);
                     if (options) {
-                        // bSCADA: bound values and time limit of a chart load (spec 028)
+                        // AquaSolvusSCADA: bound values and time limit of a chart load (spec 028)
                         sqlLimits.sqliteAll(db, sql, options).then(rows => {
                             db.close();
                             resolve(rows);

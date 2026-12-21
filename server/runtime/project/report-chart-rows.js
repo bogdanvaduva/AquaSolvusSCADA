@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * bSCADA: rows of a Repeater data line -> the series of a chart drawn in a PDF report (spec 029, ADR-002).
+ * AquaSolvusSCADA: rows of a Repeater data line -> the series of a chart drawn in a PDF report (spec 029, ADR-002).
  * The same rules as the client's _helpers/report-rows.ts toChartData (time parsing, numbers, series pivot,
  * colors, y-axis, rows left out): change both together, client/test/report-chart-rows-parity.test.cjs compares
  * them. x is in milliseconds here (seconds in the client). No dependencies.

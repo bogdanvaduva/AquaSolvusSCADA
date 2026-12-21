@@ -15,7 +15,7 @@
                 </span>
                 <mat-icon (click)="onSelectGraph(graph)" [matMenuTriggerFor]="optionsgMenu">more_vert</mat-icon>
                 <mat-menu #optionsgMenu [overlapTrigger]="false">
-                    <!-- bSCADA: tag sources first, then the switch to Repeater data, which hides them (spec 028) -->
+                    <!-- AquaSolvusSCADA: tag sources first, then the switch to Repeater data, which hides them (spec 028) -->
                     <button mat-menu-item *ngIf="!graph.source" (click)="onAddGraphSource(graph)" style="font-size: 14px;">
                         <mat-icon style="margin-right: unset">link</mat-icon>
                         {{'graph.config-source-tag' | translate}}
@@ -70,7 +70,7 @@
                     <span class="list-item-color">{{'graph.config-bar-color' | translate}}</span>
                     <span class="list-item-color">{{'graph.config-bar-fill' | translate}}</span> -->
                 </div>
-                <!-- bSCADA: a graph fed by Repeater data shows its value columns (spec 028) -->
+                <!-- AquaSolvusSCADA: a graph fed by Repeater data shows its value columns (spec 028) -->
                 <div class="section-list" *ngIf="selectedGraph.source">
                     <mat-list class="list">
                         <mat-list-item class="list-item list-item-hover" (click)="onEditSource(selectedGraph)">

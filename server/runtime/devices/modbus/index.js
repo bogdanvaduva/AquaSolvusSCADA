@@ -11,7 +11,7 @@ const net = require("net");
 const TOKEN_LIMIT = 100;
 const Mutex = require("async-mutex").Mutex;
 
-/** bSCADA: minimum TCP connect timeout (the request timeout, 2 s by default, is too short for slow links) */
+/** AquaSolvusSCADA: minimum TCP connect timeout (the request timeout, 2 s by default, is too short for slow links) */
 const CONNECT_TIMEOUT_MS = 10000;
 
 function MODBUSclient(_data, _logger, _events, _runtime) {
@@ -47,7 +47,7 @@ function MODBUSclient(_data, _logger, _events, _runtime) {
                 (type === ModbusTypes.RTU && data.property.baudrate && data.property.databits && data.property.stopbits && data.property.parity))) {
                 try {
                     if (client.isOpen) {
-                        // bSCADA: the port is open although the device is not connected (e.g. a TCP connection that
+                        // AquaSolvusSCADA: the port is open although the device is not connected (e.g. a TCP connection that
                         // completed after the connect timeout): use it instead of refusing every retry
                         logger.info(`'${data.name}' already open, using the connection`, true);
                         _setupConnected();
@@ -57,7 +57,7 @@ function MODBUSclient(_data, _logger, _events, _runtime) {
                         reject(new Error('busy: a connection or a polling is still running'));
                     } else {
                         logger.info(`'${data.name}' try to connect ${data.property.address}`, true);
-                        // bSCADA: the library uses the request timeout as the TCP connect timeout: give the
+                        // AquaSolvusSCADA: the library uses the request timeout as the TCP connect timeout: give the
                         // connection its own, longer one (the request timeout is set again once connected)
                         client.setTimeout(_connectTimeout());
                         _connect(function (err) {
@@ -92,7 +92,7 @@ function MODBUSclient(_data, _logger, _events, _runtime) {
         });
     }
 
-    /** bSCADA: the client is connected: unit id, request timeout, status */
+    /** AquaSolvusSCADA: the client is connected: unit id, request timeout, status */
     var _setupConnected = function () {
         if (data.property.slaveid) {
             // set the client's unit id
@@ -104,13 +104,13 @@ function MODBUSclient(_data, _logger, _events, _runtime) {
         _emitStatus('connect-ok');
     }
 
-    /** bSCADA: TCP connect timeout: at least 10 s, or the request timeout when it is longer */
+    /** AquaSolvusSCADA: TCP connect timeout: at least 10 s, or the request timeout when it is longer */
     var _connectTimeout = function () {
         return Math.max(parseInt(data.property.timeout) || 0, CONNECT_TIMEOUT_MS);
     }
 
     /**
-     * bSCADA: stop a failed connection: the library reports a TCP connect timeout but leaves the socket
+     * AquaSolvusSCADA: stop a failed connection: the library reports a TCP connect timeout but leaves the socket
      * connecting, which then opens the port behind the driver's back. A shared socket (socket reuse) is left alone.
      */
     var _dropPort = function () {

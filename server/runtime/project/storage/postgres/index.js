@@ -731,7 +731,7 @@ async function queryAsReader(sql, tables, queryOptions) {
         readerPool.on('error', (err) => logger && logger.error(`prjstorage.postgres reader pool error: ${err}`));
         readerKey = key;
     }
-    // bSCADA: a chart load (spec 028) may set a smaller time limit and bound values
+    // AquaSolvusSCADA: a chart load (spec 028) may set a smaller time limit and bound values
     const timeout = sqlLimits.pgStatementTimeout(Number(reader.statementTimeout) || 30000, queryOptions);
     const client = await readerPool.connect();
     try {

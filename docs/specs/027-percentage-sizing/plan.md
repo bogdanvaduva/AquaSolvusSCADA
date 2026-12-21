@@ -64,7 +64,7 @@ recomputes the percentages from the new pixels (ADR-004).
 - **Controls with their own resize code.** Chart, graph, bag, slider and switch redraw through their
   `resize`; tables, scheduler and recipe through CSS. AC-2/AC-5 check each kind in the browser.
 - **Upstream merges.** `fuxa-view` and `gauges` are shared with FUXA: the new code is in new helper files,
-  with short `// bSCADA:` hooks in the shared components.
+  with short `// AquaSolvusSCADA:` hooks in the shared components.
 
 ## Tasks
 

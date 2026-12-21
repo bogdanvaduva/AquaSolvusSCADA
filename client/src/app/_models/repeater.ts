@@ -208,7 +208,7 @@ export class RepeaterUtils {
     }
 
     /**
-     * bSCADA: id of the tag a placeholder names in an item: a field path ('@tags.PR') or, when no field has that
+     * AquaSolvusSCADA: id of the tag a placeholder names in an item: a field path ('@tags.PR') or, when no field has that
      * name, a tag name inside a field holding tag entries ('@PR' -> the entry 'PR' of the 'tags' column); null if none
      */
     static getItemTagId(item: any, placeholder: string): string {

@@ -183,7 +183,7 @@ export class ChartConfigComponent implements OnInit {
         });
     }
 
-    /** bSCADA: the tags of the lines or the rows of a Repeater data line (spec 028) */
+    /** AquaSolvusSCADA: the tags of the lines or the rows of a Repeater data line (spec 028) */
     onEditSource(chart: Chart) {
         this.onSelectChart(chart);
         const dialogRef = this.dialog.open(ReportSourceComponent, {

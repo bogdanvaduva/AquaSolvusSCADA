@@ -99,7 +99,7 @@ async function computeRoles(claims, cfg, users) {
     if (!result.size) {
         const id = resolve(cfg.defaultRole);
         if (!id) {
-            throw new OidcMappingError('invalid_default_role', `oidc.defaultRole '${cfg.defaultRole}' is not a bSCADA role`);
+            throw new OidcMappingError('invalid_default_role', `oidc.defaultRole '${cfg.defaultRole}' is not a AquaSolvusSCADA role`);
         }
         result.add(id);
     }
@@ -159,7 +159,7 @@ async function mapOidcUser(claims, cfg, users, userRole) {
     }
     const username = sanitizeUsername(rawUsername);
     if (!username) {
-        throw new OidcMappingError('invalid_username', `claim '${cfg.usernameClaim}' is not a valid bSCADA username`);
+        throw new OidcMappingError('invalid_username', `claim '${cfg.usernameClaim}' is not a valid AquaSolvusSCADA username`);
     }
 
     // 2. existing local user with the same username
@@ -179,7 +179,7 @@ async function mapOidcUser(claims, cfg, users, userRole) {
 
     // 3. new user
     if (!cfg.autoProvisionUsers) {
-        throw new OidcMappingError('not_provisioned', `no bSCADA user for this identity and oidc.autoProvisionUsers is false`);
+        throw new OidcMappingError('not_provisioned', `no AquaSolvusSCADA user for this identity and oidc.autoProvisionUsers is false`);
     }
     const permissions = await computePermissions(claims, cfg, users, userRole, null);
     const fullname = typeof claims[cfg.fullnameClaim] === 'string' ? claims[cfg.fullnameClaim].slice(0, 128) : username;

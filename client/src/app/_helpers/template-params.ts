@@ -1,5 +1,5 @@
 /**
- * bSCADA: spec 030 (docs/specs/030-panel-parameters). Pure helpers of the template parameters of a view
+ * AquaSolvusSCADA: spec 030 (docs/specs/030-panel-parameters). Pure helpers of the template parameters of a view
  * embedded by a Panel: the content view is designed with '@name' placeholders only (ADR-003, never a tag),
  * an instance fills each name with a tag of any device, a fixed value, or a field of the hosting
  * view/item (ADR-001). The resolution stays the one of FuxaViewComponent (ADR-002).

@@ -4,7 +4,7 @@ import { View, ViewParameter } from '../../_models/hmi';
 import { TemplateParams } from '../../_helpers/template-params';
 
 /**
- * bSCADA: spec 030 (docs/specs/030-panel-parameters). The template library: the views that declare
+ * AquaSolvusSCADA: spec 030 (docs/specs/030-panel-parameters). The template library: the views that declare
  * parameters in their properties. Picking one inserts a Panel with that view and its interface
  * pre-filled; the view itself is the template (no separate storage, ADR-006).
  */

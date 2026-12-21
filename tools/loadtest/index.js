@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /**
- * bSCADA load test (docs/specs/021-horizontal-scaling, design §2.6, ADR-005).
+ * AquaSolvusSCADA load test (docs/specs/021-horizontal-scaling, design §2.6, ADR-005).
  *
  * Plays simulated gateways (the gateway protocol of server/runtime/gateway/protocol.js) and simulated
- * views (socket.io clients) against a running bSCADA, and measures the delay from the gateway to the
+ * views (socket.io clients) against a running AquaSolvusSCADA, and measures the delay from the gateway to the
  * view on one clock (every value carries its send time). Reads the server health every 10 s.
  *
  *   cd server && npm run loadtest -- --url http://127.0.0.1:1881 --tags 30000 --devices 60 --rate 0.1 \
@@ -374,7 +374,7 @@ function verdict(profile, summary) {
 function markdown(report) {
     const o = report.options;
     const lines = [];
-    lines.push(`# bSCADA load test — ${report.verdict.pass ? 'PASS' : 'FAIL'}${report.invalid ? ' (INVALID: generator overloaded)' : ''}`);
+    lines.push(`# AquaSolvusSCADA load test — ${report.verdict.pass ? 'PASS' : 'FAIL'}${report.invalid ? ' (INVALID: generator overloaded)' : ''}`);
     lines.push('');
     lines.push(`${report.startedAt} · ${o.url} · profile \`${o.profile}\``);
     lines.push('');

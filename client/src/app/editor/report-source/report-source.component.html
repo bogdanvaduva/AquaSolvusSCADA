@@ -2,7 +2,7 @@
     <h1 mat-dialog-title class="dialog-title">{{'report.source-title' | translate}}<span *ngIf="data?.name">: {{data.name}}</span></h1>
     <mat-icon (click)="onNoClick()" class="dialog-close-btn">clear</mat-icon>
     <div mat-dialog-content class="dialog-content">
-        <!-- bSCADA: only Repeater data here; the definition's menu "Use tag lines" goes back to tags (spec 028) -->
+        <!-- AquaSolvusSCADA: only Repeater data here; the definition's menu "Use tag lines" goes back to tags (spec 028) -->
         <ng-container>
             <div class="hint">{{'report.source-repeater-hint' | translate}}</div>
             <div class="form-row mt10">

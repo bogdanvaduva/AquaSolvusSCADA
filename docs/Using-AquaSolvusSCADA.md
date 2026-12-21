@@ -13,11 +13,11 @@ Several servers, high availability and changes shared between servers need the *
 
 ## Read devices through a gateway
 
-A gateway is bSCADA without the editor and views. It reads the devices assigned to it and sends their values to the main server over one outgoing connection.
+A gateway is AquaSolvusSCADA without the editor and views. It reads the devices assigned to it and sends their values to the main server over one outgoing connection.
 
 1. On the main server, create an API key in **Setup → API Keys**.
 2. In the editor, open a device and type the gateway id (for example `plant-1`) in **Gateway**. Save.
-3. On the gateway machine, start bSCADA:
+3. On the gateway machine, start AquaSolvusSCADA:
 
     ```bash
     FUXA_ROLE=gateway FUXA_GATEWAY_ID=plant-1 \

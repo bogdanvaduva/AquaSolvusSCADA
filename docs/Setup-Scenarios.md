@@ -7,7 +7,7 @@ explained in [What each component does](Components.md).
 
 | You want | Scenario |
 |---|---|
-| To try bSCADA | [Try it on one computer](#try-it-on-one-computer) |
+| To try AquaSolvusSCADA | [Try it on one computer](#try-it-on-one-computer) |
 | One server for a plant | [A plant server on Linux](#a-plant-server-on-linux) or [with Docker](#a-plant-server-with-docker) |
 | HTTPS, a domain name, a sub-folder | [HTTPS behind a reverse proxy](#https-behind-a-reverse-proxy) |
 | A touch screen at the machine | [A panel PC at the machine](#a-panel-pc-at-the-machine) |
@@ -40,17 +40,17 @@ Whatever the setup, do these right after the first start:
 
 ## Try it on one computer
 
-**When:** you want to see bSCADA, build a first project, or run a single machine where the PC is both the server and
+**When:** you want to see AquaSolvusSCADA, build a first project, or run a single machine where the PC is both the server and
 the screen.
 
 **Option A, the desktop app.** Download the app for your system from the
-[Electron builds](https://github.com/bogdanvaduva/bSCADA/actions/workflows/electron_latest.yml) (you need to be signed in
+[Electron builds](https://github.com/bogdanvaduva/AquaSolvusSCADA/actions/workflows/electron_latest.yml) (you need to be signed in
 to GitHub), install it and start it. It runs the server and opens the editor in its own window.
 
 **Option B, Docker.** With [Docker](https://docs.docker.com/get-docker/) installed:
 
 ```bash
-docker run -d --name bscada -p 1881:1881 ghcr.io/bogdanvaduva/bscada:latest
+docker run -d --name aquasolvusscada -p 1881:1881 ghcr.io/bogdanvaduva/aquasolvusscada:latest
 ```
 
 Open `http://localhost:1881/editor` and sign in with `admin` / `123456`. Then follow [First project](Getting-Started.md):
@@ -79,27 +79,27 @@ the other scenarios.
 2. Create a user for the service, a folder for the code and one for the data:
 
     ```bash
-    sudo useradd --system --create-home --home-dir /opt/bscada bscada
-    sudo mkdir -p /var/lib/bscada && sudo chown bscada: /var/lib/bscada
-    sudo -u bscada git clone https://github.com/bogdanvaduva/bSCADA.git /opt/bscada/app
-    cd /opt/bscada/app/server && sudo -u bscada npm ci --omit=dev
+    sudo useradd --system --create-home --home-dir /opt/aquasolvusscada aquasolvusscada
+    sudo mkdir -p /var/lib/aquasolvusscada && sudo chown aquasolvusscada: /var/lib/aquasolvusscada
+    sudo -u aquasolvusscada git clone https://github.com/bogdanvaduva/AquaSolvusSCADA.git /opt/aquasolvusscada/app
+    cd /opt/aquasolvusscada/app/server && sudo -u aquasolvusscada npm ci --omit=dev
     ```
 
     The client is already built in the repository (`client/dist`): only the server needs `npm ci`. Note the commit you
     installed (`git rev-parse --short HEAD`) so you can install the same one on other servers.
 
-3. Create the service `/etc/systemd/system/bscada.service`:
+3. Create the service `/etc/systemd/system/aquasolvusscada.service`:
 
     ```ini
     [Unit]
-    Description=bSCADA
+    Description=AquaSolvusSCADA
     After=network-online.target
     Wants=network-online.target
 
     [Service]
-    User=bscada
-    WorkingDirectory=/opt/bscada/app/server
-    ExecStart=/usr/bin/node main.js --userDir /var/lib/bscada
+    User=aquasolvusscada
+    WorkingDirectory=/opt/aquasolvusscada/app/server
+    ExecStart=/usr/bin/node main.js --userDir /var/lib/aquasolvusscada
     Environment=NODE_ENV=production
     Restart=always
 
@@ -107,23 +107,23 @@ the other scenarios.
     WantedBy=multi-user.target
     ```
 
-    `--userDir` keeps the data (`_appdata`, `_db`, `_logs`, ...) in `/var/lib/bscada`, apart from the code, so an
+    `--userDir` keeps the data (`_appdata`, `_db`, `_logs`, ...) in `/var/lib/aquasolvusscada`, apart from the code, so an
     update never touches it.
 
 4. Start it and open the port:
 
     ```bash
     sudo systemctl daemon-reload
-    sudo systemctl enable --now bscada
+    sudo systemctl enable --now aquasolvusscada
     sudo ufw allow 1881/tcp        # if the firewall is on
     ```
 
 5. Do the steps of [Do this in every scenario](#do-this-in-every-scenario), then build or import the project.
 
-**Check:** `systemctl status bscada` is *active (running)*; `journalctl -u bscada -f` or
-`/var/lib/bscada/_logs` show `bSCADA started!`; the editor opens at `http://<server>:1881/editor`.
+**Check:** `systemctl status aquasolvusscada` is *active (running)*; `journalctl -u aquasolvusscada -f` or
+`/var/lib/aquasolvusscada/_logs` show `AquaSolvusSCADA started!`; the editor opens at `http://<server>:1881/editor`.
 
-A Windows server works the same way with `node main.js --userDir C:\bscada-data` run as a service (for example with
+A Windows server works the same way with `node main.js --userDir C:\aquasolvusscada-data` run as a service (for example with
 NSSM), or with the [headless binary](Installing-and-Running.md#running-headless-binaries).
 
 ## A plant server with Docker
@@ -134,8 +134,8 @@ NSSM), or with the [headless binary](Installing-and-Running.md#running-headless-
 
     ```yaml
     services:
-      bscada:
-        image: ghcr.io/bogdanvaduva/bscada:latest
+      aquasolvusscada:
+        image: ghcr.io/bogdanvaduva/aquasolvusscada:latest
         restart: unless-stopped
         ports:
           - '1881:1881'
@@ -162,23 +162,23 @@ discovery. For a serial device (Modbus RTU) pass it to the container:
       - /dev/ttyUSB0:/dev/ttyUSB0
 ```
 
-**Pin the version.** `latest` moves with every release; for a plant use a release tag (`ghcr.io/bogdanvaduva/bscada:X.Y.Z`)
+**Pin the version.** `latest` moves with every release; for a plant use a release tag (`ghcr.io/bogdanvaduva/aquasolvusscada:X.Y.Z`)
 or your own build ([Build Custom Docker Image from Source](Installing-and-Running.md)).
 
-**Check:** `docker compose ps` shows the container *running*; `docker compose logs -f` shows `bSCADA started!`.
+**Check:** `docker compose ps` shows the container *running*; `docker compose logs -f` shows `AquaSolvusSCADA started!`.
 
 ## HTTPS behind a reverse proxy
 
-**When:** users reach bSCADA over the company network or the internet, with a name (`scada.example.com`), HTTPS, or
-below a sub-folder of an existing site (`https://example.com/bscada/`).
+**When:** users reach AquaSolvusSCADA over the company network or the internet, with a name (`scada.example.com`), HTTPS, or
+below a sub-folder of an existing site (`https://example.com/aquasolvusscada/`).
 
-bSCADA itself speaks HTTP; put a reverse proxy (nginx, Apache, Traefik, Caddy, IIS) in front that holds the
+AquaSolvusSCADA itself speaks HTTP; put a reverse proxy (nginx, Apache, Traefik, Caddy, IIS) in front that holds the
 certificate.
 
-1. Only for a sub-folder: give bSCADA the base path, in the service (`--basePath /bscada`), the container
-   (`BASE_PATH=/bscada`) or `settings.js` (`basePath: '/bscada'`). For a name of its own (`scada.example.com`) you
+1. Only for a sub-folder: give AquaSolvusSCADA the base path, in the service (`--basePath /aquasolvusscada`), the container
+   (`BASE_PATH=/aquasolvusscada`) or `settings.js` (`basePath: '/aquasolvusscada'`). For a name of its own (`scada.example.com`) you
    need no base path.
-2. Configure the proxy to forward everything to bSCADA **and pass the WebSocket upgrade** (without it the views show
+2. Configure the proxy to forward everything to AquaSolvusSCADA **and pass the WebSocket upgrade** (without it the views show
    no values). nginx for a name of its own:
 
     ```nginx
@@ -245,10 +245,10 @@ servers, high availability, scaled mode all need it).
     CREATE DATABASE fuxa OWNER fuxa;
     ```
 
-    Allow the bSCADA server in `pg_hba.conf` and check from the server:
-    `psql -h <db host> -U fuxa -d fuxa -c 'select 1'`. bSCADA creates its tables itself.
+    Allow the AquaSolvusSCADA server in `pg_hba.conf` and check from the server:
+    `psql -h <db host> -U fuxa -d fuxa -c 'select 1'`. AquaSolvusSCADA creates its tables itself.
 2. Move the project: in the editor, **Settings → Project storage**, select **PostgreSQL**, fill the connection (pick
-   a schema, for example `bscada`), **Test connection**, then **Switch and copy project**. The project, its alarm
+   a schema, for example `aquasolvusscada`), **Test connection**, then **Switch and copy project**. The project, its alarm
    history, schedulers, users, roles and security settings are copied; nothing is lost if the copy fails.
 3. Move the history to the same database: **Settings → DAQ storage → PostgreSQL → Use the project's connection**,
    table name `data`. The history recorded so far in SQLite stays in `_db` (it is not moved).
@@ -256,7 +256,7 @@ servers, high availability, scaled mode all need it).
    [DAQ storage SQL queries](Settings.md#daq-storage-sql-queries-postgresql)).
 
 **Check:** **Project storage → In use** shows PostgreSQL with your schema; after a restart the project is still
-there; `select count(*) from bscada.data` grows.
+there; `select count(*) from aquasolvusscada.data` grows.
 
 Details and the command-line way: [Project storage migration](storage-migration.md).
 
@@ -276,17 +276,17 @@ On the **main server**:
 2. In the editor, add the site's connections as usual and type `plant-1` in their **Gateway** field. The main server
    does not connect to them itself.
 
-On the **site machine**, start bSCADA with the role gateway. With Docker:
+On the **site machine**, start AquaSolvusSCADA with the role gateway. With Docker:
 
 ```bash
-docker run -d --name bscada-gateway --restart unless-stopped \
+docker run -d --name aquasolvusscada-gateway --restart unless-stopped \
   -e FUXA_ROLE=gateway \
   -e FUXA_GATEWAY_ID=plant-1 \
   -e FUXA_GATEWAY_SERVER=https://scada.example.com \
   -e FUXA_GATEWAY_APIKEY=<the key> \
   -v gw_appdata:/usr/src/app/FUXA/server/_appdata \
   -v gw_pkg:/usr/src/app/FUXA/server/_pkg \
-  ghcr.io/bogdanvaduva/bscada:latest
+  ghcr.io/bogdanvaduva/aquasolvusscada:latest
 ```
 
 or as a service ([A plant server on Linux](#a-plant-server-on-linux)) with the same variables in the unit file
@@ -317,7 +317,7 @@ shows a part of every site.
 sites keep working.
 
 Compared with gateways: the configuration stays at each site and the central server connects to the sites (inbound
-port at each site). See [Remote bSCADA servers](HowTo-Remote-FUXA.md) and
+port at each site). See [Remote AquaSolvusSCADA servers](HowTo-Remote-FUXA.md) and
 [Gateways and FuxaRemote](Architecture.md#gateways-and-fuxaremote).
 
 ## Several projects on one server
@@ -348,7 +348,7 @@ Recipes and reports run only for the open project, and the editor edits the open
   put the project in [PostgreSQL](#project-and-history-in-postgresql), then on each other server use
   **Project storage → Use project in storage** with the same database and schema. **Never "Switch and copy project"
   on the second server**: it copies its empty project over the shared one. Changes made on one server appear on the
-  others at once, and the engineers see who edits what on every server. Run the same bSCADA version everywhere.
+  others at once, and the engineers see who edits what on every server. Run the same AquaSolvusSCADA version everywhere.
 
 Without high availability every server of the store runs the project (reads the devices, records history): only do
 that with devices that tolerate several readers and a shared history database, or use
@@ -360,7 +360,7 @@ See [Editing together](HowTo-Editing-Together.md).
 
 **When:** the plant must keep running when a server fails or is updated.
 
-**You need:** two (or more) servers with the same bSCADA version, a PostgreSQL store (itself made highly available,
+**You need:** two (or more) servers with the same AquaSolvusSCADA version, a PostgreSQL store (itself made highly available,
 for example with replication or a managed service), and a load balancer or a virtual IP in front.
 
 1. Server A: [Project and history in PostgreSQL](#project-and-history-in-postgresql), with the history on the project's
@@ -407,15 +407,15 @@ only.
 **When:** users should sign in with their company account (Keycloak, Microsoft Entra ID, Okta, Authentik, ...), and
 the groups of the identity provider should decide what they may do.
 
-**You need:** bSCADA reachable over HTTPS ([reverse proxy](#https-behind-a-reverse-proxy)); an administrator of the
+**You need:** AquaSolvusSCADA reachable over HTTPS ([reverse proxy](#https-behind-a-reverse-proxy)); an administrator of the
 identity provider.
 
 1. At the identity provider, register a confidential client (authorization code flow) with the redirect URI
    `https://scada.example.com/api/auth/oidc/callback` (with the base path, if any). Note the issuer URL, client id
    and secret. Add a groups claim if groups should be mapped.
-2. In bSCADA, **Settings → System**: authentication on, **Refresh-cookie sign-in** on, **OK**.
+2. In AquaSolvusSCADA, **Settings → System**: authentication on, **Refresh-cookie sign-in** on, **OK**.
 3. **Settings → Single sign-on**: on, issuer, client id, secret, redirect URI, the button label, and the group
-   mapping (for example `bscada-admins` → `admin`, `bscada-operators` → `operator`). **Save**: the whole configuration
+   mapping (for example `aquasolvusscada-admins` → `admin`, `aquasolvusscada-operators` → `operator`). **Save**: the whole configuration
    is checked; then restart the server.
 4. Keep a local administrator with a strong password: local sign-in stays available, and it is the way in when the
    identity provider is down.
@@ -429,12 +429,12 @@ All the options: [Single sign-on (OIDC)](oidc-security.md).
 
 **When:** the server or the gateways run on a network with no internet access (most plant networks).
 
-* **The bSCADA image or app:** build or pull it where there is internet, then carry it over. For Docker,
-  `docker save -o bscada.tar ghcr.io/bogdanvaduva/bscada:<tag>` and `docker load -i bscada.tar` on the site (see
+* **The AquaSolvusSCADA image or app:** build or pull it where there is internet, then carry it over. For Docker,
+  `docker save -o aquasolvusscada.tar ghcr.io/bogdanvaduva/aquasolvusscada:<tag>` and `docker load -i aquasolvusscada.tar` on the site (see
   [Installing and Running](Installing-and-Running.md)); for the headless binary or the desktop app, copy the file.
   For a source install, run `npm ci` where there is internet on the same platform (OS, CPU, Node major version)
   and copy the whole folder.
-* **Plugins (drivers):** either point bSCADA at a registry mirror on site (`plugins.registry` in **Settings →
+* **Plugins (drivers):** either point AquaSolvusSCADA at a registry mirror on site (`plugins.registry` in **Settings →
   Server**), or build offline bundles where there is internet on the same platform:
 
     ```bash
@@ -443,22 +443,22 @@ All the options: [Single sign-on (OIDC)](oidc-security.md).
     ```
 
     and copy them to `_pkg/offline` of the site server or gateway (or `npm run plugins -- install --file
-    /media/usb/node-opcua-2.149.0.tgz`). bSCADA then installs from the bundle without network access.
+    /media/usb/node-opcua-2.149.0.tgz`). AquaSolvusSCADA then installs from the bundle without network access.
 * **Time:** give the machines an NTP server on site; the history and alarms use their clock.
 
-**Check:** `npm run plugins -- list` on the site machine (bSCADA stopped) shows the plugins installed, and the
+**Check:** `npm run plugins -- list` on the site machine (AquaSolvusSCADA stopped) shows the plugins installed, and the
 connections that need them are green. See [Gateways › Sites without internet access](HowTo-Gateway.md#sites-without-internet-access).
 
 ## Connect other systems
 
-**When:** an MES, ERP, BI tool, historian or custom application needs bSCADA's data, or bSCADA needs theirs.
+**When:** an MES, ERP, BI tool, historian or custom application needs AquaSolvusSCADA's data, or AquaSolvusSCADA needs theirs.
 
 | Need | Use |
 |---|---|
 | Another program reads or writes tags, alarms, history | The REST API with an API key (header `x-api-key`); turn on Swagger in **Settings → System** to see it at `/api-docs` |
 | Data from or to an SQL database | An **ODBC** connection ([ODBC](HowTo-ODBC.md)), the Repeater on a database ([Repeater](HowTo-Repeater.md)), or the history in PostgreSQL read directly by the BI tool (with a read-only login) |
 | Messages with an MQTT broker | An **MQTT** connection: subscribe and publish tags |
-| Flows, protocols without a driver, e-mail, files, cloud services | [Node-RED](HowTo-Node-Red.md) inside bSCADA, with the bSCADA nodes |
+| Flows, protocols without a driver, e-mail, files, cloud services | [Node-RED](HowTo-Node-Red.md) inside AquaSolvusSCADA, with the AquaSolvusSCADA nodes |
 | Logic in code | Server scripts ([Configure Script](HowTo-configure-Script.md)), for example a WebSocket client ([WebSockets](HowTo-WebSockets.md)) |
 
 Give every outside system its own API key, so you can withdraw one without touching the others.
@@ -469,8 +469,8 @@ Give every outside system its own API key, so you can withdraw one without touch
 
 | Setup | Back up |
 |---|---|
-| SQLite (default) | The user directory: `_appdata` (project, users, API keys, settings), `_db` (history), `_images`, `_widgets`, `_reports`. Stop bSCADA for the copy, or copy the SQLite files with `sqlite3 <file> ".backup <copy>"`. |
-| PostgreSQL store | `pg_dump` of the bSCADA schema (project, users, alarms, schedulers, and the history if it is on the project's connection), plus `_appdata/settings.js`, `mysettings.json`, `apikeys.fuxap.db` and `_images` of each server. |
+| SQLite (default) | The user directory: `_appdata` (project, users, API keys, settings), `_db` (history), `_images`, `_widgets`, `_reports`. Stop AquaSolvusSCADA for the copy, or copy the SQLite files with `sqlite3 <file> ".backup <copy>"`. |
+| PostgreSQL store | `pg_dump` of the AquaSolvusSCADA schema (project, users, alarms, schedulers, and the history if it is on the project's connection), plus `_appdata/settings.js`, `mysettings.json`, `apikeys.fuxap.db` and `_images` of each server. |
 | Gateway | Nothing essential: its configuration comes from the main server. Keep its start settings (id, server, key). |
 
 Also export the project from the editor before big changes ([Working in the editor › Projects](Editor.md#projects)).

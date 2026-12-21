@@ -13,7 +13,7 @@
         <mat-icon  [ngClass]="{'reload-active': reloadActive}">autorenew</mat-icon>
     </button>
 </div>
-<!-- bSCADA: the period, refresh and note of a graph fed by Repeater data (spec 028) -->
+<!-- AquaSolvusSCADA: the period, refresh and note of a graph fed by Repeater data (spec 028) -->
 <div class="graph-toolbar report-toolbar" *ngIf="report && !isEditor" [style.color]="barChartOptions.plugins?.title?.color || 'gray'">
     <button mat-button class="report-range" [matMenuTriggerFor]="reportRangeMenu" [style.color]="barChartOptions.plugins?.title?.color || 'gray'">
         {{ reportRangeLabel() | translate }}

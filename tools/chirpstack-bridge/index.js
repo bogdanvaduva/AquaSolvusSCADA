@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /**
- * ChirpStack -> MQTT replay bridge (bSCADA companion service)
+ * ChirpStack -> MQTT replay bridge (AquaSolvusSCADA companion service)
  *
  * Republishes the latest uplink of every device of the configured ChirpStack
- * applications to MQTT, so MQTT clients (e.g. bSCADA) get current values right away
+ * applications to MQTT, so MQTT clients (e.g. AquaSolvusSCADA) get current values right away
  * instead of waiting for the next transmission of each sensor.
  *
  * Replays run on start (replayOnStart), on any message to the trigger topic,

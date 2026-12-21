@@ -25,7 +25,7 @@ export class ResWebApiService implements ResourceStorageService {
     /** revision of each project item the editor loaded: a save sends it (docs/specs/003-editing-together) */
     private revisions = new Map<string, string>();
     private conflictToastShown = false;
-    /** bSCADA: the save of each project item still waiting for its answer, by revision key: the next save of the
+    /** AquaSolvusSCADA: the save of each project item still waiting for its answer, by revision key: the next save of the
      *  same item waits for it, so it is sent with the revision that save returned (otherwise two quick saves
      *  of a view both send the old revision and the second is refused as changed by another user) */
     private saving = new Map<string, Promise<void>>();

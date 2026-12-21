@@ -470,7 +470,7 @@ export class SetupComponent implements OnInit, OnDestroy {
     }
 
     openDocs() {
-        window.open('https://bogdanvaduva.github.io/bSCADA/', '_blank', 'noopener');
+        window.open('https://bogdanvaduva.github.io/AquaSolvusSCADA/', '_blank', 'noopener');
     }
 
     private showNotice(message: string) {
@@ -532,7 +532,7 @@ export class SetupComponent implements OnInit, OnDestroy {
         const dialogRef = this.dialog.open(LayoutPropertyComponent, {
             position: { top: '60px' },
             width: '80vw',
-            // bSCADA: 950 px wide at least on a desktop, never wider than the window
+            // AquaSolvusSCADA: 950 px wide at least on a desktop, never wider than the window
             minWidth: 'min(950px, calc(100vw - 16px))',
             maxWidth: 'calc(100vw - 16px)',
             data: <ILayoutPropertyData>{ layout: templayout, views: hmi.views, securityEnabled: this.projectService.isSecurityEnabled() }

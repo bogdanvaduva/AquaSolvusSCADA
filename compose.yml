@@ -1,6 +1,6 @@
 services:
-  bscada:
-    image: ghcr.io/bogdanvaduva/bscada:latest
+  aquasolvusscada:
+    image: ghcr.io/bogdanvaduva/aquasolvusscada:latest
     restart: unless-stopped
     volumes:
       - './appdata:/usr/src/app/FUXA/server/_appdata'

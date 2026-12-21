@@ -122,7 +122,7 @@ export class GraphPieComponent extends GraphBaseComponent implements OnInit, Aft
             }
             this.pieChartOptions.plugins.title.text = GraphBaseComponent.getTitle(options, this.title);
             if (this.report) {
-                // bSCADA: the rows of the Repeater line for the period (spec 028)
+                // AquaSolvusSCADA: the rows of the Repeater line for the period (spec 028)
                 if (this.isEditor) {
                     this.setReportDemo();
                 } else {
@@ -136,7 +136,7 @@ export class GraphPieComponent extends GraphBaseComponent implements OnInit, Aft
         this.loadReport(user);
     }
 
-    /** bSCADA: one slice per row, labels from the axis column, values from the first value column (spec 028) */
+    /** AquaSolvusSCADA: one slice per row, labels from the axis column, values from the first value column (spec 028) */
     protected setReportRows(rows: any[]): number {
         const data = toGraphData(rows, this.report, true);
         this.drawReport(data);

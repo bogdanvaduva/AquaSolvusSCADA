@@ -9,7 +9,7 @@ import { REPORT_PALETTE, cleanReportSource, columnsOf } from '../../_helpers/rep
 import { Utils } from '../../_helpers/utils';
 
 /**
- * bSCADA: the data source of a Line chart or of a Bar & Pie chart (spec 028, design §2.7): the tags of its lines
+ * AquaSolvusSCADA: the data source of a Line chart or of a Bar & Pie chart (spec 028, design §2.7): the tags of its lines
  * (as before) or the rows of a Repeater data line (axis column, series column, value columns)
  */
 @Component({

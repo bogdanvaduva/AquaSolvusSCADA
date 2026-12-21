@@ -1,6 +1,6 @@
 # Code architecture
 
-This page describes how the code of bSCADA is organised: first the server (Node.js), then the client (Angular). It is
+This page describes how the code of AquaSolvusSCADA is organised: first the server (Node.js), then the client (Angular). It is
 written for developers who change the code. The target SCADA architecture and the roadmap are in
 [Architecture and roadmap](Architecture.md); the storage tables are in [Project storage schema](storage-schema.md).
 
@@ -17,7 +17,7 @@ written for developers who change the code. The target SCADA architecture and th
  └──────┬─────────────────────┬─────────────────────┬──────────────────┬────────────────┘
         │ drivers             │ SQL                 │ SQL / HTTP       │ WebSocket (opened by the gateway)
         ▼                     ▼                     ▼                  ▼
-   PLCs, OPC UA,       project store          DAQ storage         gateways (bSCADA with
+   PLCs, OPC UA,       project store          DAQ storage         gateways (AquaSolvusSCADA with
    Modbus, MQTT ...    (SQLite / PostgreSQL)  (SQLite, PostgreSQL, the role 'gateway')
                                               InfluxDB, QuestDB, TDengine)
 ```
@@ -127,7 +127,7 @@ choose one with `?project=<name>`.
   interval, reconnect with back-off, stale-read watchdog). It creates the driver by `data.type` (`DeviceEnum`).
 * Drivers, one folder each: `s7`, `opcua`, `modbus` (TCP and RTU), `bacnet`, `httprequest` (WebAPI), `iothttp`,
   `mqtt`, `ethernetip`, `genericethernetip`, `omron-ethernetip`, `fuxaserver` (internal tags), `fuxaremote` (another
-  bSCADA), `odbc`, `adsclient`, `gpio`, `webcam`, `melsec`, `redis`, `snmp`. Optional protocol libraries are
+  AquaSolvusSCADA), `odbc`, `adsclient`, `gpio`, `webcam`, `melsec`, `redis`, `snmp`. Optional protocol libraries are
   installed as plugins (`runtime/plugins`, `npm-runtime-service.js`).
 * `gatewayproxy` stands for a device read by a gateway: values come from the gateway hub, writes and browse go to
   it.
@@ -222,12 +222,12 @@ worker the API answers 503 except the health and scale routes.
 Mocha tests in `server/test`, one folder per area. Modules are loaded with dependency maps (a `Module._load` hook or
 proxyquire style) so a test replaces what it doesn't test; helpers in `test/helpers` (a live runtime with sockets,
 in-memory lease, bus and control store, a scaled-mode cluster in one process). PostgreSQL and Redis tests run when
-`FUXA_TEST_PG` / `FUXA_TEST_REDIS` are set. See [CONTRIBUTING](https://github.com/bogdanvaduva/bSCADA/blob/master/CONTRIBUTING.md).
+`FUXA_TEST_PG` / `FUXA_TEST_REDIS` are set. See [CONTRIBUTING](https://github.com/bogdanvaduva/AquaSolvusSCADA/blob/master/CONTRIBUTING.md).
 
 ## Names that stay "fuxa"
 
-The product is called bSCADA, but the technical names keep the old one: existing installations, projects and
-integrations depend on them (spec 025, ADR-001). Texts that people read say bSCADA; these names don't change:
+The product is called AquaSolvusSCADA, but the technical names keep the old one: existing installations, projects and
+integrations depend on them (spec 025, ADR-001). Texts that people read say AquaSolvusSCADA; these names don't change:
 
 | Kind | Names |
 |---|---|
@@ -235,24 +235,24 @@ integrations depend on them (spec 025, ADR-001). Texts that people read say bSCA
 | PostgreSQL | tables `fuxa_ha_lease`, `fuxa_nodes`, `fuxa_shard_*`; NOTIFY channels `fuxa_project`, `fuxa_presence`; `fuxa_element_visibility`, `fuxa_element_visible`, role `fuxa_reader` |
 | Configuration | environment variables `FUXA_*` (`FUXA_ROLE`, `FUXA_GATEWAY_*`, `FUXA_TEST_*`), Redis key prefix `fuxa` |
 | HTTP | cookies `fuxa_refresh`, `fuxa_oidc_state`; header `x-fuxa-unauthorized` |
-| Project values | device types `FuxaServer`, `FuxaRemote` (shown as "bSCADA server" / "Remote bSCADA server" through `deviceTypeLabel`), the built-in device `FUXA` / "FUXA Server", the Repeater entries `FUXA Project DB` / `FUXA App DB` |
+| Project values | device types `FuxaServer`, `FuxaRemote` (shown as "AquaSolvusSCADA server" / "Remote AquaSolvusSCADA server" through `deviceTypeLabel`), the built-in device `FUXA` / "FUXA Server", the Repeater entries `FUXA Project DB` / `FUXA App DB` |
 | APIs | `window.fuxaScriptAPI`, Node-RED nodes `fuxa-*` and `node-red-contrib-fuxa`, `functionGlobalContext.fuxa`, `fuxaBundle` of plugin bundles |
 | Headless | data folder `fuxa-headless-data`, artifact names `fuxa-headless-*` |
 | Code | file, folder, class and selector names (`fuxa.js`, `fuxa-view`, `FuxaViewComponent`, ...) |
 
-In the examples of the docs, the names a reader picks for a new installation say bscada: the compose service and
+In the examples of the docs, the names a reader picks for a new installation say aquasolvusscada: the compose service and
 image tag, Docker volumes and folders, systemd units, install folders, the base path, load-balancer backends and
 cookies, OIDC realm, host, client and groups. The PostgreSQL database, user and schema of the examples stay
 `fuxa` (the defaults of `settings.default.js` and of the test databases), and so does the example reader role
 `fuxa_daq_reader` next to `fuxa_reader`. The images keep their file names (`images/fuxa-*.gif`), and the page
 `HowTo-Remote-FUXA.md` keeps its address.
 
-The client and server npm packages are named `bscada` / `bscada-server`. The desktop app is `bscada` too (spec 026,
-ADR-003): `appId` `com.bogdanvaduva.bscada`, profile folder `<appData>/bSCADA` (`bscada` with `electron .`) and config
-folder `<appData>/bscada-app`; `app/electron/migrate-profile.js` copies the folders of the FUXA-named app (`FUXA` /
-`fuxa`, `fuxa-app`) once, at the first start, before `main.js` uses them, and never changes the old ones. The repository is `bogdanvaduva/bSCADA` and the docs site
-`bogdanvaduva.github.io/bSCADA` (spec 026; old links redirect). The full list is in
-[the data model of spec 025](https://github.com/bogdanvaduva/bSCADA/blob/master/docs/specs/025-rebrand-bscada/data-model.md);
+The client and server npm packages are named `aquasolvusscada` / `aquasolvusscada-server`. The desktop app is `aquasolvusscada` too (spec 026,
+ADR-003): `appId` `com.bogdanvaduva.aquasolvusscada`, profile folder `<appData>/AquaSolvusSCADA` (`aquasolvusscada` with `electron .`) and config
+folder `<appData>/aquasolvusscada-app`; `app/electron/migrate-profile.js` copies the folders of the FUXA-named app (`FUXA` /
+`fuxa`, `fuxa-app`) once, at the first start, before `main.js` uses them, and never changes the old ones. The repository is `bogdanvaduva/AquaSolvusSCADA` and the docs site
+`bogdanvaduva.github.io/AquaSolvusSCADA` (spec 026; the old FUXA-B links redirect). The full list is in
+[the data model of spec 025](https://github.com/bogdanvaduva/AquaSolvusSCADA/blob/master/docs/specs/025-rebrand-aquasolvusscada/data-model.md);
 `client/test/brand.test.cjs` checks that these names are still there and that the old name is used neither as a name nor in an address.
 
 ## Client

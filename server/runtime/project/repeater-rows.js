@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * bSCADA: the rows of a Repeater data line, with the period and item parameters bound and the limits applied
+ * AquaSolvusSCADA: the rows of a Repeater data line, with the period and item parameters bound and the limits applied
  * (spec 028; moved here from api/daq by spec 029 ADR-001, so the PDF reports load the same rows as the views).
  * No Express, no request: who asks is given as `getProject` (the project a "FUXA Project DB" line reads).
  */

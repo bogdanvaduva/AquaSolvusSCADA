@@ -11,7 +11,7 @@ const { migrateFolder } = require(path.join(root, 'app/electron/migrate-profile.
 const quiet = { log() {}, warn() {} };
 
 function tempDir() {
-    return fs.mkdtempSync(path.join(os.tmpdir(), 'bscada-migrate-'));
+    return fs.mkdtempSync(path.join(os.tmpdir(), 'aquasolvusscada-migrate-'));
 }
 
 function oldProfile(base) {
@@ -30,7 +30,7 @@ function oldProfile(base) {
 test('the first start copies the old folder without caches and lock files', () => {
     const base = tempDir();
     const old = oldProfile(base);
-    const neu = path.join(base, 'bSCADA');
+    const neu = path.join(base, 'AquaSolvusSCADA');
     assert.equal(migrateFolder(old, neu, { log: quiet }), 'copied');
     assert.equal(fs.readFileSync(path.join(neu, 'Local Storage', 'leveldb', '000003.log'), 'utf8'), 'token');
     assert.ok(fs.existsSync(path.join(neu, 'Preferences')));
@@ -47,7 +47,7 @@ test('the first start copies the old folder without caches and lock files', () =
 test('a later start copies nothing over newer data', () => {
     const base = tempDir();
     const old = oldProfile(base);
-    const neu = path.join(base, 'bSCADA');
+    const neu = path.join(base, 'AquaSolvusSCADA');
     migrateFolder(old, neu, { log: quiet });
     fs.writeFileSync(path.join(neu, 'Preferences'), '{"newer":true}');
     fs.writeFileSync(path.join(old, 'Preferences'), '{"older":true}');
@@ -58,15 +58,15 @@ test('a later start copies nothing over newer data', () => {
 
 test('no old folder: nothing to do', () => {
     const base = tempDir();
-    assert.equal(migrateFolder(path.join(base, 'FUXA'), path.join(base, 'bSCADA'), { log: quiet }), 'no-old');
-    assert.ok(!fs.existsSync(path.join(base, 'bSCADA')));
+    assert.equal(migrateFolder(path.join(base, 'FUXA'), path.join(base, 'AquaSolvusSCADA'), { log: quiet }), 'no-old');
+    assert.ok(!fs.existsSync(path.join(base, 'AquaSolvusSCADA')));
     fs.rmSync(base, { recursive: true, force: true });
 });
 
 test('a failed copy leaves no half-copied folder and the old one unchanged', () => {
     const base = tempDir();
     const old = oldProfile(base);
-    const neu = path.join(base, 'bSCADA');
+    const neu = path.join(base, 'AquaSolvusSCADA');
     const warnings = [];
     const failing = { skip: [], log: { log() {}, warn: m => warnings.push(m) } };
     const cpSync = fs.cpSync;
@@ -94,11 +94,11 @@ test('main.js copies both folders before it uses them, and the module is package
     const ready = main.indexOf('app.whenReady()');
     assert.ok(profile > 0 && setPath > profile, 'profile copied before setPath');
     assert.ok(config > 0 && config < ready, 'config copied before the app is ready');
-    assert.match(main, /const profileDir = path\.join\(profileRoot, app\.isPackaged \? 'bSCADA' : 'bscada'\);/);
-    assert.match(main, /const configDir = path\.join\(appData, 'bscada-app'\);/);
+    assert.match(main, /const profileDir = path\.join\(profileRoot, app\.isPackaged \? 'AquaSolvusSCADA' : 'aquasolvusscada'\);/);
+    assert.match(main, /const configDir = path\.join\(appData, 'aquasolvusscada-app'\);/);
     const pkg = JSON.parse(fs.readFileSync(path.join(root, 'app/electron/package.json'), 'utf8'));
     assert.ok(pkg.build.files.includes('migrate-profile.js'));
-    assert.equal(pkg.name, 'bscada');
-    assert.equal(pkg.build.appId, 'com.bogdanvaduva.bscada');
-    assert.equal(pkg.build.productName, 'bSCADA');
+    assert.equal(pkg.name, 'aquasolvusscada');
+    assert.equal(pkg.build.appId, 'com.bogdanvaduva.aquasolvusscada');
+    assert.equal(pkg.build.productName, 'AquaSolvusSCADA');
 });

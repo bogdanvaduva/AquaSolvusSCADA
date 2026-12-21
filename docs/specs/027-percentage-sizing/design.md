@@ -75,7 +75,7 @@ plus the offset. The fixed extent is measured once: the sized groups are hidden 
 
 The pass is idempotent: a scrollbar that appears because of it changes the area once, and the next pass is stable.
 
-## 3. Views: `fuxa-view.component.ts` (`// bSCADA:` hooks)
+## 3. Views: `fuxa-view.component.ts` (`// AquaSolvusSCADA:` hooks)
 
 - New input `scaledByParent = false`; `PanelComponent.processValue` sets it from the panel's `scaleMode`
   (`contain` / `stretch` → true) before `loadHmi`.
@@ -117,7 +117,7 @@ One row per dimension (width, height, left, top): a unit toggle `px` / `%`, the 
 width/height `min px` / `max px`. Invalid fields (`sizingErrors`) are marked and not emitted. Switching a
 dimension to `%` starts at its designed pixels in percent; switching back to `px` keeps the pixels.
 
-### Editor component (`// bSCADA:` hooks in `editor.component.ts`)
+### Editor component (`// AquaSolvusSCADA:` hooks in `editor.component.ts`)
 
 - `onSizingChanged(sizing)`: `ga.sizing = normalizeSizing(sizing) ?? undefined`; writes the rectangle
   `resolveRect(sizing, current, designed)` into the control's `rect` and `foreignObject` (minus the translation

@@ -1,8 +1,8 @@
-# bSCADA AR Mode
+# AquaSolvusSCADA AR Mode
 
 ## Goal
 Browser-based AR mode for tablets.
-The camera detects physical plant markers and displays live bSCADA cards/gauges linked to marker IDs.
+The camera detects physical plant markers and displays live AquaSolvusSCADA cards/gauges linked to marker IDs.
 
 ## MVP Decision
 First pass uses a dedicated `/ar` route with camera feed and lightweight live tag cards.
@@ -14,8 +14,8 @@ No native app.
 - Angular fullscreen route
 - Browser `getUserMedia`
 - Browser `BarcodeDetector` for first QR/barcode prototype
-- bSCADA `hmiService.viewsTagsSubscribe(tags, true)`
-- bSCADA `hmiService.onVariableChanged`
+- AquaSolvusSCADA `hmiService.viewsTagsSubscribe(tags, true)`
+- AquaSolvusSCADA `hmiService.onVariableChanged`
 
 ## Later AR Tracking
 Replace/extend BarcodeDetector with:

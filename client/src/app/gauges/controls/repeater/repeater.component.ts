@@ -588,7 +588,7 @@ export class RepeaterComponent extends GaugeBaseComponent {
     }
 
     /**
-     * bSCADA: the '@' signals of a control's own definition (the lines of a chart or graph) resolved to the tags of
+     * AquaSolvusSCADA: the '@' signals of a control's own definition (the lines of a chart or graph) resolved to the tags of
      * the item: '@tags.PR' or '@PR' (the tag named PR in the item's tags) -> the tag id; unresolved ones are left out
      */
     static resolveItemSignals(signals: string[], item: any): Record<string, string> {

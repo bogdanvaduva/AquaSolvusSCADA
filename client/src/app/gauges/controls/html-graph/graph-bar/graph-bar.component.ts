@@ -157,7 +157,7 @@ export class GraphBarComponent extends GraphBaseComponent implements OnInit, Aft
 
     onRefresh(user?: boolean) {
         if (this.report) {
-            // bSCADA: the rows of the Repeater line for the period, not the DAQ of tags (spec 028)
+            // AquaSolvusSCADA: the rows of the Repeater line for the period, not the DAQ of tags (spec 028)
             if (user) {
                 this.loadReport(true);
             } else {
@@ -232,7 +232,7 @@ export class GraphBarComponent extends GraphBaseComponent implements OnInit, Aft
         return this.barChartOptions.offline;
     }
 
-    /** bSCADA: one bar per row (per series value and value column), labels from the axis column (spec 028) */
+    /** AquaSolvusSCADA: one bar per row (per series value and value column), labels from the axis column (spec 028) */
     protected setReportRows(rows: any[]): number {
         const data = toGraphData(rows, this.report, false);
         this.drawReport(data);

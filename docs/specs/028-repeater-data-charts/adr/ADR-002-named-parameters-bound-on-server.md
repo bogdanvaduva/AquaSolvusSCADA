@@ -27,7 +27,7 @@ Option 3, in a pure module `runtime/project/report-params.js` used by every runn
 
 Values:
 
-- `@from`, `@to`: the period as local date-times of the bSCADA server. SQLite gets `YYYY-MM-DD HH:MM:SS` (the
+- `@from`, `@to`: the period as local date-times of the AquaSolvusSCADA server. SQLite gets `YYYY-MM-DD HH:MM:SS` (the
   form of `datetime()`); PostgreSQL gets the same with the UTC offset, so a `timestamptz` column compares the
   right instant whatever the session time zone and a `timestamp` column keeps the wall time.
 - `@from_ms`, `@to_ms`: the same period in milliseconds (integers).

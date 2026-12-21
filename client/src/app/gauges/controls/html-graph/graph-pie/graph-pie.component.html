@@ -6,7 +6,7 @@
             [type]="pieChartType">
     </canvas>
 </div>
-<!-- bSCADA: the period, refresh and note of a graph fed by Repeater data (spec 028) -->
+<!-- AquaSolvusSCADA: the period, refresh and note of a graph fed by Repeater data (spec 028) -->
 <div class="graph-toolbar report-toolbar" *ngIf="report && !isEditor" [style.color]="pieChartOptions.plugins?.title?.color || 'gray'">
     <button mat-button class="report-range" [matMenuTriggerFor]="reportRangeMenu" [style.color]="pieChartOptions.plugins?.title?.color || 'gray'">
         {{ reportRangeLabel() | translate }}

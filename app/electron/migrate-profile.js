@@ -1,4 +1,4 @@
-// spec 026 ADR-003: the desktop app keeps its folders under bSCADA names; the first start copies the
+// spec 026 ADR-003: the desktop app keeps its folders under AquaSolvusSCADA names; the first start copies the
 // folders the FUXA-named app used, once. The old folder is never changed, so an older version still works.
 const fs = require('fs');
 const path = require('path');
@@ -30,7 +30,7 @@ function migrateFolder(oldDir, newDir, { skip = SKIP, log = console } = {}) {
             filter: (src) => src === oldDir || !skipped(path.basename(src), skip)
         });
         fs.renameSync(tmp, newDir);
-        log.log(`bSCADA: copied ${oldDir} to ${newDir}`);
+        log.log(`AquaSolvusSCADA: copied ${oldDir} to ${newDir}`);
         return 'copied';
     } catch (err) {
         try {
@@ -38,7 +38,7 @@ function migrateFolder(oldDir, newDir, { skip = SKIP, log = console } = {}) {
         } catch (e) {
             // nothing more to clean
         }
-        log.warn(`bSCADA: could not copy ${oldDir} to ${newDir}: ${err.message}`);
+        log.warn(`AquaSolvusSCADA: could not copy ${oldDir} to ${newDir}: ${err.message}`);
         return 'failed';
     }
 }

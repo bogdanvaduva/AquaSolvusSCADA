@@ -108,7 +108,7 @@ export class NgxGaugeComponent implements OnInit, AfterViewInit, OnDestroy, OnCh
 
     private render() {
         this.gauge.setOptions(this.options);
-        // bSCADA: gauge.setOptions() puts the pointer color back on the needle: take the zone color
+        // AquaSolvusSCADA: gauge.setOptions() puts the pointer color back on the needle: take the zone color
         // again before drawing, also on a resize (the text kept it, the needle did not)
         this.applyZoneColor(false);
         this.gauge.ctx.clearRect(0, 0, this.gauge.ctx.canvas.width, this.gauge.ctx.canvas.height);

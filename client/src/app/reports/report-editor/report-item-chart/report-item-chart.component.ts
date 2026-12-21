@@ -62,7 +62,7 @@ export class ReportItemChartComponent implements OnInit, OnDestroy {
         // this.onPropChanged.emit(this.data.settings);
     }
 
-    /** bSCADA (spec 029): the data set and line of a chart definition with Repeater data, else null */
+    /** AquaSolvusSCADA (spec 029): the data set and line of a chart definition with Repeater data, else null */
     sourceNames(): { repeater: string; line: string } | null {
         return chartSourceNames(this.chartCtrl.value, this.projectService.getRepeaters() || []);
     }

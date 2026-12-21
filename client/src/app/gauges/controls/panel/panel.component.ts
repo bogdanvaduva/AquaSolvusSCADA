@@ -11,7 +11,7 @@ import { ProjectService } from '../../../_services/project.service';
 import { HmiService } from '../../../_services/hmi.service';
 
 /**
- * bSCADA: spec 030 (docs/specs/030-panel-parameters). A Panel embeds a content view and can give it
+ * AquaSolvusSCADA: spec 030 (docs/specs/030-panel-parameters). A Panel embeds a content view and can give it
  * parameters: the content view is designed with names only ('@p1', '@label': '@name' placeholders,
  * ADR-003), an instance fills each name with a tag of any device, a fixed value, or a field of the view
  * that holds it (ADR-001). The other values of the hosting view are inherited unless a parameter binds the
@@ -63,7 +63,7 @@ export class PanelComponent extends GaugeBaseComponent {
             const view = PanelComponent.hmi.views.find(x => x.name === sig.value);
             if (view) {
                 gauge?.loadVariableMapping(PanelComponent.getMapping(ga?.property));
-                // bSCADA: spec 027, a scaled child view keeps the percent sizes at its designed size
+                // AquaSolvusSCADA: spec 027, a scaled child view keeps the percent sizes at its designed size
                 if (gauge) {
                     gauge.scaledByParent = ga?.property?.scaleMode === 'contain' || ga?.property?.scaleMode === 'stretch';
                 }

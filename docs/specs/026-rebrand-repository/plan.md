@@ -8,11 +8,11 @@ verification gate still wait for the owner).
 
 | Part | What changes | Decision |
 |---|---|---|
-| Repository | GitHub repository `bogdanvaduva/FUXA-B` renamed to `bogdanvaduva/bSCADA` by the owner. GitHub redirects git and web requests of the old name as long as no new repository takes the old name. | — |
-| Docs site | The project Pages site moves with the repository to `/bSCADA/` (same `docs.yml` workflow). Old page addresses are served by redirect pages in a **user site** repository `bogdanvaduva/bogdanvaduva.github.io`, folder `FUXA-B/`, generated once from the built site. | ADR-001 |
-| Docker image | One workflow publishes `ghcr.io/bogdanvaduva/bscada` (multi-arch) on a published release and by hand. The workflows that publish nothing are removed; the CI build check runs on `master`. | ADR-002 |
-| Desktop identity | `appId`, npm name and the two folders the app keeps (Chromium profile, `config.json` folder) become bSCADA; the first start copies the old folders once. Replaces spec 025 ADR-003. | ADR-003 |
-| Links and brand check | Every address the project gives switches to `bSCADA`; `client/test/brand.test.cjs` rejects `FUXA-B` addresses outside history. | — |
+| Repository | GitHub repository `bogdanvaduva/FUXA-B` renamed to `bogdanvaduva/AquaSolvusSCADA` by the owner. GitHub redirects git and web requests of the old name as long as no new repository takes the old name. | — |
+| Docs site | The project Pages site moves with the repository to `/AquaSolvusSCADA/` (same `docs.yml` workflow). Old page addresses are served by redirect pages in a **user site** repository `bogdanvaduva/bogdanvaduva.github.io`, folder `FUXA-B/`, generated once from the built site. | ADR-001 |
+| Docker image | One workflow publishes `ghcr.io/bogdanvaduva/aquasolvusscada` (multi-arch) on a published release and by hand. The workflows that publish nothing are removed; the CI build check runs on `master`. | ADR-002 |
+| Desktop identity | `appId`, npm name and the two folders the app keeps (Chromium profile, `config.json` folder) become AquaSolvusSCADA; the first start copies the old folders once. Replaces spec 025 ADR-003. | ADR-003 |
+| Links and brand check | Every address the project gives switches to `AquaSolvusSCADA`; `client/test/brand.test.cjs` rejects `FUXA-B` addresses outside history. | — |
 
 ## Order
 

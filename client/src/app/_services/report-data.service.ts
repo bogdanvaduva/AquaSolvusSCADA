@@ -10,7 +10,7 @@ import { itemParams, substituteUrl, urlValues } from '../_helpers/report-rows';
 import { ProjectService } from './project.service';
 
 /**
- * bSCADA: the rows of the Repeater data line of a Chart or Graph (spec 028, design §2.3).
+ * AquaSolvusSCADA: the rows of the Repeater data line of a Chart or Graph (spec 028, design §2.3).
  * DB lines and URL lines loaded by the server: POST /api/daq/repeater/rows (the server binds the period and the item
  * fields); URL lines loaded by the browser: the URL with the same values, loaded here.
  */

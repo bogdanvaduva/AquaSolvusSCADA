@@ -1,5 +1,5 @@
 /**
- * bSCADA: the chart items of the report editor's preview (spec 029). Pure functions, no Angular: tested with
+ * AquaSolvusSCADA: the chart items of the report editor's preview (spec 029). Pure functions, no Angular: tested with
  * node (client/test/report-editor-preview.test.cjs). The notes have the style of the server's PDF
  * (server/runtime/jobs/report.js _getChartContent).
  */

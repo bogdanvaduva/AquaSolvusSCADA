@@ -313,7 +313,7 @@ export class GaugesManager {
      */
     bindGauge(gauge: any, domViewId: string, ga: GaugeSettings, sourceDeviceTags: Tag[], bindMouseEvent: any, bindhtmlevent: any,
         itemSignals?: Record<string, string>) {
-        // bSCADA: itemSignals = '@' lines resolved to the tags of the values passed to the view
+        // AquaSolvusSCADA: itemSignals = '@' lines resolved to the tags of the values passed to the view
         let sigsId: string[] = this.getBindSignals(ga, sourceDeviceTags)?.map(id => itemSignals?.[id] ?? id);
         if (sigsId) {
             for (let i = 0; i < sigsId.length; i++) {
@@ -889,8 +889,8 @@ export class GaugesManager {
      */
     initRepeaterGauge(ga: GaugeSettings, res: any, ref: any, isview: boolean, parent?: FuxaViewComponent, visibility?: ElementVisibilityContext,
         itemSignals?: Record<string, string>, itemValues?: Record<string, any>): { gauge: any, tags: string[] } {
-        // bSCADA: itemSignals = the '@' lines of a chart or graph resolved to the tags of the Repeater item
-        // bSCADA: itemValues = the fields of the Repeater item, parameters of a chart fed by Repeater data (spec 028)
+        // AquaSolvusSCADA: itemSignals = the '@' lines of a chart or graph resolved to the tags of the Repeater item
+        // AquaSolvusSCADA: itemValues = the fields of the Repeater item, parameters of a chart fed by Repeater data (spec 028)
         const gauge = this.initElementAdded(ga, res, ref, isview, parent, undefined, undefined, visibility, itemSignals, itemValues);
         const tags = (this.getBindSignals(ga) || []).map(id => itemSignals?.[id] ?? id)
             .filter(id => typeof id === 'string' && id && !id.startsWith('@'));
@@ -1002,7 +1002,7 @@ export class GaugesManager {
             // prepare attribute
             let gauge: ChartUplotComponent = HtmlChartComponent.initElement(ga, res, ref, isview, ChartRangeType);
             if (gauge) {
-                // bSCADA: the item of a Repeater, or of the view (opened from an item, a map point, a Panel)
+                // AquaSolvusSCADA: the item of a Repeater, or of the view (opened from an item, a map point, a Panel)
                 this.setChartPropety(gauge, ga.property, targetSignalsId, itemValues ?? parent?.placeholderValues);
                 this.mapChart[ga.id] = gauge;
                 gauge.onTimeRange.subscribe(data => {
@@ -1138,12 +1138,12 @@ export class GaugesManager {
             if (property.id) {
                 let chart = this.hmiService.getChart(property.id);
                 if (chart) {
-                    // bSCADA: a title or line label '@TextID' shows the project text in the current language
+                    // AquaSolvusSCADA: a title or line label '@TextID' shows the project text in the current language
                     const translate = (text: string) => this.languageService?.getTranslation(text) ?? text;
                     const opt = <ChartOptions>{ ...property.options, ...{ title: translate(chart.name), id: chart.name, scales: { x: { time: true } } } };
                     gauge.setOptions(opt, true);
                     if (isReportSource(chart.source)) {
-                        // bSCADA: the rows of a Repeater data line, not the tags of the lines (spec 028)
+                        // AquaSolvusSCADA: the rows of a Repeater data line, not the tags of the lines (spec 028)
                         gauge.setReport(GaugesManager.translatedReport(chart.source, translate), itemValues);
                         gauge.redraw();
                         return;
@@ -1153,7 +1153,7 @@ export class GaugesManager {
                         let line = chart.lines[i];
                         // check for placeholder
                         let sigid = targetSignalsId?.[line.id] ?? line.id;
-                        // bSCADA: a 'tagName' line is the tag given by the view window (URL) param tagName
+                        // AquaSolvusSCADA: a 'tagName' line is the tag given by the view window (URL) param tagName
                         if (line.id === 'tagName') {
                             sigid = property.windowParams?.tagName ?? '';
                         }
@@ -1170,7 +1170,7 @@ export class GaugesManager {
         }
     }
 
-    /** bSCADA: the labels '@TextID' of the value columns in the current language (spec 028) */
+    /** AquaSolvusSCADA: the labels '@TextID' of the value columns in the current language (spec 028) */
     static translatedReport(source: ReportSource, translate: (text: string) => string): ReportSource {
         return { ...source, values: source.values.map(column => ({ ...column, label: column.label ? translate(column.label) : column.label })) };
     }
@@ -1191,7 +1191,7 @@ export class GaugesManager {
                         gauge.sourceMap = updatedSourceMap;
                     }
                     if (isReportSource(graph.source)) {
-                        // bSCADA: the rows of a Repeater data line, not the tags of the sources (spec 028)
+                        // AquaSolvusSCADA: the rows of a Repeater data line, not the tags of the sources (spec 028)
                         const translate = (text: string) => this.languageService?.getTranslation(text) ?? text;
                         gauge.setReport(GaugesManager.translatedReport(graph.source, translate), itemValues);
                     }

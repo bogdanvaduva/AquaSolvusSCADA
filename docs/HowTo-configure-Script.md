@@ -2,7 +2,7 @@
 
 Scripts are JavaScript functions for the logic the PLC doesn't do: a total over several stations, a sequence across
 machines, a value fetched from a web service, a message to another system. Keep protection and fast interlocks in the
-PLC: a script runs only while the bSCADA server runs, and its timing depends on the server's load.
+PLC: a script runs only while the AquaSolvusSCADA server runs, and its timing depends on the server's load.
 
 ## Create a script
 
@@ -48,7 +48,7 @@ Open **Automate → Scripts** in the editor and add a script.
 
 ## System functions
 
-Inside a script you call bSCADA through system functions. The editor lists them (**System functions**) and inserts
+Inside a script you call AquaSolvusSCADA through system functions. The editor lists them (**System functions**) and inserts
 them with their parameters. The main ones:
 
 | Function | What it does |
@@ -78,7 +78,7 @@ Open the **Test** tab, give values to the parameters and run it. `console.log` w
 ## Client scripts
 
 A script in **Client** mode runs in the browser as its own function: it sees its parameters, the system functions,
-`console` and the browser globals (`window`, `globalThis`), not the internal variables of bSCADA. Keep values shared
+`console` and the browser globals (`window`, `globalThis`), not the internal variables of AquaSolvusSCADA. Keep values shared
 between scripts or runs on `globalThis`, as in the interval example below.
 
 ![](images/fuxa-script2.gif)
@@ -86,7 +86,7 @@ between scripts or runs on `globalThis`, as in the interval example below.
 ## Timers inside a script
 
 If a script starts a timer with `setInterval`, every run of the script (also every test run) starts another one, and
-they keep running until bSCADA restarts. Keep the timer's id and start it only once:
+they keep running until AquaSolvusSCADA restarts. Keep the timer's id and start it only once:
 
 ```js
 if (typeof globalThis.myTimer === 'undefined') globalThis.myTimer = null;

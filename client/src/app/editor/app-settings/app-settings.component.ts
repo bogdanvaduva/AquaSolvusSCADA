@@ -455,7 +455,7 @@ export class AppSettingsComponent implements OnInit {
                 }
                 this.toastr.success(msg, '', { timeOut: 8000, closeButton: true });
                 this.loadPrjStorage();
-                // bSCADA: the project now comes from the other storage (the other clients get 'project-changed')
+                // AquaSolvusSCADA: the project now comes from the other storage (the other clients get 'project-changed')
                 this.projectService.reload();
             }, err => {
                 this.prjStorageBusy = false;
@@ -492,7 +492,7 @@ export class AppSettingsComponent implements OnInit {
 
     onSmtpTest() {
         this.smtpTesting = true;
-        let msg = <MailMessage>{ from: this.settings.smtp.mailsender || this.settings.smtp.username, to: this.smtpTestAddress, subject: 'bSCADA', text: 'TEST' };
+        let msg = <MailMessage>{ from: this.settings.smtp.mailsender || this.settings.smtp.username, to: this.smtpTestAddress, subject: 'AquaSolvusSCADA', text: 'TEST' };
         this.diagnoseService.sendMail(msg, this.settings.smtp).subscribe(() => {
             this.smtpTesting = false;
             var msg = '';

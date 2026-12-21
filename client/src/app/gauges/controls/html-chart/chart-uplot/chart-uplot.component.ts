@@ -48,7 +48,7 @@ export class ChartUplotComponent implements OnInit, AfterViewInit, OnDestroy {
     zoomSize = 0;
     eventChartClick = Utils.getEnumKey(GaugeEventType, GaugeEventType.click);
 
-    // bSCADA: a chart fed by the rows of a Repeater data line (spec 028)
+    // AquaSolvusSCADA: a chart fed by the rows of a Repeater data line (spec 028)
     report: ReportSource = null;
     reportNote = '';
     reportNoteWarn = false;
@@ -175,7 +175,7 @@ export class ChartUplotComponent implements OnInit, AfterViewInit, OnDestroy {
 
     onDaqQuery(daqQuery?: DaqQuery) {
         if (this.report) {
-            // bSCADA: the rows of the Repeater line for the period, not the DAQ of tags (spec 028)
+            // AquaSolvusSCADA: the rows of the Repeater line for the period, not the DAQ of tags (spec 028)
             this.loadReport();
             return;
         }
@@ -754,7 +754,7 @@ export class ChartUplotComponent implements OnInit, AfterViewInit, OnDestroy {
     }
 
     /**
-     * bSCADA: feed the chart with the rows of a Repeater data line (spec 028): the series come from the value
+     * AquaSolvusSCADA: feed the chart with the rows of a Repeater data line (spec 028): the series come from the value
      * columns (and the series column), the rows are loaded for the period of the toolbar
      * @param item the fields of the Repeater item or of the view, parameters of the line
      */

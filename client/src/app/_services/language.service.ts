@@ -21,7 +21,7 @@ export class LanguageService {
         private authService: AuthService
     ) {
         this.projectService.onLoadHmi.subscribe(() => this.load());
-        // bSCADA: onLoadHmi does not replay; a service created after the project was loaded
+        // AquaSolvusSCADA: onLoadHmi does not replay; a service created after the project was loaded
         // (lab, a view opened later) would otherwise never know the languages
         if (this.projectService.getLanguages()) {
             this.load();

@@ -22,7 +22,7 @@ export class GraphBaseComponent {
     public static VerticalBarChartType: ChartType = 'bar';
     public static PieChartType: ChartType = 'pie';
 
-    /** bSCADA: the Repeater data line the graph draws instead of its tags (spec 028) */
+    /** AquaSolvusSCADA: the Repeater data line the graph draws instead of its tags (spec 028) */
     report: ReportSource = null;
     reportItem: Record<string, any> = null;
     reportNote = '';
@@ -46,7 +46,7 @@ export class GraphBaseComponent {
     isOffline(): boolean { return false; }
 
     /**
-     * bSCADA: draw the rows of a Repeater data line (spec 028): one bar (or slice) per row, for the period of the
+     * AquaSolvusSCADA: draw the rows of a Repeater data line (spec 028): one bar (or slice) per row, for the period of the
      * toolbar. Call before setOptions; the graph loads its rows itself.
      * @param item the fields of the Repeater item or of the view, parameters of the line
      */

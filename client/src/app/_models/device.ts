@@ -8,8 +8,8 @@ export const FuxaServer = {
 
 /** Labels shown for device types whose stored value names the product (spec 025, ADR-001) */
 export const DEVICE_TYPE_LABELS: { [type: string]: string } = {
-    FuxaServer: 'bSCADA server',
-    FuxaRemote: 'Remote bSCADA server'
+    FuxaServer: 'AquaSolvusSCADA server',
+    FuxaRemote: 'Remote AquaSolvusSCADA server'
 };
 
 /** The label of a device type: the stored value, or its product label (spec 025) */

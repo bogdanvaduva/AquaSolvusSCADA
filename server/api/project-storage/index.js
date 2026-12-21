@@ -116,7 +116,7 @@ async function runSwitch(storage, options) {
 }
 
 /**
- * bSCADA: the project now comes from another store, often with the same id, so 'project-access' alone
+ * AquaSolvusSCADA: the project now comes from another store, often with the same id, so 'project-access' alone
  * does not make the clients reload it: tell the clients of the running project
  */
 function notifyStorageSwitched() {

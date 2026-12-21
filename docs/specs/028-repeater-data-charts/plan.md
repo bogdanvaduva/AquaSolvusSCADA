@@ -76,7 +76,7 @@ approval before Phase 3.
   statement, SQLite runs the first). A trailing `;` is removed. Row order: the wrapped query keeps the inner
   `ORDER BY` in SQLite and PostgreSQL in practice; the docs say to put the `ORDER BY` in the line and the tests
   check the order on both.
-- **Time zones.** `@from` / `@to` are local times of the bSCADA server (Q-1). The PostgreSQL value carries the
+- **Time zones.** `@from` / `@to` are local times of the AquaSolvusSCADA server (Q-1). The PostgreSQL value carries the
   offset so a `timestamptz` column compares the right instant whatever the session time zone; SQLite gets the
   text form of its `datetime()` values. `@from_ms` / `@to_ms` avoid the question for millisecond columns (the
   SQLite DAQ `dt`).

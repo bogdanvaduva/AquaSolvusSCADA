@@ -26,7 +26,7 @@ module.exports = function(RED) {
 
             try {
                 if (!fuxa) {
-                    node.error("bSCADA not available in functionGlobalContext", msg);
+                    node.error("AquaSolvusSCADA not available in functionGlobalContext", msg);
                     return done && done();
                 }
 

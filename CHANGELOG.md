@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+**The product is now AquaSolvusSCADA.** The name is changed everywhere: the editor and runtime texts, the documentation site (`https://bogdanvaduva.github.io/AquaSolvusSCADA/`), the repository links, the Docker image (`ghcr.io/bogdanvaduva/aquasolvusscada`), the compose service, the desktop app (`com.bogdanvaduva.aquasolvusscada`, folders `AquaSolvusSCADA` / `aquasolvusscada-app`), the npm packages (`aquasolvusscada`, `aquasolvusscada-server`), the docs examples and the tests. Technical names that stay `fuxa` (data files, PostgreSQL tables and channels, `FUXA_*`, device types) are unchanged.
+
 **Every language file has the same texts.** The client translation files (`client/src/assets/i18n/*.json`)
 now all have the keys of English: the texts missing in a language were added with the English text, which is
 what the app already showed when a translation was missing, so a text no longer exists only in some languages.
@@ -124,7 +126,7 @@ notification receivers, delay and repeat; execute modes, scheduling, system func
 Demo page is gone. The old addresses redirect to the new pages.
 
 **Two new documentation pages: the components and setup scenarios.** [What each component does](docs/Components.md)
-explains each part of bSCADA in prose (server and its data folders, editor, views, project store, settings,
+explains each part of AquaSolvusSCADA in prose (server and its data folders, editor, views, project store, settings,
 connections and drivers, live values, history, alarms, scripts, scheduler, recipes and reports, users and security,
 plugins, Node-RED, gateways, FuxaRemote, several projects, high availability, scaled mode, install packages) and which
 part runs where. [Setup scenarios](docs/Setup-Scenarios.md) gives complete step-by-step setups with a check for each:
@@ -145,51 +147,51 @@ folders (`_appdata`, `_db`, `_images`, `_logs`, `_pkg`, `_reports`, `_webcam_sna
 Before, a build from a checkout where the server had been run from source copied `server/_appdata` (settings and
 secrets), the project and history databases and the logs into the image.
 
-**Renamed to bSCADA** (spec 025, `docs/specs/025-rebrand-bscada`). Everything people read says bSCADA:
+**Renamed to AquaSolvusSCADA** (spec 025, `docs/specs/025-rebrand-aquasolvusscada`). Everything people read says AquaSolvusSCADA:
 the browser title, loading screen, sidenav, About dialog ("Based on FUXA by frangoteam"), help and
-tutorial titles, the device type labels "bSCADA server" / "Remote bSCADA server", messages in all 13
-languages, server logs (`bSCADA V.…`, `bSCADA started!`), CLI tools, the load test report, the desktop
-app (`productName` bSCADA, release files `bSCADA-*`), the headless build, the Node-RED palette and the
-docs (site "bSCADA Documentation"; the page `Using-FUXA-B` is now `Using-bSCADA`, the old address
-redirects, docs build needs `mkdocs-redirects`). The client and server npm packages are `bscada` /
-`bscada-server`. Technical names stay `fuxa` (data files, PostgreSQL tables and channels, `FUXA_*`
+tutorial titles, the device type labels "AquaSolvusSCADA server" / "Remote AquaSolvusSCADA server", messages in all 13
+languages, server logs (`AquaSolvusSCADA V.…`, `AquaSolvusSCADA started!`), CLI tools, the load test report, the desktop
+app (`productName` AquaSolvusSCADA, release files `AquaSolvusSCADA-*`), the headless build, the Node-RED palette and the
+docs (site "AquaSolvusSCADA Documentation"; the page `Using-FUXA-B` is now `Using-AquaSolvusSCADA`, the old address
+redirects, docs build needs `mkdocs-redirects`). The client and server npm packages are `aquasolvusscada` /
+`aquasolvusscada-server`. Technical names stay `fuxa` (data files, PostgreSQL tables and channels, `FUXA_*`
 variables, cookies, headers, device types, the built-in device `FUXA`, `fuxaScriptAPI`, Node-RED node
 types, desktop `appId` and profile folder), so an update needs no action. The repository and docs site
 kept their `FUXA-B` addresses until spec 026 (below). See [Names that stay "fuxa"](docs/Code-Architecture.md#names-that-stay-fuxa).
 
-**The repository is `bogdanvaduva/bSCADA`** and the docs site `https://bogdanvaduva.github.io/bSCADA/` (spec 026,
+**The repository is `bogdanvaduva/AquaSolvusSCADA`** and the docs site `https://bogdanvaduva.github.io/AquaSolvusSCADA/` (spec 026,
 `docs/specs/026-rebrand-repository`). GitHub redirects the old repository address (clones, remotes, links); old docs
 links land on the same page and anchor of the new site through the redirect pages below. Every link the project
 gives (README, docs, package metadata, the editor's and the desktop app's Help) uses the new addresses; update
-your clone with `git remote set-url origin https://github.com/bogdanvaduva/bSCADA.git`.
+your clone with `git remote set-url origin https://github.com/bogdanvaduva/AquaSolvusSCADA.git`.
 
-**Security reports go to bSCADA.** `SECURITY.md` asks for private reports through the repository's GitHub security
+**Security reports go to AquaSolvusSCADA.** `SECURITY.md` asks for private reports through the repository's GitHub security
 advisories instead of the FUXA maintainers' email, and points to the FUXA policy for issues that are also in upstream
-FUXA. CONTRIBUTING clones into `bSCADA`.
+FUXA. CONTRIBUTING clones into `AquaSolvusSCADA`.
 
-**The desktop app is identified as bSCADA** (spec 026, `docs/specs/026-rebrand-repository`): application id
-`com.bogdanvaduva.bscada`, npm name `bscada`, folders `bSCADA` (profile) and `bscada-app` (recent projects and options).
+**The desktop app is identified as AquaSolvusSCADA** (spec 026, `docs/specs/026-rebrand-repository`): application id
+`com.bogdanvaduva.aquasolvusscada`, npm name `aquasolvusscada`, folders `AquaSolvusSCADA` (profile) and `aquasolvusscada-app` (recent projects and options).
 The first start copies the folders of the FUXA-named desktop app once and leaves them unchanged. Windows installs the
 new app next to the old one: see [Installing and Running](docs/Installing-and-Running.md).
 
-**bSCADA Docker image** (spec 026, ADR-002): `ghcr.io/bogdanvaduva/bscada` (linux/amd64, arm64, arm/v7) is published
+**AquaSolvusSCADA Docker image** (spec 026, ADR-002): `ghcr.io/bogdanvaduva/aquasolvusscada` (linux/amd64, arm64, arm/v7) is published
 by `.github/workflows/docker-publish.yml` on every published release (tags `X.Y.Z`, `X.Y`, `latest`) and by hand. The
 install docs use it instead of upstream's `frangoteam/fuxa`; the folders inside the image are unchanged, so a compose
 file keeps its volumes when only the image name changes. The workflows that published nothing (`docker-ghcr.yml`,
 `docker_image.yml`, `docker_rc.yml`, `docker_release.yml`) are removed and `docker-ci.yml` builds on `master`. The
-docs no longer offer upstream's npm package as an install of bSCADA.
+docs no longer offer upstream's npm package as an install of AquaSolvusSCADA.
 
 **Redirects for the old docs address** (spec 026, ADR-001): `tools/docs-redirects` makes, from the built site, a
-redirect page for every old page address (`/FUXA-B/<page>/` → `/bSCADA/<page>/`, anchor kept) and a 404 fallback,
+redirect page for every old page address (`/FUXA-B/<page>/` → `/AquaSolvusSCADA/<page>/`, anchor kept) and a 404 fallback,
 published as the user site `bogdanvaduva.github.io`.
 
-**The docs' examples say bSCADA.** The root `compose.yml` runs the bSCADA image `ghcr.io/bogdanvaduva/bscada`
-(it still pulled upstream's `frangoteam/fuxa`) with the service `bscada`. In the docs, the names a reader picks
-say bscada: the scaling compose example (`x-bscada`, image `bscada`), the Docker install (service, `docker/bscada`
-folder, `bscada_*` volumes; an existing compose file keeps its own volume names), systemd units, install folders, the
-base path example `/bscada`, HAProxy backends and cookie, the OIDC examples (also in the comments of
-`settings.default.js`), the Node-RED build argument `BSCADA_IMAGE`, and the prose that still said "Fuxa" (scripts,
-ODBC, WebSockets, widgets). The README shows how to run the bSCADA image instead of saying none is published.
+**The docs' examples say AquaSolvusSCADA.** The root `compose.yml` runs the AquaSolvusSCADA image `ghcr.io/bogdanvaduva/aquasolvusscada`
+(it still pulled upstream's `frangoteam/fuxa`) with the service `aquasolvusscada`. In the docs, the names a reader picks
+say aquasolvusscada: the scaling compose example (`x-aquasolvusscada`, image `aquasolvusscada`), the Docker install (service, `docker/aquasolvusscada`
+folder, `aquasolvusscada_*` volumes; an existing compose file keeps its own volume names), systemd units, install folders, the
+base path example `/aquasolvusscada`, HAProxy backends and cookie, the OIDC examples (also in the comments of
+`settings.default.js`), the Node-RED build argument `AQUASOLVUSSCADA_IMAGE`, and the prose that still said "Fuxa" (scripts,
+ODBC, WebSockets, widgets). The README shows how to run the AquaSolvusSCADA image instead of saying none is published.
 Stored names (PostgreSQL database/user/schema `fuxa` of the examples, tables, `FUXA_*` variables, files) are
 unchanged. `client/test/brand.test.cjs` checks the compose image and the install pages.
 

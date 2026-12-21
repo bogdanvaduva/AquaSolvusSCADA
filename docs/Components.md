@@ -8,7 +8,7 @@ the questions you have before a setup, part by part:
 * **What does it need?** Other parts, a database, open ports, a person to look after it.
 * **What happens when it fails?** What the operators see, and what is lost.
 
-Where two parts overlap (a gateway or a second bSCADA, a script or Node-RED, high availability or scaled mode), the
+Where two parts overlap (a gateway or a second AquaSolvusSCADA, a script or Node-RED, high availability or scaled mode), the
 page says which one to pick. The steps to set things up are in [Setup scenarios](Setup-Scenarios.md); how the source
 code is built is in [Code architecture](Code-Architecture.md), not here.
 
@@ -39,7 +39,7 @@ Every part below is shown on the same plant, so you can see how the parts fit to
 | [Node-RED](#node-red) | Links to systems with no driver | For integrations |
 | [Plugins](#plugins) | Drivers and packages installed while running | For some drivers |
 | [Gateways](#gateways) | Read devices the server can't reach | Remote or closed networks |
-| [Another bSCADA as a connection](#another-bscada-as-a-connection-fuxaremote) | Sites with their own HMI, seen centrally | Sites that must run alone |
+| [Another AquaSolvusSCADA as a connection](#another-aquasolvusscada-as-a-connection-fuxaremote) | Sites with their own HMI, seen centrally | Sites that must run alone |
 | [Several projects on one server](#several-projects-on-one-server) | Separate projects, one machine | Several lines or customers |
 | [PostgreSQL project store](#the-project-store-sqlite-or-postgresql) | One shared store for several servers | As soon as there are two servers |
 | [High availability](#high-availability) | A second server that takes over | When downtime is not acceptable |
@@ -63,20 +63,20 @@ either inside it, or a second copy of it started in another role.
 **What it needs.** A machine that is always on and can reach the PLCs (or the gateways, see below). Windows, Linux or
 macOS; small plants run on a Raspberry Pi. It listens on port **1881**, open to the operator PCs: change it with
 `--port`, the `PORT` environment variable or `uiPort` in the settings. To serve it below a sub-folder of a web site
-(`https://example.com/bscada/`) give a base path (`--basePath`, `BASE_PATH` or `basePath`); see
+(`https://example.com/aquasolvusscada/`) give a base path (`--basePath`, `BASE_PATH` or `basePath`); see
 [Installing and Running › Under a reverse proxy](Installing-and-Running.md#under-a-reverse-proxy).
 
 It comes in four packages, all the same server ([Installing and Running](Installing-and-Running.md)):
 
 | Package | What it is | Good for |
 |---|---|---|
-| Desktop app (Electron) | The server and a window on the views in one app, for Windows, macOS, Linux | A single PC that is both the server and the screen; trying bSCADA |
+| Desktop app (Electron) | The server and a window on the views in one app, for Windows, macOS, Linux | A single PC that is both the server and the screen; trying AquaSolvusSCADA |
 | Headless binary | The server in one executable file, no Node.js needed | Small devices and servers where nothing can be installed |
-| Docker image `ghcr.io/bogdanvaduva/bscada` | The server with ODBC drivers and Node-RED, data in volumes | Servers, gateways, clusters |
+| Docker image `ghcr.io/bogdanvaduva/aquasolvusscada` | The server with ODBC drivers and Node-RED, data in volumes | Servers, gateways, clusters |
 | From source (`npm start` in `server`) | The server on a Node.js 22 you install | Servers you manage yourself, development |
 
 **When it fails.** The views stop updating and the operators can't change anything; the PLCs keep running their
-programs, because bSCADA supervises them, it doesn't control them cycle by cycle. History is not recorded while the
+programs, because AquaSolvusSCADA supervises them, it doesn't control them cycle by cycle. History is not recorded while the
 server is down. If that is not acceptable, see [High availability](#high-availability).
 
 **In the example plant:** a Linux server in the treatment plant's server cabinet, next to the PLC network.
@@ -119,7 +119,7 @@ the server is reachable from the office network, make operators sign in (see [Us
 **How the values reach the screen.** The browser keeps a WebSocket connection (socket.io) to the server. A view
 receives only the tags it shows and the user may read, grouped every 100 ms by default (`liveValues.windowMs`);
 writes go back the same way. Each browser receives only the values of the project it uses. A reverse proxy in front
-of bSCADA must pass the WebSocket upgrade, or the views show no values.
+of AquaSolvusSCADA must pass the WebSocket upgrade, or the views show no values.
 
 **When the server is unreachable.** The view stays on screen but its values stop changing, and it reconnects by
 itself when the server is back.
@@ -130,7 +130,7 @@ itself when the server is back.
 
 **Its job.** A **connection** is the link to one external system: a PLC, an OPC UA server, an MQTT broker, a database,
 a web service. Its **tags** are the values you read from it and write to it: a level, a pump's run signal, a set
-point. Everything else in bSCADA (screens, alarms, history, scripts) works with tags, so you can replace a PLC with
+point. Everything else in AquaSolvusSCADA (screens, alarms, history, scripts) works with tags, so you can replace a PLC with
 another brand by changing the connection, without redrawing the screens.
 
 **What it can talk to.**
@@ -151,8 +151,8 @@ another brand by changing the connection, without redrawing the screens.
 | Raspberry Pi inputs and outputs | GPIO |
 | A Redis database | Redis |
 | A camera | WebCam |
-| Another bSCADA server | FuxaRemote (see [below](#another-bscada-as-a-connection-fuxaremote)) |
-| Values that exist only in bSCADA (calculated, operator inputs) | Internal tags, or tags of the built-in `FUXA` device |
+| Another AquaSolvusSCADA server | FuxaRemote (see [below](#another-aquasolvusscada-as-a-connection-fuxaremote)) |
+| Values that exist only in AquaSolvusSCADA (calculated, operator inputs) | Internal tags, or tags of the built-in `FUXA` device |
 
 Something not in the list can be reached from a [script](#scripts) or from [Node-RED](#node-red).
 
@@ -239,12 +239,12 @@ to the on-call technician at night. See [Setup Alarms](HowTo-setup-Alarms.md) an
   name yourself. With them you decide who may open a project or a screen, who sees an element (a "Start" button only for
   operators), and who may write a tag.
 * **Single sign-on**: users sign in with their company account (Microsoft Entra ID, Keycloak, Okta, ...), and the
-  groups they have there become their bSCADA groups. Nobody keeps a second password, and someone who leaves the company
+  groups they have there become their AquaSolvusSCADA groups. Nobody keeps a second password, and someone who leaves the company
   loses access when IT closes the account ([Single sign-on](oidc-security.md)).
 * **Tokens.** After signing in, the browser holds a short sign-in token (`tokenExpiresIn`) signed with the token
   secret (`secretCode`): anyone who knows the secret can make tokens, so set your own. Roles instead of groups are
   turned on with `userRole: true`.
-* **API keys** (**Connect → API Keys**) let other programs (and gateways) call bSCADA. A key has administrator rights, so treat it like the
+* **API keys** (**Connect → API Keys**) let other programs (and gateways) call AquaSolvusSCADA. A key has administrator rights, so treat it like the
   administrator's password; a gateway's key can be limited to that gateway. The REST API is described at `/api-docs` when Swagger is turned on in
   **Settings → System**.
 
@@ -310,7 +310,7 @@ the **Chart image for Report** plugin (**Settings → Plugins**). Reports are st
 **Its job.** A visual flow editor, built in and turned on in **Settings → System**, for links to other systems. It runs at `/nodered`,
 with its dashboard at `/dashboard`, and is preinstalled in the Docker image. Use it to send
 values to an ERP, read a weather forecast, write to a cloud service, react to an alarm with a Teams message. It comes
-with bSCADA nodes to read and write tags, react to alarms and events, and read the history
+with AquaSolvusSCADA nodes to read and write tags, react to alarms and events, and read the history
 ([Node-RED](HowTo-Node-Red.md)).
 
 **Script or Node-RED?** Both can do most of the same things. Use a script for logic that belongs to the process and
@@ -318,29 +318,29 @@ that the engineers maintain with the project. Use Node-RED for integrations with
 protocols, message formats), where its ready-made nodes save code, or when the people who maintain the integration are
 not the SCADA engineers.
 
-**Mind this.** Node-RED runs inside the bSCADA server: a heavy flow slows the server, and a flow can do anything the
+**Mind this.** Node-RED runs inside the AquaSolvusSCADA server: a heavy flow slows the server, and a flow can do anything the
 server can. Only administrators open it.
 
 ### Plugins
 
-**Its job.** Some drivers (Modbus, OPC UA, ...) and packages your scripts need are installed while bSCADA runs, from
+**Its job.** Some drivers (Modbus, OPC UA, ...) and packages your scripts need are installed while AquaSolvusSCADA runs, from
 **Settings → Plugins**. A plugin installed there is remembered with the project, so every other server and gateway of
 the same store installs it by itself.
 
-Plugins are installed in `_pkg`. A plugin can also be installed with the command `npm run plugins` (with bSCADA
+Plugins are installed in `_pkg`. A plugin can also be installed with the command `npm run plugins` (with AquaSolvusSCADA
 stopped), but then it is not recorded in the store and other servers don't get it.
 
-**On a site without internet,** point bSCADA at your company's package mirror (`plugins.registry`), or copy offline
+**On a site without internet,** point AquaSolvusSCADA at your company's package mirror (`plugins.registry`), or copy offline
 bundles (`npm run plugins -- pack`) made on a machine with internet ([A site without internet access](Setup-Scenarios.md#a-site-without-internet-access)).
 
 ## Reaching devices that are far away
 
 There are three ways to read a device, and choosing the right one decides most of the setup:
 
-| | Server reads it directly | Through a gateway | Through another bSCADA (FuxaRemote) |
+| | Server reads it directly | Through a gateway | Through another AquaSolvusSCADA (FuxaRemote) |
 |---|---|---|---|
 | Device reachable from the server | Yes, needed | No | No |
-| Something installed at the site | Nothing | A gateway (no screens) | A full bSCADA |
+| Something installed at the site | Nothing | A gateway (no screens) | A full AquaSolvusSCADA |
 | Where the project is edited | Central | Central, in one project | At every site, and centrally |
 | Local screens at the site | No | No | Yes, working without the centre |
 | Who opens the connection | Server → device | Site → centre (no open port at the site) | Centre → site (port open at the site) |
@@ -349,7 +349,7 @@ There are three ways to read a device, and choosing the right one decides most o
 
 ### Gateways
 
-**Its job.** A gateway is bSCADA started without screens or editor, placed where the devices are. It reads the
+**Its job.** A gateway is AquaSolvusSCADA started without screens or editor, placed where the devices are. It reads the
 devices that the project assigns to it and sends their values to the main server; writes from the screens go back to
 it. You still edit everything in one project on the main server: the gateway gets its list of devices from there.
 
@@ -371,16 +371,16 @@ the main server is down. How long it can bridge depends on how many values chang
 **In the example plant:** one Raspberry Pi gateway per pumping station, next to the 4G router. When a station's 4G
 drops for an hour at night, its trend has no hole the next morning. See [Gateways](HowTo-Gateway.md).
 
-### Another bSCADA as a connection (FuxaRemote)
+### Another AquaSolvusSCADA as a connection (FuxaRemote)
 
-**Its job.** Each site has its own complete bSCADA, with its own project, screens and history; a central bSCADA reads
+**Its job.** Each site has its own complete AquaSolvusSCADA, with its own project, screens and history; a central AquaSolvusSCADA reads
 the tags you choose from each of them, for an overview.
 
 **Do you need it?** When every site must run on its own with a local HMI, even when the link to the centre is down for
 days, and when each site has its own engineers. Otherwise prefer gateways: one project to maintain instead of thirteen.
 
 **What it needs.** An open port at every site, reachable from the centre. See
-[Remote bSCADA servers](HowTo-Remote-FUXA.md).
+[Remote AquaSolvusSCADA servers](HowTo-Remote-FUXA.md).
 
 ### Several projects on one server
 
@@ -452,7 +452,7 @@ machine but not yet measured on a real cluster; plan a load test of your own bef
 
 ## Which part runs where
 
-When you start several copies of bSCADA in different roles, each does only part of the work:
+When you start several copies of AquaSolvusSCADA in different roles, each does only part of the work:
 
 | Part | Single server | Gateway | High availability, standby | Scaled, front | Scaled, worker |
 |---|---|---|---|---|---|

@@ -2,7 +2,7 @@
 
 This tutorial takes you from an installed server to a working screen: you sign in, connect a device, draw a view with
 live values, record a trend, add an alarm and give an operator an account. It takes about an hour. When you are done,
-continue with [Using the SCADA features](Using-bSCADA.md) and choose a production setup in
+continue with [Using the SCADA features](Using-AquaSolvusSCADA.md) and choose a production setup in
 [Setup scenarios](Setup-Scenarios.md).
 
 You need a running server ([Installing and Running](Installing-and-Running.md); the quickest way is
@@ -51,7 +51,7 @@ its address and its polling time. When it connects, its status turns green. Then
 want to show, record or write (a level, a pump's run signal, a set point). For OPC UA and some other types you can
 browse the device and pick the tags.
 
-No device at hand? Add a connection of type **internal**: its tags live in bSCADA and you can set them from the view,
+No device at hand? Add a connection of type **internal**: its tags live in AquaSolvusSCADA and you can set them from the view,
 which is enough to try everything below.
 
 ![A connection's tags with their live values in Connect → Connections](images/connections-tags.png)
@@ -121,7 +121,7 @@ Export the project (**Save Project As…**) to keep a copy of what you built. Se
 
 ## Next
 
-* [Using the SCADA features](Using-bSCADA.md): gateways, several projects at once, editing together, a second server.
+* [Using the SCADA features](Using-AquaSolvusSCADA.md): gateways, several projects at once, editing together, a second server.
 * [Setup scenarios](Setup-Scenarios.md): put it into production (service, Docker, HTTPS, PostgreSQL, backups).
 * Automate: [Events](HowTo-configure-events.md), [Scripts](HowTo-configure-Script.md),
   [Scheduler](HowTo-Scheduler.md), [Recipes](HowTo-Recipes.md).
