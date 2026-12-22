@@ -1647,6 +1647,7 @@
     "bag.property-color": "색",
     "bag.property-fill": "채우기",
     "alarms.list-title": "알람 설정",
+    "alarms.list-no-matches": "No matching alarms",
     "alarms.list-name": "이름",
     "alarms.list-device": "장치 / 변수",
     "alarms.list-highhigh": "매우 높음",

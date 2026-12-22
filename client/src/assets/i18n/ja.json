@@ -1647,6 +1647,7 @@
     "bag.property-color": "色",
     "bag.property-fill": "塗りつぶし",
     "alarms.list-title": "アラーム設定",
+    "alarms.list-no-matches": "No matching alarms",
     "alarms.list-name": "名前",
     "alarms.list-device": "デバイス / 変数",
     "alarms.list-highhigh": "High High",

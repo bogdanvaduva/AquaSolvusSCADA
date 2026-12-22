@@ -1647,6 +1647,7 @@
     "bag.property-color": "Renk",
     "bag.property-fill": "Doldur",
     "alarms.list-title": "Alarm ayarları",
+    "alarms.list-no-matches": "No matching alarms",
     "alarms.list-name": "Adı",
     "alarms.list-device": "Aygıt / Değişken",
     "alarms.list-highhigh": "Çok Yüksek",

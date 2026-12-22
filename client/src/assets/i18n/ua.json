@@ -1647,6 +1647,7 @@
     "bag.property-color": "Колір",
     "bag.property-fill": "Заповнити",
     "alarms.list-title": "Налаштування аварійних повідомлень",
+    "alarms.list-no-matches": "No matching alarms",
     "alarms.list-name": "Імя",
     "alarms.list-device": "Пристрій / Тег",
     "alarms.list-highhigh": "Дуже високий",

@@ -1647,6 +1647,7 @@
     "bag.property-color": "Färg",
     "bag.property-fill": "Fyllning",
     "alarms.list-title": "Larminställningar",
+    "alarms.list-no-matches": "No matching alarms",
     "alarms.list-name": "Namn",
     "alarms.list-device": "Anslutning / Variabel",
     "alarms.list-highhigh": "Mycket hög",
