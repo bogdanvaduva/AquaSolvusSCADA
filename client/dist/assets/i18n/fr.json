@@ -1647,6 +1647,7 @@
     "bag.property-color": "Couleur",
     "bag.property-fill": "Remplissage",
     "alarms.list-title": "Paramètres d'alarmes",
+    "alarms.list-no-matches": "No matching alarms",
     "alarms.list-name": "Nom",
     "alarms.list-device": "Appareil / variable",
     "alarms.list-highhigh": "Haut haut",

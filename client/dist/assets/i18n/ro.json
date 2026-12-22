@@ -1647,6 +1647,7 @@
     "bag.property-color": "Culoare",
     "bag.property-fill": "Umplere",
     "alarms.list-title": "Setări alarme",
+    "alarms.list-no-matches": "No matching alarms",
     "alarms.list-name": "Nume",
     "alarms.list-device": "Dispozitiv / Variabilă",
     "alarms.list-highhigh": "Foarte mare",

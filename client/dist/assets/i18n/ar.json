@@ -1647,6 +1647,7 @@
     "bag.property-color": "اللون",
     "bag.property-fill": "التعبئة",
     "alarms.list-title": "إعدادات الإنذارات",
+    "alarms.list-no-matches": "No matching alarms",
     "alarms.list-name": "الاسم",
     "alarms.list-device": "الجهاز / المتغير",
     "alarms.list-highhigh": "مرتفع جدًا",

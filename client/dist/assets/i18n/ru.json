@@ -1647,6 +1647,7 @@
     "bag.property-color": "Цвет",
     "bag.property-fill": "Заполнить",
     "alarms.list-title": "Настройки оповещений",
+    "alarms.list-no-matches": "No matching alarms",
     "alarms.list-name": "Название",
     "alarms.list-device": "Устройство / Переменная",
     "alarms.list-highhigh": "Очень высокая",

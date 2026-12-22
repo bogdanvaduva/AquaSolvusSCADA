@@ -17790,6 +17790,10 @@ let AlarmListComponent = class AlarmListComponent {
     this.toastNotifyService = toastNotifyService;
   }
   ngOnInit() {
+    this.dataSource.filterPredicate = (alarm, filter) => {
+      const name = String(alarm.name ?? '').toLowerCase();
+      return name.includes(filter) || this.getVariableLabel(alarm.property).toLowerCase().includes(filter);
+    };
     this.loadAlarms();
     this.subscriptionLoad = this.projectService.onLoadHmi.subscribe(res => {
       this.loadAlarms();
@@ -17807,6 +17811,9 @@ let AlarmListComponent = class AlarmListComponent {
         this.subscriptionLoad.unsubscribe();
       }
     } catch (e) {}
+  }
+  applyFilter(value) {
+    this.dataSource.filter = value.trim().toLowerCase();
   }
   onAddAlarm() {
     let alarm = new _models_alarm__WEBPACK_IMPORTED_MODULE_4__.Alarm();
@@ -17976,13 +17983,14 @@ let AlarmListComponent = class AlarmListComponent {
     }
     return '';
   }
-  getVariableLabel(varProp) {
-    if (!varProp.variableId) {
+  getVariableLabel(property) {
+    const variableId = property?.variableId;
+    if (!variableId) {
       return '';
     }
-    let device = this.projectService.getDeviceFromTagId(varProp.variableId);
+    const device = this.projectService.getDeviceFromTagId(variableId);
     if (device) {
-      return device.name + ' - ' + device.tags[varProp.variableId].name;
+      return device.name + ' - ' + device.tags[variableId].name;
     }
     return '';
   }
@@ -79129,40 +79137,47 @@ ___CSS_LOADER_EXPORT___.push([module.id, `:host {
   vertical-align: text-top;
 }
 :host .work-panel {
+  display: flex;
+  flex-direction: column;
   position: absolute;
   top: 37px;
   left: 0px;
   right: 0px;
   bottom: 0px;
+  padding: 8px clamp(8px, 2vw, 24px) 0;
   background-color: var(--mat-table-background-color);
   overflow: hidden;
 }
-:host .container {
+:host .filters {
   display: flex;
-  flex-direction: column;
-  min-width: 300px;
-  position: absolute;
-  bottom: 0px;
-  top: 0px;
-  left: 0px;
-  right: 0px;
-  overflow-y: auto;
+  margin-bottom: 8px;
 }
-:host .filter {
-  display: inline-block;
-  min-height: 60px;
-  padding: 8px 24px 0;
+:host .filters .my-form-field {
+  display: flex;
+  flex-wrap: wrap;
+  min-width: 0;
 }
-:host .filter .mat-form-field {
-  font-size: 14px;
-  width: 100%;
+:host .filters span {
+  flex-basis: 100%;
+}
+:host .filters input {
+  width: 450px;
+  min-width: 0;
+}
+:host .container {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+:host .no-results {
+  margin: 16px;
 }
 :host .table {
   height: 705px;
 }
 :host .mat-table {
   width: 100%;
-  border-bottom: 1px solid rgb(81, 81, 81);
+  min-width: 1080px;
 }
 :host .mat-row {
   min-height: 40px;
@@ -79187,58 +79202,37 @@ ___CSS_LOADER_EXPORT___.push([module.id, `:host {
 }
 :host .mat-column-select {
   overflow: visible;
-  flex: 0 0 80px;
+  flex: 0 0 56px;
+  padding-inline: 8px;
+  justify-content: center;
 }
 :host .mat-column-name {
-  flex: 1 1 200px;
+  flex: 1 1 220px;
+  min-width: 136px;
 }
 :host .mat-column-device {
-  flex: 2 1 350px;
+  flex: 2 1 380px;
+  min-width: 200px;
 }
 :host .mat-column-highhigh {
-  flex: 0 0 140px;
+  flex: 0 0 128px;
 }
-:host .mat-column-high {
-  flex: 0 0 140px;
-}
-:host .mat-column-low {
-  flex: 0 0 140px;
-}
-:host .mat-column-info {
-  flex: 0 0 140px;
-}
+:host .mat-column-high,
+:host .mat-column-low,
+:host .mat-column-info,
 :host .mat-column-actions {
-  flex: 0 0 140px;
+  flex: 0 0 112px;
 }
 :host .mat-column-value {
   flex: 0 0 800px;
 }
 :host .mat-column-remove {
-  flex: 0 0 120px;
+  flex: 0 0 112px;
   justify-content: flex-end;
-}
-:host .selectidthClass {
-  flex: 0 0 50px;
 }
 :host .message-error {
   display: inline-block;
   color: red;
-}
-:host .my-header-filter ::ng-deep .mat-sort-header-button {
-  display: block;
-  text-align: left;
-  margin-top: 5px;
-}
-:host .my-header-filter ::ng-deep .mat-sort-header-arrow {
-  top: -12px;
-  right: 20px;
-}
-:host .my-header-filter-input {
-  display: block;
-  margin-top: 4px;
-  margin-bottom: 6px;
-  padding: 3px 1px 3px 2px;
-  border-radius: 2px;
 }
 :host .spinner {
   position: absolute;
@@ -79253,7 +79247,7 @@ ___CSS_LOADER_EXPORT___.push([module.id, `:host {
   height: 100%;
   background: rgba(0, 0, 0, 0.6);
   z-index: 99;
-}`, "",{"version":3,"sources":["webpack://./src/app/alarms/alarm-list/alarm-list.component.scss"],"names":[],"mappings":"AAAA;EACI,cAAA;EACA,YAAA;AACJ;AACI;EACI,yCAAA;EACA,yBAAA;EACA,kBAAA;EACA,QAAA;EACA,SAAA;EACA,YAAA;EACA,WAAA;EACA,kBAAA;EACA,iBAAA;EACA,4CAAA;AACR;AAEI;EACI,qBAAA;EACA,wBAAA;AAAR;AAGI;EACI,kBAAA;EACA,SAAA;EACA,SAAA;EACA,UAAA;EACA,WAAA;EACA,mDAAA;EACA,gBAAA;AADR;AAII;EACI,aAAA;EACA,sBAAA;EACA,gBAAA;EACA,kBAAA;EACA,WAAA;EACA,QAAA;EACA,SAAA;EACA,UAAA;EACA,gBAAA;AAFR;AAKI;EACI,qBAAA;EACA,gBAAA;EACA,mBAAA;AAHR;AAMI;EACI,eAAA;EACA,WAAA;AAJR;AAOI;EACI,aAAA;AALR;AAQI;EACI,WAAA;EACA,wCAAA;AANR;AASI;EACI,gBAAA;EACA,uBAAA;AAPR;AAUI;EACI,eAAA;AARR;AAWI;;EAEI,MAAA;EACA,gBAAA;EACA,WAAA;EACA,mDAAA;AATR;AAYI;EACI,eAAA;EACA,gBAAA;EACA,MAAA;EACA,WAAA;EACA,mDAAA;AAVR;AAaI;EACI,iBAAA;EACA,cAAA;AAXR;AAcI;EACI,eAAA;AAZR;AAgBI;EACI,eAAA;AAdR;AAiBI;EACI,eAAA;AAfR;AAkBI;EACI,eAAA;AAhBR;AAkBI;EACI,eAAA;AAhBR;AAkBI;EACI,eAAA;AAhBR;AAkBI;EACI,eAAA;AAhBR;AAkBI;EACI,eAAA;AAhBR;AAmBI;EACI,eAAA;EACA,yBAAA;AAjBR;AAoBI;EACI,cAAA;AAlBR;AAqBI;EACI,qBAAA;EACA,UAAA;AAnBR;AAsBI;EACI,cAAA;EACA,gBAAA;EACA,eAAA;AApBR;AAuBI;EACI,UAAA;EACA,WAAA;AArBR;AAwBI;EACI,cAAA;EACA,eAAA;EACA,kBAAA;EACA,wBAAA;EACA,kBAAA;AAtBR;AAyBI;EACI,kBAAA;EACA,QAAA;EACA,sBAAA;AAvBR;AA0BI;EACI,kBAAA;EACA,MAAA;EACA,OAAA;EACA,WAAA;EACA,YAAA;EACA,8BAAA;EACA,WAAA;AAxBR","sourcesContent":[":host {\n    display: block;\n    height: 100%;\n\n    .header-panel {\n        background-color: var(--headerBackground);\n        color: var(--headerColor);\n        position: absolute;\n        top: 0px;\n        left: 0px;\n        height: 36px;\n        width: 100%;\n        text-align: center;\n        line-height: 36px;\n        border-bottom: 1px solid var(--headerBorder);\n    }\n\n    .header-panel mat-icon {\n        display: inline-block;\n        vertical-align: text-top;\n    }\n\n    .work-panel {\n        position: absolute;\n        top: 37px;\n        left: 0px;\n        right: 0px;\n        bottom: 0px;\n        background-color: var(--mat-table-background-color);\n        overflow: hidden;\n    }\n\n    .container {\n        display: flex;\n        flex-direction: column;\n        min-width: 300px;\n        position: absolute;\n        bottom: 0px;\n        top: 0px;\n        left:0px;\n        right:0px;\n        overflow-y: auto;\n    }\n\n    .filter {\n        display: inline-block;\n        min-height: 60px;\n        padding: 8px 24px 0;\n    }\n\n    .filter .mat-form-field {\n        font-size: 14px;\n        width: 100%;\n    }\n\n    .table {\n        height: 705px;\n    }\n\n    .mat-table {\n        width: 100%;\n        border-bottom: 1px solid rgb(81, 81, 81);\n    }\n\n    .mat-row {\n        min-height: 40px;\n        height: 43px !important;\n    }\n\n    .mat-cell {\n        font-size: 13px;\n    }\n\n    .mat-header-row,\n    .mat-mdc-header-row {\n        top: 0;\n        position: sticky;\n        z-index: 10;\n        background-color: var(--mat-table-background-color);\n    }\n\n    .mat-header-cell {\n        font-size: 15px;\n        position: sticky;\n        top: 0;\n        z-index: 11;\n        background-color: var(--mat-table-background-color);\n    }\n\n    .mat-column-select {\n        overflow: visible;\n        flex: 0 0 80px;\n    }\n\n    .mat-column-name {\n        flex: 1 1 200px;\n    }\n\n\n    .mat-column-device {\n        flex: 2 1 350px;\n    }\n\n    .mat-column-highhigh {\n        flex: 0 0 140px;\n    }\n\n    .mat-column-high {\n        flex: 0 0 140px;\n    }\n    .mat-column-low {\n        flex: 0 0 140px;\n    }\n    .mat-column-info {\n        flex: 0 0 140px;\n    }\n    .mat-column-actions {\n        flex: 0 0 140px;\n    }\n    .mat-column-value {\n        flex: 0 0 800px;\n    }\n\n    .mat-column-remove {\n        flex: 0 0 120px;\n        justify-content: flex-end;\n    }\n\n    .selectidthClass{\n        flex: 0 0 50px;\n    }\n\n    .message-error {\n        display: inline-block;\n        color:red;\n    }\n\n    .my-header-filter ::ng-deep .mat-sort-header-button {\n        display: block;\n        text-align: left;\n        margin-top: 5px;\n    }\n\n    .my-header-filter ::ng-deep .mat-sort-header-arrow {\n        top: -12px;\n        right: 20px;\n    }\n\n    .my-header-filter-input {\n        display: block;\n        margin-top: 4px;\n        margin-bottom: 6px;\n        padding: 3px 1px 3px 2px;\n        border-radius: 2px;\n    }\n\n    .spinner {\n        position: absolute;\n        top: 50%;\n        left: calc(50% - 20px);\n    }\n\n    .spinner-overlay {\n        position: absolute;\n        top: 0;\n        left: 0;\n        width: 100%;\n        height: 100%;\n        background: rgba(0, 0, 0, 0.6);\n        z-index: 99;\n    }\n}\n"],"sourceRoot":""}]);
+}`, "",{"version":3,"sources":["webpack://./src/app/alarms/alarm-list/alarm-list.component.scss"],"names":[],"mappings":"AAAA;EACI,cAAA;EACA,YAAA;AACJ;AACI;EACI,yCAAA;EACA,yBAAA;EACA,kBAAA;EACA,QAAA;EACA,SAAA;EACA,YAAA;EACA,WAAA;EACA,kBAAA;EACA,iBAAA;EACA,4CAAA;AACR;AAEI;EACI,qBAAA;EACA,wBAAA;AAAR;AAGI;EACI,aAAA;EACA,sBAAA;EACA,kBAAA;EACA,SAAA;EACA,SAAA;EACA,UAAA;EACA,WAAA;EACA,oCAAA;EACA,mDAAA;EACA,gBAAA;AADR;AAII;EACI,aAAA;EACA,kBAAA;AAFR;AAIQ;EACI,aAAA;EACA,eAAA;EACA,YAAA;AAFZ;AAKQ;EACI,gBAAA;AAHZ;AAMQ;EACI,YAAA;EACA,YAAA;AAJZ;AAQI;EACI,OAAA;EACA,aAAA;EACA,cAAA;AANR;AASI;EACI,YAAA;AAPR;AAUI;EACI,aAAA;AARR;AAWI;EACI,WAAA;EACA,iBAAA;AATR;AAYI;EACI,gBAAA;EACA,uBAAA;AAVR;AAaI;EACI,eAAA;AAXR;AAcI;;EAEI,MAAA;EACA,gBAAA;EACA,WAAA;EACA,mDAAA;AAZR;AAeI;EACI,eAAA;EACA,gBAAA;EACA,MAAA;EACA,WAAA;EACA,mDAAA;AAbR;AAgBI;EACI,iBAAA;EACA,cAAA;EACA,mBAAA;EACA,uBAAA;AAdR;AAiBI;EACI,eAAA;EACA,gBAAA;AAfR;AAkBI;EACI,eAAA;EACA,gBAAA;AAhBR;AAmBI;EACI,eAAA;AAjBR;AAoBI;;;;EAII,eAAA;AAlBR;AAoBI;EACI,eAAA;AAlBR;AAqBI;EACI,eAAA;EACA,yBAAA;AAnBR;AAsBI;EACI,qBAAA;EACA,UAAA;AApBR;AAuBI;EACI,kBAAA;EACA,QAAA;EACA,sBAAA;AArBR;AAwBI;EACI,kBAAA;EACA,MAAA;EACA,OAAA;EACA,WAAA;EACA,YAAA;EACA,8BAAA;EACA,WAAA;AAtBR","sourcesContent":[":host {\n    display: block;\n    height: 100%;\n\n    .header-panel {\n        background-color: var(--headerBackground);\n        color: var(--headerColor);\n        position: absolute;\n        top: 0px;\n        left: 0px;\n        height: 36px;\n        width: 100%;\n        text-align: center;\n        line-height: 36px;\n        border-bottom: 1px solid var(--headerBorder);\n    }\n\n    .header-panel mat-icon {\n        display: inline-block;\n        vertical-align: text-top;\n    }\n\n    .work-panel {\n        display: flex;\n        flex-direction: column;\n        position: absolute;\n        top: 37px;\n        left: 0px;\n        right: 0px;\n        bottom: 0px;\n        padding: 8px clamp(8px, 2vw, 24px) 0;\n        background-color: var(--mat-table-background-color);\n        overflow: hidden;\n    }\n\n    .filters {\n        display: flex;\n        margin-bottom: 8px;\n\n        .my-form-field {\n            display: flex;\n            flex-wrap: wrap;\n            min-width: 0;\n        }\n\n        span {\n            flex-basis: 100%;\n        }\n\n        input {\n            width: 450px;\n            min-width: 0;\n        }\n    }\n\n    .container {\n        flex: 1;\n        min-height: 0;\n        overflow: auto;\n    }\n\n    .no-results {\n        margin: 16px;\n    }\n\n    .table {\n        height: 705px;\n    }\n\n    .mat-table {\n        width: 100%;\n        min-width: 1080px;\n    }\n\n    .mat-row {\n        min-height: 40px;\n        height: 43px !important;\n    }\n\n    .mat-cell {\n        font-size: 13px;\n    }\n\n    .mat-header-row,\n    .mat-mdc-header-row {\n        top: 0;\n        position: sticky;\n        z-index: 10;\n        background-color: var(--mat-table-background-color);\n    }\n\n    .mat-header-cell {\n        font-size: 15px;\n        position: sticky;\n        top: 0;\n        z-index: 11;\n        background-color: var(--mat-table-background-color);\n    }\n\n    .mat-column-select {\n        overflow: visible;\n        flex: 0 0 56px;\n        padding-inline: 8px;\n        justify-content: center;\n    }\n\n    .mat-column-name {\n        flex: 1 1 220px;\n        min-width: 136px;\n    }\n\n    .mat-column-device {\n        flex: 2 1 380px;\n        min-width: 200px;\n    }\n\n    .mat-column-highhigh {\n        flex: 0 0 128px;\n    }\n\n    .mat-column-high,\n    .mat-column-low,\n    .mat-column-info,\n    .mat-column-actions {\n        flex: 0 0 112px;\n    }\n    .mat-column-value {\n        flex: 0 0 800px;\n    }\n\n    .mat-column-remove {\n        flex: 0 0 112px;\n        justify-content: flex-end;\n    }\n\n    .message-error {\n        display: inline-block;\n        color:red;\n    }\n\n    .spinner {\n        position: absolute;\n        top: 50%;\n        left: calc(50% - 20px);\n    }\n\n    .spinner-overlay {\n        position: absolute;\n        top: 0;\n        left: 0;\n        width: 100%;\n        height: 100%;\n        background: rgba(0, 0, 0, 0.6);\n        z-index: 99;\n    }\n}\n"],"sourceRoot":""}]);
 // Exports
 module.exports = ___CSS_LOADER_EXPORT___.toString();
 
@@ -93415,7 +93409,7 @@ module.exports = "<div>\n    <h1 mat-dialog-title class=\"dialog-title\" mat-dia
 /***/ ((module) => {
 
 "use strict";
-module.exports = "<div class=\"header-panel\">\n    <mat-icon>warning_amber</mat-icon>\n    {{'alarms.list-title' | translate}}\n</div>\n<div class=\"work-panel\">\n    <!-- <div class=\"filter\">\n      <div class=\"my-form-field\" style=\"padding-right: 10px;\">\n          <span>{{'texts.list-filter-group' | translate}}</span>\n          <mat-select [(value)]=\"groupSelected\" style=\"width: 300px\" (selectionChange)=\"onGroupChange($event.source)\">\n              <mat-option *ngFor=\"let group of groups\" [value]=\"group\">\n                  {{ group }}\n              </mat-option>\n          </mat-select>\n      </div>\n      <div class=\"my-form-field\" style=\"padding-right: 10px;\">\n          <span>{{'texts.list-filter' | translate}}</span>\n          <input (keyup)=\"applyFilter($event.target.value)\" style=\"width: 450px\" type=\"text\">\n      </div>\n  </div> -->\n    <div class=\"container\">\n        <mat-table #table [dataSource]=\"dataSource\" matSort class=\"mat-table\">\n            <!-- Checkbox Column -->\n            <ng-container matColumnDef=\"select\">\n                <mat-header-cell *matHeaderCellDef [ngClass]=\"'selectidthClass'\">\n                    <button mat-icon-button (click)=\"onAddAlarm()\" class=\"remove\" [disabled]=\"importingAlarms\">\n                        <mat-icon>add</mat-icon>\n                    </button>\n                </mat-header-cell>\n                <mat-cell *matCellDef=\"let element\" [ngClass]=\"'selectidthClass'\">\n                    <button mat-icon-button (click)=\"onEditAlarm(element)\" class=\"remove\" [disabled]=\"importingAlarms\">\n                        <mat-icon>edit</mat-icon>\n                    </button>\n                </mat-cell>\n            </ng-container>\n\n            <!-- Name Column -->\n            <ng-container matColumnDef=\"name\">\n                <mat-header-cell *matHeaderCellDef mat-sort-header> {{'alarms.list-name' | translate}} </mat-header-cell>\n                <mat-cell *matCellDef=\"let element\"> {{element.name}} </mat-cell>\n            </ng-container>\n            <!-- Device Column -->\n            <ng-container matColumnDef=\"device\">\n                <mat-header-cell *matHeaderCellDef mat-sort-header> {{'alarms.list-device' | translate}} </mat-header-cell>\n                <mat-cell *matCellDef=\"let element\"> {{getVariableLabel(element.property)}}</mat-cell>\n            </ng-container>\n            <!-- HighHigh Column -->\n            <ng-container matColumnDef=\"highhigh\">\n                <mat-header-cell *matHeaderCellDef mat-sort-header> {{'alarms.list-highhigh' | translate}} </mat-header-cell>\n                <mat-cell *matCellDef=\"let element\"> {{getSubProperty(element.highhigh)}} </mat-cell>\n            </ng-container>\n            <!-- High Column -->\n            <ng-container matColumnDef=\"high\">\n                <mat-header-cell *matHeaderCellDef mat-sort-header> {{'alarms.list-high' | translate}} </mat-header-cell>\n                <mat-cell *matCellDef=\"let element\"> {{getSubProperty(element.high)}} </mat-cell>\n            </ng-container>\n            <!-- Low Column -->\n            <ng-container matColumnDef=\"low\">\n                <mat-header-cell *matHeaderCellDef mat-sort-header> {{'alarms.list-low' | translate}} </mat-header-cell>\n                <mat-cell *matCellDef=\"let element\"> {{getSubProperty(element.low)}} </mat-cell>\n            </ng-container>\n            <!-- Info Column -->\n            <ng-container matColumnDef=\"info\">\n                <mat-header-cell *matHeaderCellDef mat-sort-header> {{'alarms.list-info' | translate}} </mat-header-cell>\n                <mat-cell *matCellDef=\"let element\"> {{getSubProperty(element.info)}} </mat-cell>\n            </ng-container>\n            <!-- Action Column -->\n            <ng-container matColumnDef=\"actions\">\n                <mat-header-cell *matHeaderCellDef mat-sort-header> {{'alarms.list-actions' | translate}} </mat-header-cell>\n                <mat-cell *matCellDef=\"let element\"> {{getSubActionsProperty(element.actions)}} </mat-cell>\n            </ng-container>\n\n            <!-- Button remove Column -->\n            <ng-container matColumnDef=\"remove\">\n                <mat-header-cell *matHeaderCellDef>\n                    <button mat-icon-button [matMenuTriggerFor]=\"optionsgMenu\" class=\"remove\">\n                        <mat-icon>more_vert</mat-icon>\n                    </button>\n                    <mat-menu #optionsgMenu [overlapTrigger]=\"false\">\n                        <button mat-menu-item (click)=\"onImportAlarms()\" style=\"font-size: 14px;\" [disabled]=\"importingAlarms\">{{'alarms.import' | translate}}</button>\n                        <button mat-menu-item (click)=\"onExportAlarms()\" style=\"font-size: 14px;\" [disabled]=\"importingAlarms\">{{'alarms.export' | translate}}</button>\n                    </mat-menu>\n                </mat-header-cell>\n                <mat-cell *matCellDef=\"let element\">\n                    <button mat-icon-button (click)=\"$event.stopPropagation();onCopyAlarm(element)\" class=\"remove\" [disabled]=\"importingAlarms\">\n                        <mat-icon>content_copy</mat-icon>\n                    </button>\n                    <button mat-icon-button (click)=\"$event.stopPropagation();onRemoveAlarm(element)\" class=\"remove\" [disabled]=\"importingAlarms\">\n                        <mat-icon>clear</mat-icon>\n                    </button>\n                </mat-cell>\n            </ng-container>\n\n            <mat-header-row *matHeaderRowDef=\"displayedColumns; sticky: true\"></mat-header-row>\n            <mat-row *matRowDef=\"let row; columns: displayedColumns;\" class=\"mat-row\"></mat-row>\n        </mat-table>\n    </div>\n    <div *ngIf=\"importingAlarms\" class=\"spinner-overlay\">\n        <mat-spinner style=\"margin: auto\" diameter=\"40\" class=\"spinner\"></mat-spinner>\n    </div>\n    <input type=\"file\" #fileImportInput style=\"display: none\" id=\"alarmsConfigFileUpload\" (change)=\"onAlarmFileChangeListener($event)\" accept=\".json\" />\n</div>\n<button mat-fab color=\"primary\" (click)=\"onAddAlarm()\" class=\"fab-add\" [disabled]=\"importingAlarms\">\n    <mat-icon class=\"\">add</mat-icon>\n</button>\n";
+module.exports = "<div class=\"header-panel\">\n    <mat-icon>warning_amber</mat-icon>\n    {{'alarms.list-title' | translate}}\n</div>\n<div class=\"work-panel\">\n    <div class=\"filters\" role=\"search\">\n        <label class=\"my-form-field\">\n            <span>{{'device.list-filter' | translate}}</span>\n            <input #filterInput type=\"text\" (input)=\"applyFilter(filterInput.value)\">\n        </label>\n    </div>\n    <div class=\"container\">\n        <mat-table #table [dataSource]=\"dataSource\" matSort class=\"mat-table\">\n            <!-- Checkbox Column -->\n            <ng-container matColumnDef=\"select\">\n                <mat-header-cell *matHeaderCellDef>\n                    <button mat-icon-button (click)=\"onAddAlarm()\" class=\"remove\" [disabled]=\"importingAlarms\">\n                        <mat-icon>add</mat-icon>\n                    </button>\n                </mat-header-cell>\n                <mat-cell *matCellDef=\"let element\">\n                    <button mat-icon-button (click)=\"onEditAlarm(element)\" class=\"remove\" [disabled]=\"importingAlarms\">\n                        <mat-icon>edit</mat-icon>\n                    </button>\n                </mat-cell>\n            </ng-container>\n\n            <!-- Name Column -->\n            <ng-container matColumnDef=\"name\">\n                <mat-header-cell *matHeaderCellDef mat-sort-header>{{'alarms.list-name' | translate}}</mat-header-cell>\n                <mat-cell *matCellDef=\"let element\"> {{element.name}} </mat-cell>\n            </ng-container>\n            <!-- Device Column -->\n            <ng-container matColumnDef=\"device\">\n                <mat-header-cell *matHeaderCellDef mat-sort-header>{{'alarms.list-device' | translate}}</mat-header-cell>\n                <mat-cell *matCellDef=\"let element\"> {{getVariableLabel(element.property)}}</mat-cell>\n            </ng-container>\n            <!-- HighHigh Column -->\n            <ng-container matColumnDef=\"highhigh\">\n                <mat-header-cell *matHeaderCellDef mat-sort-header> {{'alarms.list-highhigh' | translate}} </mat-header-cell>\n                <mat-cell *matCellDef=\"let element\"> {{getSubProperty(element.highhigh)}} </mat-cell>\n            </ng-container>\n            <!-- High Column -->\n            <ng-container matColumnDef=\"high\">\n                <mat-header-cell *matHeaderCellDef mat-sort-header> {{'alarms.list-high' | translate}} </mat-header-cell>\n                <mat-cell *matCellDef=\"let element\"> {{getSubProperty(element.high)}} </mat-cell>\n            </ng-container>\n            <!-- Low Column -->\n            <ng-container matColumnDef=\"low\">\n                <mat-header-cell *matHeaderCellDef mat-sort-header> {{'alarms.list-low' | translate}} </mat-header-cell>\n                <mat-cell *matCellDef=\"let element\"> {{getSubProperty(element.low)}} </mat-cell>\n            </ng-container>\n            <!-- Info Column -->\n            <ng-container matColumnDef=\"info\">\n                <mat-header-cell *matHeaderCellDef mat-sort-header> {{'alarms.list-info' | translate}} </mat-header-cell>\n                <mat-cell *matCellDef=\"let element\"> {{getSubProperty(element.info)}} </mat-cell>\n            </ng-container>\n            <!-- Action Column -->\n            <ng-container matColumnDef=\"actions\">\n                <mat-header-cell *matHeaderCellDef mat-sort-header> {{'alarms.list-actions' | translate}} </mat-header-cell>\n                <mat-cell *matCellDef=\"let element\"> {{getSubActionsProperty(element.actions)}} </mat-cell>\n            </ng-container>\n\n            <!-- Button remove Column -->\n            <ng-container matColumnDef=\"remove\">\n                <mat-header-cell *matHeaderCellDef>\n                    <button mat-icon-button [matMenuTriggerFor]=\"optionsgMenu\" class=\"remove\">\n                        <mat-icon>more_vert</mat-icon>\n                    </button>\n                    <mat-menu #optionsgMenu [overlapTrigger]=\"false\">\n                        <button mat-menu-item (click)=\"onImportAlarms()\" style=\"font-size: 14px;\" [disabled]=\"importingAlarms\">{{'alarms.import' | translate}}</button>\n                        <button mat-menu-item (click)=\"onExportAlarms()\" style=\"font-size: 14px;\" [disabled]=\"importingAlarms\">{{'alarms.export' | translate}}</button>\n                    </mat-menu>\n                </mat-header-cell>\n                <mat-cell *matCellDef=\"let element\">\n                    <button mat-icon-button (click)=\"$event.stopPropagation();onCopyAlarm(element)\" class=\"remove\" [disabled]=\"importingAlarms\">\n                        <mat-icon>content_copy</mat-icon>\n                    </button>\n                    <button mat-icon-button (click)=\"$event.stopPropagation();onRemoveAlarm(element)\" class=\"remove\" [disabled]=\"importingAlarms\">\n                        <mat-icon>clear</mat-icon>\n                    </button>\n                </mat-cell>\n            </ng-container>\n\n            <mat-header-row *matHeaderRowDef=\"displayedColumns; sticky: true\"></mat-header-row>\n            <mat-row *matRowDef=\"let row; columns: displayedColumns;\" class=\"mat-row\"></mat-row>\n        </mat-table>\n        <p *ngIf=\"dataSource.filter && !dataSource.filteredData.length\" class=\"no-results\" role=\"status\">\n            {{'alarms.list-no-matches' | translate}}\n        </p>\n    </div>\n    <div *ngIf=\"importingAlarms\" class=\"spinner-overlay\">\n        <mat-spinner style=\"margin: auto\" diameter=\"40\" class=\"spinner\"></mat-spinner>\n    </div>\n    <input type=\"file\" #fileImportInput style=\"display: none\" id=\"alarmsConfigFileUpload\" (change)=\"onAlarmFileChangeListener($event)\" accept=\".json\" />\n</div>\n<button mat-fab color=\"primary\" (click)=\"onAddAlarm()\" class=\"fab-add\" [disabled]=\"importingAlarms\">\n    <mat-icon class=\"\">add</mat-icon>\n</button>\n";
 
 /***/ }),
 
@@ -95527,7 +95521,7 @@ module.exports = "<div id=\"container\"  class=\"view-container\" #container>\n 
 /***/ ((module) => {
 
 "use strict";
-module.exports = /*#__PURE__*/JSON.parse('{"name":"aquasolvusscada","version":"1.3.7-3665","keywords":[],"author":"Bogdan Vaduva <11473648+bogdanvaduva@users.noreply.github.com>","description":"Web-based Process Visualization (SCADA/HMI/Dashboard) software","repository":{"type":"git","url":"https://github.com/bogdanvaduva/AquaSolvusSCADA.git"},"scripts":{"ng":"ng","start":"ng serve","start:lan":"ng serve --host 0.0.0.0 --disable-host-check","demo":"ng serve -c demo","client":"ng serve -c client","prebuild":"node scripts/stamp-version.js","build":"ng build","lint":"ng lint","test:scripts":"node --test test/home-scheduled-scripts.test.cjs","test:internal-tags":"node --test test/internal-tag-init.test.cjs","test:input-confirm":"node --test test/input-confirm.test.cjs","test:chart-states":"node --test test/chart-states.test.cjs","test:connection-overlay":"node --test test/connection-overlay.test.cjs","test:tag-paste":"node --test test/pasted-tag-selection.test.cjs","test:svg-colors":"node --test test/svg-widget-colors.test.cjs","test:shape-actions":"node --test test/shape-concurrent-actions.test.cjs","test:treetable-ordering":"node --test test/treetable-ordering.test.cjs","test:script-authorization":"node --test test/script-authorization.test.cjs","test:dialog-page-navigation":"node --test test/dialog-page-navigation.test.cjs","test:device-import":"node --test test/device-import-duplicates.test.cjs","test:graph-change-detection":"node --test test/graph-change-detection.test.cjs","test:widget-bindings":"node --test test/widget-shared-tag-bindings.test.cjs","test:script-console":"node --test test/script-test-console.test.cjs","test:project-access":"node --test test/project-access.test.cjs","test:runtime-project":"node --test test/runtime-project.test.cjs","test:project-revisions":"node --test test/project-revisions.test.cjs","test:editor-presence":"node --test test/editor-presence.test.cjs"},"dependencies":{"@angular/animations":"18.2.14","@angular/cdk":"18.2.14","@angular/common":"18.2.14","@angular/compiler":"18.2.14","@angular/core":"18.2.14","@angular/forms":"18.2.14","@angular/material":"18.2.14","@angular/material-moment-adapter":"18.2.14","@angular/platform-browser":"18.2.14","@angular/platform-browser-dynamic":"18.2.14","@angular/router":"18.2.14","@ctrl/ngx-codemirror":"^5.1.1","@ngx-translate/core":"^14.0.0","@ngx-translate/http-loader":"^7.0.0","acorn":"^8.15.0","angular-gridster2":"^18.0.1","angular2-draggable":"^16.0.0","bcryptjs":"^2.4.3","body-parser":"^1.20.3","chart.js":"^3.9.1","chartjs-plugin-datalabels":"^2.1.0","codemirror":"^5.65.12","fecha":"^4.2.3","file-saver":"2.0.5","html5-qrcode":"^2.3.8","leaflet":"^1.9.4","material-icons":"^1.13.2","moment":"^2.29.4","ng2-charts":"^4.1.1","ngx-color-picker":"^13.0.0","ngx-toastr":"^16.2.0","panzoom":"^9.4.3","pdfmake":"^0.2.7","qrcode":"^1.5.4","rxjs":"^7.8.0","socket.io-client":"4.8.1","tslib":"^2.5.0","uplot":"1.6.32","xgplayer":"3.0.13","xgplayer-flv.js":"3.0.13","xgplayer-hls.js":"3.0.13","zone.js":"~0.14.10"},"devDependencies":{"@angular-devkit/build-angular":"18.2.21","@angular-eslint/builder":"18.4.3","@angular-eslint/eslint-plugin":"18.4.3","@angular-eslint/eslint-plugin-template":"18.4.3","@angular-eslint/schematics":"18.4.3","@angular-eslint/template-parser":"18.4.3","@angular/cli":"18.2.21","@angular/compiler-cli":"18.2.14","@angular/language-service":"18.2.14","@types/codemirror":"^5.60.7","@types/leaflet":"^1.9.16","@types/node":"^18.0.0","@types/qrcode":"^1.5.6","@typescript-eslint/eslint-plugin":"^7.11.0","@typescript-eslint/parser":"^7.11.0","@typescript-eslint/types":"^7.11.0","@typescript-eslint/utils":"^7.11.0","eslint":"^8.57.1","eslint-plugin-import":"2.26.0","eslint-plugin-jsdoc":"39.5.0","eslint-plugin-prefer-arrow":"1.2.3","eslint-plugin-unused-imports":"^3.2.0","playwright":"1.56.1","sass":"^1.36.0","ts-node":"~10.9.1","typescript":"~5.4.5"}}');
+module.exports = /*#__PURE__*/JSON.parse('{"name":"aquasolvusscada","version":"1.3.7-3671","keywords":[],"author":"Bogdan Vaduva <11473648+bogdanvaduva@users.noreply.github.com>","description":"Web-based Process Visualization (SCADA/HMI/Dashboard) software","repository":{"type":"git","url":"https://github.com/bogdanvaduva/AquaSolvusSCADA.git"},"scripts":{"ng":"ng","start":"ng serve","start:lan":"ng serve --host 0.0.0.0 --disable-host-check","demo":"ng serve -c demo","client":"ng serve -c client","prebuild":"node scripts/stamp-version.js","build":"ng build","lint":"ng lint","test:scripts":"node --test test/home-scheduled-scripts.test.cjs","test:internal-tags":"node --test test/internal-tag-init.test.cjs","test:input-confirm":"node --test test/input-confirm.test.cjs","test:chart-states":"node --test test/chart-states.test.cjs","test:connection-overlay":"node --test test/connection-overlay.test.cjs","test:tag-paste":"node --test test/pasted-tag-selection.test.cjs","test:svg-colors":"node --test test/svg-widget-colors.test.cjs","test:shape-actions":"node --test test/shape-concurrent-actions.test.cjs","test:treetable-ordering":"node --test test/treetable-ordering.test.cjs","test:script-authorization":"node --test test/script-authorization.test.cjs","test:dialog-page-navigation":"node --test test/dialog-page-navigation.test.cjs","test:device-import":"node --test test/device-import-duplicates.test.cjs","test:graph-change-detection":"node --test test/graph-change-detection.test.cjs","test:widget-bindings":"node --test test/widget-shared-tag-bindings.test.cjs","test:script-console":"node --test test/script-test-console.test.cjs","test:project-access":"node --test test/project-access.test.cjs","test:runtime-project":"node --test test/runtime-project.test.cjs","test:project-revisions":"node --test test/project-revisions.test.cjs","test:editor-presence":"node --test test/editor-presence.test.cjs"},"dependencies":{"@angular/animations":"18.2.14","@angular/cdk":"18.2.14","@angular/common":"18.2.14","@angular/compiler":"18.2.14","@angular/core":"18.2.14","@angular/forms":"18.2.14","@angular/material":"18.2.14","@angular/material-moment-adapter":"18.2.14","@angular/platform-browser":"18.2.14","@angular/platform-browser-dynamic":"18.2.14","@angular/router":"18.2.14","@ctrl/ngx-codemirror":"^5.1.1","@ngx-translate/core":"^14.0.0","@ngx-translate/http-loader":"^7.0.0","acorn":"^8.15.0","angular-gridster2":"^18.0.1","angular2-draggable":"^16.0.0","bcryptjs":"^2.4.3","body-parser":"^1.20.3","chart.js":"^3.9.1","chartjs-plugin-datalabels":"^2.1.0","codemirror":"^5.65.12","fecha":"^4.2.3","file-saver":"2.0.5","html5-qrcode":"^2.3.8","leaflet":"^1.9.4","material-icons":"^1.13.2","moment":"^2.29.4","ng2-charts":"^4.1.1","ngx-color-picker":"^13.0.0","ngx-toastr":"^16.2.0","panzoom":"^9.4.3","pdfmake":"^0.2.7","qrcode":"^1.5.4","rxjs":"^7.8.0","socket.io-client":"4.8.1","tslib":"^2.5.0","uplot":"1.6.32","xgplayer":"3.0.13","xgplayer-flv.js":"3.0.13","xgplayer-hls.js":"3.0.13","zone.js":"~0.14.10"},"devDependencies":{"@angular-devkit/build-angular":"18.2.21","@angular-eslint/builder":"18.4.3","@angular-eslint/eslint-plugin":"18.4.3","@angular-eslint/eslint-plugin-template":"18.4.3","@angular-eslint/schematics":"18.4.3","@angular-eslint/template-parser":"18.4.3","@angular/cli":"18.2.21","@angular/compiler-cli":"18.2.14","@angular/language-service":"18.2.14","@types/codemirror":"^5.60.7","@types/leaflet":"^1.9.16","@types/node":"^18.0.0","@types/qrcode":"^1.5.6","@typescript-eslint/eslint-plugin":"^7.11.0","@typescript-eslint/parser":"^7.11.0","@typescript-eslint/types":"^7.11.0","@typescript-eslint/utils":"^7.11.0","eslint":"^8.57.1","eslint-plugin-import":"2.26.0","eslint-plugin-jsdoc":"39.5.0","eslint-plugin-prefer-arrow":"1.2.3","eslint-plugin-unused-imports":"^3.2.0","playwright":"1.56.1","sass":"^1.36.0","ts-node":"~10.9.1","typescript":"~5.4.5"}}');
 
 /***/ })
 
