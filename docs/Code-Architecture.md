@@ -251,7 +251,7 @@ The client and server npm packages are named `aquasolvusscada` / `aquasolvusscad
 ADR-003): `appId` `com.bogdanvaduva.aquasolvusscada`, profile folder `<appData>/AquaSolvusSCADA` (`aquasolvusscada` with `electron .`) and config
 folder `<appData>/aquasolvusscada-app`; `app/electron/migrate-profile.js` copies the folders of the FUXA-named app (`FUXA` /
 `fuxa`, `fuxa-app`) once, at the first start, before `main.js` uses them, and never changes the old ones. The repository is `bogdanvaduva/AquaSolvusSCADA` and the docs site
-`bogdanvaduva.github.io/AquaSolvusSCADA` (spec 026; the old FUXA-B links redirect). The full list is in
+`bogdanvaduva.github.io/AquaSolvusSCADA` (spec 026; the old `FUXA-B` links redirect). The full list is in
 [the data model of spec 025](https://github.com/bogdanvaduva/AquaSolvusSCADA/blob/master/docs/specs/025-rebrand-aquasolvusscada/data-model.md);
 `client/test/brand.test.cjs` checks that these names are still there and that the old name is used neither as a name nor in an address.
 
