@@ -7,7 +7,8 @@ aren't watching a screen, by e-mail or through a web service (Telegram, a chat o
 
 ## Add an alarm
 
-Open **Automate → Alarms** in the editor and add an alarm.
+Open **Automate → Alarms** in the editor and add an alarm. The list has a filter: type part of an alarm name or of
+its device/variable to show only the matching alarms.
 
 ![](images/setup-alarms.png)
 

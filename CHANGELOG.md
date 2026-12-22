@@ -195,6 +195,11 @@ ODBC, WebSockets, widgets). The README shows how to run the AquaSolvusSCADA imag
 Stored names (PostgreSQL database/user/schema `fuxa` of the examples, tables, `FUXA_*` variables, files) are
 unchanged. `client/test/brand.test.cjs` checks the compose image and the install pages.
 
+Merged with upstream FUXA (2026-12-22): **filter in the alarm settings list** (#2817) — the list of alarms in
+Automate › Alarms has a filter box: it keeps the alarms whose name or device/variable contains what you type,
+and the list says "No matching alarms" when none does. The row and icon sizes of the settings were restored to
+their old size. The new text was added to the other language files with the English text.
+
 Merged with upstream FUXA (2026-12-21): **Arabic translation** (#2835) — the editor is offered in Arabic
 (`ar.json`, Settings › System › Language). **An SVG widget keeps its XHTML controls when it is saved** (#2825): the
 controls inside a `foreignObject` were saved from `innerHTML`, which drops the closing slash of `<input>` and makes
