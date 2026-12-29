@@ -44,6 +44,21 @@ var apiApp;
 var server;
 var runtime;
 
+// Express routing is case-insensitive and ignores a trailing slash, so the
+// auth limiter must normalize the path the same way: otherwise /API/SIGNIN or
+// /api/signin/ reach the sign-in handler without being counted.
+const AUTH_LIMITED_PATHS = new Set(['/api/signin', '/api/refresh']);
+function isAuthLimitedPath(reqPath) {
+    return AUTH_LIMITED_PATHS.has(String(reqPath || '').toLowerCase().replace(/\/+$/, ''));
+}
+
+// The size limit applies to the decompressed body, so a small gzip request
+// could expand to the full limit before any route or auth check: compressed
+// request bodies are refused (415) instead of inflated. No FUXA client sends them.
+function bodyParserOptions(limit) {
+    return { limit: limit, inflate: false };
+}
+
 function init(_server, _runtime) {
     server = _server;
     runtime = _runtime;
@@ -57,16 +72,13 @@ function init(_server, _runtime) {
 				includes(runtime.settings.logApiLevel) ? runtime.settings.logApiLevel : 'combined'));
 			}
 
-            var maxApiRequestSize = runtime.settings.apiMaxLength || '100mb';
-            apiApp.use(bodyParser.json({limit:maxApiRequestSize}));
-            apiApp.use(bodyParser.urlencoded({limit:maxApiRequestSize, extended: true}));
             authJwt.init(runtime.settings.secureEnabled, runtime.settings.secretCode, runtime.settings.tokenExpiresIn);
             const authMiddleware = verifyApiOrToken(runtime);
 
             const authLimiter = rateLimit({
                 windowMs: runtime.settings.authRateLimitWindowMs || 5 * 60 * 1000,
                 max: runtime.settings.authRateLimitMax || 100,
-                skip: (req) => req.path !== '/api/signin' && req.path !== '/api/refresh'
+                skip: (req) => !isAuthLimitedPath(req.path)
             });
 
             const limiter = rateLimit({
@@ -75,11 +87,16 @@ function init(_server, _runtime) {
                 skip: (req) => req.path === '/api/version'
             });
 
-            // Apply before route handlers so sub-routers are covered too.
+            // Apply before route handlers so sub-routers are covered too, and
+            // before body parsing so throttled requests are not parsed.
             apiApp.use(authLimiter);
             apiApp.use(limiter);
             // scaled mode: a worker serves only its health and the scale status (spec 021 design §4.1)
             apiApp.use(workerOnlyRoutes(runtime));
+
+            var maxApiRequestSize = runtime.settings.apiMaxLength || '100mb';
+            apiApp.use(bodyParser.json(bodyParserOptions(maxApiRequestSize)));
+            apiApp.use(bodyParser.urlencoded(Object.assign(bodyParserOptions(maxApiRequestSize), { extended: true })));
 
             prjApi.init(runtime, authMiddleware, verifyGroups);
             apiApp.use(prjApi.app());
@@ -131,6 +148,9 @@ function init(_server, _runtime) {
                     return res.status(413).json({
                         message: `The submitted content exceeds the maximum allowed size (${maxApiRequestSize})`
                     });
+                }
+                if (err?.type === 'encoding.unsupported') {
+                    return res.status(415).json({ message: 'Compressed request bodies are not supported' });
                 }
                 next(err);
             });
@@ -538,5 +558,7 @@ module.exports = {
     _getPublicSettings: getPublicSettings,
     _getSanitizedSettings: getSanitizedSettings,
     _mergeDaqCredentials: mergeDaqCredentials,
-    _workerOnlyRoutes: workerOnlyRoutes
+    _workerOnlyRoutes: workerOnlyRoutes,
+    _isAuthLimitedPath: isAuthLimitedPath,
+    _bodyParserOptions: bodyParserOptions
 };

@@ -206,10 +206,14 @@ renders names/paths as text, DAQ history queries are capped (`daqMaxPoints`), Io
 write on the prototype, a device write accepts only own tag ids, sign-in rejects a non-string password and
 hides error details, script role checks ignore legacy groups in role mode, deleted-alarm history rows are
 hidden from guests, the group-mode recipe permission mask is treated as truthy, refresh tokens are refused as
-access tokens, device lists use a null-prototype map, and tag-permission checks reject non-string tag ids.
+access tokens, device lists use a null-prototype map, tag-permission checks reject non-string tag ids,
+client script parameter values are passed as data (not code), the projects API sanitizes viewer responses
+(admin from current store, not username; connection-string credential redaction; free JSON fields removed
+from all device types), and the API rate-limits before body parsing with auth-path normalization and
+compressed request bodies refused.
 Dropped (conflict with fork refactors, to avoid breaking changes): the rest of upstream #2884 (Node-RED WS
-gate/parser differential, body-parser/rate-limit ordering in main/api, socket permission refresh, projects
-API viewer sanitization/admin-from-store, script console broadcast scoping) — these touch files heavily
+gate/parser differential, socket permission refresh on user change, script console broadcast scoping,
+and some users/runtime admin-store checks) — these touch files heavily
 refactored here and need manual porting; the scheduler overnight-timer fix (#2852, conflicts with the
 refactored scheduler service), the winston bump (#2765, package-lock conflict), the Node-RED install doc
 change (conflicts with the rebranded doc), and upstream build/release commits (the client build is committed
