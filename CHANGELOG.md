@@ -195,6 +195,17 @@ ODBC, WebSockets, widgets). The README shows how to run the AquaSolvusSCADA imag
 Stored names (PostgreSQL database/user/schema `fuxa` of the examples, tables, `FUXA_*` variables, files) are
 unchanged. `client/test/brand.test.cjs` checks the compose image and the install pages.
 
+Merged with upstream FUXA (2026-12-29, selective): **device list paginator and sorting** (#2880) — the paginator
+and the column sorting are connected again when the device list is shown. **ADS tag scaling** (#2886) — the
+scale, the deadband and the scale scripts of a tag are applied to ADS values. **ADS reconnect leak** (#2865) —
+the ADS client is disposed on reconnect instead of leaking. **Modbus**: integer values are rounded instead of
+truncated on write (#2878), the whole range is read when tags of different type overlap, and tags of fragmented
+ranges that cross a 100-address token are kept (#2873). Dropped (conflict with fork refactors, to avoid
+breaking changes): upstream #2884 security fixes (conflicts with the fork's auth/runtime/scripts/alarms/users
+changes), the scheduler overnight-timer fix (#2852, conflicts with the refactored scheduler service), the
+winston bump (#2765, package-lock conflict), the Node-RED install doc change (conflicts with the rebranded doc),
+and upstream build/release commits (the client build is committed separately).
+
 Merged with upstream FUXA (2026-12-22): **filter in the alarm settings list** (#2817) — the list of alarms in
 Automate › Alarms has a filter box: it keeps the alarms whose name or device/variable contains what you type,
 and the list says "No matching alarms" when none does. The row and icon sizes of the settings were restored to
