@@ -200,11 +200,20 @@ and the column sorting are connected again when the device list is shown. **ADS 
 scale, the deadband and the scale scripts of a tag are applied to ADS values. **ADS reconnect leak** (#2865) —
 the ADS client is disposed on reconnect instead of leaking. **Modbus**: integer values are rounded instead of
 truncated on write (#2878), the whole range is read when tags of different type overlap, and tags of fragmented
-ranges that cross a 100-address token are kept (#2873). Dropped (conflict with fork refactors, to avoid
-breaking changes): upstream #2884 security fixes (conflicts with the fork's auth/runtime/scripts/alarms/users
-changes), the scheduler overnight-timer fix (#2852, conflicts with the refactored scheduler service), the
-winston bump (#2765, package-lock conflict), the Node-RED install doc change (conflicts with the rebranded doc),
-and upstream build/release commits (the client build is committed separately).
+ranges that cross a 100-address token are kept (#2873). **Security hardening (subset of upstream #2884,
+ported to the fork):** iframe URLs are limited to http(s)/about:blank, the electron project-selection page
+renders names/paths as text, DAQ history queries are capped (`daqMaxPoints`), IoTHTTP stream paths cannot
+write on the prototype, a device write accepts only own tag ids, sign-in rejects a non-string password and
+hides error details, script role checks ignore legacy groups in role mode, deleted-alarm history rows are
+hidden from guests, the group-mode recipe permission mask is treated as truthy, refresh tokens are refused as
+access tokens, device lists use a null-prototype map, and tag-permission checks reject non-string tag ids.
+Dropped (conflict with fork refactors, to avoid breaking changes): the rest of upstream #2884 (Node-RED WS
+gate/parser differential, body-parser/rate-limit ordering in main/api, socket permission refresh, projects
+API viewer sanitization/admin-from-store, script console broadcast scoping) — these touch files heavily
+refactored here and need manual porting; the scheduler overnight-timer fix (#2852, conflicts with the
+refactored scheduler service), the winston bump (#2765, package-lock conflict), the Node-RED install doc
+change (conflicts with the rebranded doc), and upstream build/release commits (the client build is committed
+separately).
 
 Merged with upstream FUXA (2026-12-22): **filter in the alarm settings list** (#2817) — the list of alarms in
 Automate › Alarms has a filter box: it keeps the alarms whose name or device/variable contains what you type,

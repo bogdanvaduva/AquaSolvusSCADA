@@ -260,6 +260,10 @@ function create() {
         if (!isActive()) {
             return ACCESS_FULL;
         }
+        if (typeof tagId !== 'string') {
+            // not a tag id: the lookups coerce it to a string (['t1'] => 't1') and would reach a restricted tag
+            return _isAdmin(userPermission) ? ACCESS_FULL : ACCESS_NONE;
+        }
         return _evaluate(userPermission, _idx().restrictedTags.get(tagId));
     }
 
@@ -322,7 +326,8 @@ function create() {
         const restrictedTags = _idx().restrictedTags;
         let denied = null;
         for (const tagId of tagIds) {
-            if (restrictedTags.has(tagId) && !check(userPermission, tagId).read) {
+            // not string ids are denied (see check), they are not keys of restrictedTags
+            if ((typeof tagId !== 'string' || restrictedTags.has(tagId)) && !check(userPermission, tagId).read) {
                 (denied || (denied = new Set())).add(tagId);
             }
         }
@@ -419,7 +424,7 @@ function create() {
      * Check read with the current execution context (no context = system, allowed)
      */
     function canReadInContext(tagId) {
-        if (!isActive() || !_idx().restrictedTags.has(tagId)) {
+        if (!isActive() || (typeof tagId === 'string' && !_idx().restrictedTags.has(tagId))) {
             return true;
         }
         const ctx = userContext.getStore();
@@ -483,7 +488,7 @@ function create() {
      * Check write with the current execution context (no context = system, allowed)
      */
     function canWriteInContext(tagId) {
-        if (!isActive() || !_idx().restrictedTags.has(tagId)) {
+        if (!isActive() || (typeof tagId === 'string' && !_idx().restrictedTags.has(tagId))) {
             return true;
         }
         const ctx = userContext.getStore();

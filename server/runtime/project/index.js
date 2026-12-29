@@ -1251,7 +1251,8 @@ function _filterProjectPermission(userPermission, options = {}, source) {
                 return !!recipe;
             }
             const recipePermission = runtime.checkPermission(userPermission, recipe, false, true);
-            return recipePermission?.show !== false;
+            // group mode returns the mask result (0 when not allowed), not a boolean
+            return !!recipePermission?.show;
         });
     }
     if (!projectPermission.show || !projectPermission.enabled) {   // is admin or secure disabled

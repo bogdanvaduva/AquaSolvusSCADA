@@ -71,6 +71,10 @@ function decode(token, options) {
     if (!isOfUsersStore(decoded)) {
         throw new jwt.JsonWebTokenError('token of another users store');
     }
+    // a refresh token is valid only for /api/refresh, not as an access token
+    if (decoded && decoded.type === 'refresh') {
+        throw new jwt.JsonWebTokenError('refresh token is not an access token');
+    }
     return decoded;
 }
 

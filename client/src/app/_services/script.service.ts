@@ -90,7 +90,8 @@ export class ScriptService {
                     } else if (param.type === ScriptParamType.value && !param.value) {
                         parameterToAdd += `let ${param.name} = ${param.value};`;
                     } else {
-                        parameterToAdd += `let ${param.name} = '${param.value}';`;
+                        // runtime value (tag, input): always a string literal, never code
+                        parameterToAdd += `let ${param.name} = ${JSON.stringify(`${param.value}`)};`;
                     }
                     parameterToAdd += `\n`;
                 });
