@@ -13,6 +13,42 @@ In **General** tab you can define:
 
   ![](images/fuxa-layout.png)
 
+### A start view for each user
+
+A user can open on their own view instead of the project's **Start View**. In **Access → Users**, add or edit a
+user and choose **Start View** in the User dialog (the dropdown lists view names, while the view's id is saved in
+the user). The Users list shows the chosen view name in its **Start View** column. Renaming the view keeps the
+choice; deleting it falls back to the project's start view.
+
+When a signed-in user opens `http://localhost:1881` (or `/home`), the view is picked in this order:
+
+1. `?viewName=<exact view name>` in the URL, if such a view exists (on a fresh page load);
+2. the signed-in user's **Start View**, if set and the view exists;
+3. **Design → Layout → Start View** (`layout.start`);
+4. the first view of the project.
+
+After signing in interactively, the user's **Start View** takes precedence over `?viewName=`, so reloading a URL
+that sets both can land on a different view than signing in to it. There is no *None* option in the dropdown to
+clear a user's Start View: clear `start` in the user's `info` through `POST /api/users` if needed.
+
+A user's Start View applies only to `/` and `/home`, and only once the user is signed in: with
+`secureOnlyEditor: true` (the default) views are open to guests, who always get the project's start view. It is a
+default landing page, **not an access restriction** — the other views stay reachable. Restrict the menu with the
+**Permission** (or **Permission Roles**) of each item in the tabs below, and project access as in
+[Settings › Live updates and project access](Settings.md#live-updates-and-project-access). The same user account
+is used for every project of `runtimeProjects`, so a view id from another project is ignored.
+
+### Opening a view directly
+
+- `http://localhost:1881/view?name=<exact view name>` shows one view on its own, without the header, side menu
+  or development button. It ignores both the layout's and the user's Start View, and only draws Canvas/SVG views
+  (cards and maps are not handled here).
+- `http://localhost:1881/?viewName=<exact view name>` opens the runtime with its layout on that view instead of
+  the start view. The name is a **query parameter**: `/home/<view name>` does not select a view.
+- Add `?project=<name>` for another project of `runtimeProjects`, `?tagName=<tag id>` to bind a control whose tag
+  field is literally `tagName`, or other query parameters to pass them on to iframes in the view.
+- With a base path, prefix these addresses with it. For a full-screen panel PC, see
+  [Setup scenarios › A panel PC at the machine](Setup-Scenarios.md#a-panel-pc-at-the-machine).
 
 In **Navigation Side Menu** tab you can define the Menu items and diifferent style attributes.
 

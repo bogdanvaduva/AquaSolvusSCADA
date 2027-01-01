@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+**A start view per user, documented.** Set **Start View** on a user in **Access → Users** so that user opens on
+their own view at `http://localhost:1881` instead of **Design → Layout → Start View**: `?viewName=` wins on a
+fresh page load, while the user's view wins after an interactive sign-in. The standalone single-view URL
+`http://localhost:1881/view?name=<view name>`, which shows one view without the header or navigation, is
+documented too. See [UI Layout](docs/HowTo-UI-Layout.md#a-start-view-for-each-user) and the
+[Known limitations](docs/index.md#known-limitations).
+
 **The product is now AquaSolvusSCADA.** The name is changed everywhere: the editor and runtime texts, the documentation site (`https://bogdanvaduva.github.io/AquaSolvusSCADA/`), the repository links, the Docker image (`ghcr.io/bogdanvaduva/aquasolvusscada`), the compose service, the desktop app (`com.bogdanvaduva.aquasolvusscada`, folders `AquaSolvusSCADA` / `aquasolvusscada-app`), the npm packages (`aquasolvusscada`, `aquasolvusscada-server`), the docs examples and the tests. Technical names that stay `fuxa` (data files, PostgreSQL tables and channels, `FUXA_*`, device types) are unchanged.
 
 **Every language file has the same texts.** The client translation files (`client/src/assets/i18n/*.json`)

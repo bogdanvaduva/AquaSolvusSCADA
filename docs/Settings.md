@@ -174,6 +174,10 @@ tokenExpiresIn: '1h'            // token expiration delay '1h'=1hour, 60=60secon
 
 The default user ‘admin’ have the ‘123456’ as password, of course you can change it.
 
+A user's **Start View** (in **Access → Users**) and **Language** are stored in that user's `info` and used by the
+runtime views; see [UI Layout › A start view for each user](HowTo-UI-Layout.md#a-start-view-for-each-user) and
+[Views and controls › Texts in several languages](HowTo-Views.md#6-texts-in-several-languages).
+
 **With the project storage in PostgreSQL**, these settings go with the users: `secureEnabled`, `secureOnlyEditor`,
 `userRole`, `tokenExpiresIn`, `enableRefreshCookieAuth`, `refreshTokenExpiresIn` and `secretCode` are stored in the
 table `security_settings` of the storage schema, and every AquaSolvusSCADA of the schema uses them:

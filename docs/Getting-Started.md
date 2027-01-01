@@ -109,8 +109,10 @@ Show the alarms to the operators with the alarm button in the header or a menu e
 ## 7. Give the operators an account
 
 **Access → Users**, add a user for each operator, in the **operator** group (engineers who edit the project need the
-**administrator** group). If operators must sign in to use the views, turn off *sign-in only for the editor* in
-**Settings → System**. Sign in to the runtime view as the operator to check what they may do.
+**administrator** group). You can also set **Start View** on a user so that operator opens on their own view. If
+operators must sign in to use the views, turn off *sign-in only for the editor* in **Settings → System**. Sign in to
+the runtime view as the operator to check what they may do. See
+[UI Layout › A start view for each user](HowTo-UI-Layout.md#a-start-view-for-each-user).
 
 ![Users and their groups in Access → Users](images/users.png)
 
