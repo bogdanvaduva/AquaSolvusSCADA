@@ -31,7 +31,7 @@ function makeTarball(file, manifest, nested) {
         writePackage(path.join(work, 'package'), manifest);
         (nested || []).forEach(dep => writePackage(path.join(work, 'package', 'node_modules', ...dep.split('/')), { name: dep, version: '1.0.0' }));
         fs.mkdirSync(path.dirname(file), { recursive: true });
-        tar.c({ gzip: true, file: file, cwd: work, sync: true, portable: true }, ['package']);
+        tar.createSync({ gzip: true, file: file, cwd: work, portable: true }, ['package']);
     } finally {
         fs.rmSync(work, { recursive: true, force: true });
     }
@@ -39,7 +39,7 @@ function makeTarball(file, manifest, nested) {
 
 function tarEntries(file) {
     const entries = [];
-    tar.t({ file: file, sync: true, onReadEntry: entry => entries.push(entry.path.replace(/\/$/, '')) });
+    tar.listSync({ file: file, onEntry: entry => entries.push(entry.path.replace(/\/$/, '')) });
     return entries;
 }
 
@@ -150,7 +150,7 @@ describe('Plugin installation sources (spec 020)', function () {
                     fs.writeFileSync(path.join(modules, '.package-lock.json'), '{}');
                 } else if (args[0] === 'pack') {
                     const out = path.join(os.tmpdir(), `fuxa-pack-${process.pid}.tgz`);
-                    tar.c({ gzip: true, file: out, cwd: path.dirname(options.cwd), sync: true }, ['package']);
+                    tar.createSync({ gzip: true, file: out, cwd: path.dirname(options.cwd) }, ['package']);
                     fs.renameSync(out, path.join(options.cwd, 'drv-2.0.0.tgz'));
                 }
                 return '';

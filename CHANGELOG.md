@@ -30,6 +30,10 @@ ones. Run `npm ci` in `server` after updating. What `npm audit` still lists need
 and `node-schedule` on the server, Angular on the client. `sqlite3` stays at 5.1.7: the ready-made Linux binary of
 version 6 needs glibc 2.38, newer than Debian 12 and the Docker image (2.36), where the server would not start.
 
+**Upstream FUXA merged** (up to `9acabf07`): the packages used to install the server, `tar` 8 and `node-gyp` 13, no longer
+have known vulnerabilities (`npm audit` in `server`: from 14 findings to 6). Node-RED keeps `tar` 7. Run `npm ci` in
+`server` after updating, with Node 22.22.2 or later to build a package from source.
+
 **The server's runtime is split into smaller modules.** `server/runtime/index.js` went from 1,919 to about 670 lines: the
 socket requests and what is sent to the clients are in `runtime/sockets`, the plugin, users-store and project changes and
 the permission checks in modules of their own. Nothing changes in use. See

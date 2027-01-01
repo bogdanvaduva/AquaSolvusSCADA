@@ -609,7 +609,7 @@ function readBundleManifest(file) {
     const tar = require('tar');
     const work = fs.mkdtempSync(path.join(os.tmpdir(), 'fuxa-bundle-read-'));
     try {
-        tar.x({ file: file, cwd: work, sync: true, filter: (entry) => entry === 'package/package.json' });
+        tar.extractSync({ file: file, cwd: work, filter: (entry) => entry === 'package/package.json' });
         const pkgJson = path.join(work, 'package', 'package.json');
         if (!fs.existsSync(pkgJson)) {
             throw new Error(`${path.basename(file)} is not an npm package file (no package/package.json)`);

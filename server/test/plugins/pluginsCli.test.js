@@ -105,7 +105,7 @@ describe('Plugins command (spec 020)', function () {
         fs.mkdirSync(path.join(work, 'package'), { recursive: true });
         fs.writeFileSync(path.join(work, 'package', 'package.json'), JSON.stringify({ name: 'drv', version: '1.0.0', fuxaBundle: platformStamp() }));
         fs.mkdirSync(path.join(tempDir, 'offline'));
-        tar.c({ gzip: true, file: path.join(tempDir, 'offline', 'drv-1.0.0.tgz'), cwd: work, sync: true }, ['package']);
+        tar.createSync({ gzip: true, file: path.join(tempDir, 'offline', 'drv-1.0.0.tgz'), cwd: work }, ['package']);
         expect(await runWith(['list'])).to.equal(0);
         const text = out.join('\n');
         expect(text).to.include('drv@1.0.0  (bundle)');
