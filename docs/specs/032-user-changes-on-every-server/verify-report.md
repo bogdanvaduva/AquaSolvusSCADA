@@ -1,6 +1,6 @@
 # Verification report 032 — User changes apply on every server
 
-Date: 2027-01-01. Status: every criterion has evidence; **waiting for the approval of the project owner**.
+Date: 2027-01-01. Status: every criterion has evidence; approved by the project owner on 2027-01-01.
 
 Tests: **P** `server/test/authorization/usersSyncPostgres.test.js` (two servers on one PostgreSQL schema, the second with
 the real live channel), **N** `sessionEnd.test.js` "AC-3" (Node-RED WebSocket), **E** two real servers on one PostgreSQL
