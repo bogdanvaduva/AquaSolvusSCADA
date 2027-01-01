@@ -1,6 +1,6 @@
 # Verification report 031 — Sessions end when the password changes
 
-Date: 2027-01-01. Status: every criterion has evidence; **waiting for the approval of the project owner**.
+Date: 2027-01-01. Status: every criterion has evidence; approved by the project owner on 2027-01-01.
 
 Tests: **A** `server/test/authorization/sessionEnd.test.js` (SQLite, real REST and sockets), **B**
 `server/test/authorization/sessionEndPostgres.test.js` (two servers on one PostgreSQL schema), **C**
@@ -31,6 +31,8 @@ Two older tests compared the exact content of a token and of a cached user, and 
 * The scaled mode on a real cluster: its front servers use the same store reading.
 
 ## Found, not part of this spec
+
+Fixed afterwards, on the project owner's request (2027-01-01):
 
 * With the refresh-cookie sign-in, reloading the browser on **Access → Users** shows an empty list (also before this change).
 * Moving the users from SQLite to PostgreSQL doesn't copy the single sign-on link of a user (`oidc_sub` isn't read).
