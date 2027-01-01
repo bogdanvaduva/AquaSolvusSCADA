@@ -15,5 +15,7 @@ jobs:
     with:
       output: image
       push: false
+      # required by the builder for an image, also when it is not pushed
+      meta-images: ghcr.io/bogdanvaduva/aquasolvusscada
       set-meta-labels: true
       set-meta-annotations: true

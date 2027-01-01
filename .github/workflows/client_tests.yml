@@ -15,7 +15,8 @@ permissions:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    # not ubuntu-latest (26.04): Playwright 1.56 has no Chromium for it
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
 
     defaults:

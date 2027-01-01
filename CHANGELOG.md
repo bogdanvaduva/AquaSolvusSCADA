@@ -38,7 +38,9 @@ the permission checks in modules of their own. Nothing changes in use. See
 **The server tests on GitHub run several files at a time**, with the test databases in memory (`npm run test:parallel` in
 `server`), and now include the scaled-mode tests on a real Redis.
 
-**The client tests run on GitHub** on every push to `master` and every pull request (`client_tests.yml`), and with
+**The Docker build check on GitHub works again**: the builder now needs the name of the image (`docker-ci.yml`).
+
+**The client tests run on GitHub** (on Ubuntu 24.04) on every push to `master` and every pull request (`client_tests.yml`), and with
 `npm test` in `client`.
 
 **E-mail library updated** (`nodemailer` 8 to 11), which checks addresses more strictly. Separate the receivers of a
