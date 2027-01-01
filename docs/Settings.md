@@ -201,7 +201,7 @@ when a password leaked. Removing a user does the same. Saving a user without typ
 
 * An administrator who sets their **own** password stays signed in where they do it; their other sessions end.
 * With several servers on one PostgreSQL store, the other servers apply it within a few seconds.
-* API keys don't depend on a password: delete the key in **Access → API keys** if it leaked too.
+* API keys don't depend on a password: delete the key in **Connect → API Keys** if it leaked too.
 * The server log says whose sessions ended.
 
 ### Live updates and project access
