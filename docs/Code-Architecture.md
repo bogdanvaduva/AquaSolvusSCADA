@@ -346,7 +346,8 @@ pixels from the percentages when a view is loaded or its size changes. Copy/past
 
 ### Client tests and build
 
-* `client/test/*.test.cjs` run with `node --test`; some start Chromium with Playwright.
+* `client/test/*.test.cjs` run with `npm test` (`node --test`); some start Chromium with Playwright. The workflow
+  `client_tests.yml` runs them on every push to `master` and every pull request.
 * `npx eslint <files>` lints; `npm run build` builds (JIT by default, so template errors show only when the app is
   loaded; the production configuration is AOT).
 * Rebuild and commit `client/dist` in a separate "Build" commit when the client changes.

@@ -162,6 +162,17 @@ docker compose -f test/compose.postgres.yml down
 
 The GitHub workflow `.github/workflows/server_tests.yml` runs them on every server change.
 
+### Client tests
+
+```bash
+cd client
+npm ci
+npx playwright install chromium
+npm test
+```
+
+The GitHub workflow `.github/workflows/client_tests.yml` runs them on every push to `master` and every pull request.
+
 ## Documentation
 
 - Upstream FUXA docs: https://frangoteam.github.io/FUXA/

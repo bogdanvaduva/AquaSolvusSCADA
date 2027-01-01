@@ -1,6 +1,7 @@
 # Frontend regression tests
 
-Run the existing component tests with `node --test test/*.test.cjs`.
+Run all the tests with `npm test` (`node --test test/*.test.cjs`). The GitHub workflow `client_tests.yml` runs them on
+every push to `master` and every pull request.
 
 Run `npm run test:tag-paste` to verify that pasting one uniquely matching tag
 name binds it in both tag autocomplete controls. The test also covers ambiguous

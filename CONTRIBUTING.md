@@ -48,6 +48,12 @@ Redis (`hub.down()` / `hub.up()` simulate an outage), and `test/helpers/memory-c
 PostgreSQL store. `test/helpers/scale-cluster.js` starts several front servers and workers in one process
 (`test/scale/cluster.test.js`): in memory always, and over real Redis and PostgreSQL when both variables are set.
 
+### Client tests
+`npm test` in `client` (Node 22), after `npm ci` and, once, `npx playwright install chromium`: without Chromium the
+widget and view sizing tests fail. The GitHub workflow `.github/workflows/client_tests.yml` runs them on every push to
+`master` and every pull request, whatever files changed: some tests compare the client with the server code, and the
+brand test reads every file of the repository.
+
 ### Docker image
 To build and try the image locally, from the root of the checkout:
 

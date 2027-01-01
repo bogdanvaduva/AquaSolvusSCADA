@@ -17,6 +17,7 @@
     "prebuild": "node scripts/stamp-version.js",
     "build": "ng build",
     "lint": "ng lint",
+    "test": "node --test test/*.test.cjs",
     "test:scripts": "node --test test/home-scheduled-scripts.test.cjs",
     "test:internal-tags": "node --test test/internal-tag-init.test.cjs",
     "test:input-confirm": "node --test test/input-confirm.test.cjs",

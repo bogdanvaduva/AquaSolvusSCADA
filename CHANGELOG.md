@@ -9,6 +9,9 @@ ones. Run `npm ci` in `server` after updating. What `npm audit` still lists need
 and `node-schedule` on the server, Angular on the client. `sqlite3` stays at 5.1.7: the ready-made Linux binary of
 version 6 needs glibc 2.38, newer than Debian 12 and the Docker image (2.36), where the server would not start.
 
+**The client tests run on GitHub** on every push to `master` and every pull request (`client_tests.yml`), and with
+`npm test` in `client`.
+
 **E-mail library updated** (`nodemailer` 8 to 11), which checks addresses more strictly. Separate the receivers of a
 notification with `;` or `,`: a list separated by spaces or new lines is no longer sent. A receiver that is not valid
 or is refused is now listed in the server log, and the others still get the message. A **Mail sender** that is only a
