@@ -199,20 +199,28 @@ function applySocketUser(socket) {
 }
 
 /**
- * The user of a new socket is not in the cache: removed, or created by another server of a shared
- * PostgreSQL users store. Guest until the store answers; the attach of the socket (live) waits for it.
+ * The user of a new socket is not in the cache, or its session is not the one of the cache: removed, a new password,
+ * or created / signed in by another server of a shared PostgreSQL users store. Guest until the store answers; the
+ * attach of the socket (live) waits for it. The client of an ended session is told.
  */
 async function _loadSocketUser(socket, username, token) {
     try {
         const user = await users.loadUser(username);
         if (!user) {
+            socket.emit(Events.IoEventTypes.SESSION_ENDED, {});
             return;
         }
-        api.authJwt.decode(token);          // still valid: the users store can have changed meanwhile
+        const decoded = api.authJwt.decode(token);      // still valid: the users store can have changed meanwhile
+        socket.userSession = decoded.ses || null;
         socket.userId = username;
         socket.isAuthenticated = true;
         applySocketUser(socket);
     } catch (err) {
+        if (err && err.code === api.authJwt.SESSION_ENDED && err.code) {
+            logger.info(`socket.io client ${socket.id}: the session of user '${username}' has ended`);
+            socket.emit(Events.IoEventTypes.SESSION_ENDED, {});
+            return;
+        }
         logger.error(`socket.io client ${socket.id}: user '${username}' not loaded: ${err && err.message || err}`);
     }
 }
@@ -231,6 +239,29 @@ function onUserChange(username) {
         live.attach(socket);
         logger.info(`socket.io client ${socket.id}: permission updated for changed user '${username}'`);
     });
+}
+
+/**
+ * A new password was set for the user, or it was removed: its open sockets of an earlier session are told and
+ * become guests, their access to the project is checked again (docs/specs/031-sessions-end-on-password-change)
+ * @param {*} username
+ */
+function onSessionEnd(username) {
+    if (!settings?.secureEnabled || !username) {
+        return;
+    }
+    const user = users.getUserCache(username);
+    let count = 0;
+    live.forEachSocketOfUser(username, (socket) => {
+        if (user && (user.session || null) === (socket.userSession || null)) {
+            return;
+        }
+        count++;
+        socket.emit(Events.IoEventTypes.SESSION_ENDED, {});
+        _setSocketGuest(socket);
+        live.attach(socket);
+    });
+    logger.info(`runtime: sessions of user '${username}' ended (${user ? 'new password' : 'user removed'}), ${count} live connection(s) ended`, true);
 }
 
 function init(_io, _api, _settings, _log, eventsMain) {
@@ -270,8 +301,19 @@ function init(_io, _api, _settings, _log, eventsMain) {
         logger.error('runtime.failed-to-init apiKeys: ' + err);
     });
 
+    if (api && api.authJwt && typeof api.authJwt.setSessionSource === 'function') {
+        // the tokens of a session ended by a new password are refused
+        api.authJwt.setSessionSource({
+            get: (username) => users.getUserCache(username),
+            load: (username) => typeof users.loadUser === 'function' ? users.loadUser(username) : Promise.resolve()
+        });
+    }
     users.init(settings, logger).then(async result => {
         logger.info('runtime init users successful!', true);
+        // the passwords set by the other servers of a PostgreSQL users store
+        if (typeof users.startSessionSync === 'function') {
+            users.startSessionSync();
+        }
         usersStoreKey = _usersStoreKey();
         _setTokensUsersStore(usersStoreKey);
         // the security settings of the users store, before the server listens (docs/specs/006-security-in-project-store)
@@ -421,6 +463,9 @@ function init(_io, _api, _settings, _log, eventsMain) {
     if (typeof users.onUserChange === 'function') {
         users.onUserChange(onUserChange);
     }
+    if (typeof users.onSessionEnd === 'function') {
+        users.onSessionEnd(onSessionEnd);
+    }
 
     io.on('connection', async (socket) => {
         if (scale.enabled && !scale.isFront()) {
@@ -441,11 +486,24 @@ function init(_io, _api, _settings, _log, eventsMain) {
         socket.isAuthenticated = !settings.secureEnabled;
         if (settings.secureEnabled) {
             try {
-                const decoded = api.authJwt.decode(token);
+                let decoded, ended = false;
+                try {
+                    decoded = api.authJwt.decode(token);
+                } catch (err) {
+                    if (!err || !err.code || err.code !== api.authJwt.SESSION_ENDED) {
+                        throw err;
+                    }
+                    ended = true;       // for the users cache: the store is read before it is refused
+                    decoded = err.decoded;
+                }
+                socket.userSession = decoded.ses || null;
                 socket.userId = decoded.id;
                 socket.userGroups = decoded.groups;
                 socket.isAuthenticated = decoded.id && decoded.id !== 'guest';
-                if (socket.isAuthenticated && !applySocketUser(socket) && typeof users.loadUser === 'function') {
+                if (ended) {
+                    _setSocketGuest(socket);
+                }
+                if ((ended || (socket.isAuthenticated && !applySocketUser(socket))) && typeof users.loadUser === 'function') {
                     socket.liveReady = _loadSocketUser(socket, decoded.id, token);
                 }
                 if (!settings.secureOnlyEditor) {

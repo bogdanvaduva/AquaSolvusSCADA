@@ -194,6 +194,16 @@ table `security_settings` of the storage schema, and every AquaSolvusSCADA of th
 
 With the SQLite users store, the settings stay in `mysettings.json` as before.
 
+### Passwords and open sessions
+Setting a new password for a user (**Access → Users**) ends all the sessions of that user: the open pages sign out,
+and neither the token nor the refresh cookie of an earlier sign-in is accepted or renewed, also for Node-RED. Use it
+when a password leaked. Removing a user does the same. Saving a user without typing a password ends nothing.
+
+* An administrator who sets their **own** password stays signed in where they do it; their other sessions end.
+* With several servers on one PostgreSQL store, the other servers apply it within a few seconds.
+* API keys don't depend on a password: delete the key in **Access → API keys** if it leaked too.
+* The server log says whose sessions ended.
+
 ### Live updates and project access
 The server runs one project at a time. A browser (view or editor) receives the live data of that project (tag values,
 device status, alarms, scheduler and recipe progress, script console, "project changed" notifications) only if its

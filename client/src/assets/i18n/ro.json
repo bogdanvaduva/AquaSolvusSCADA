@@ -166,6 +166,7 @@
     "dlg.userproperty-roles": "Roluri de autorizare",
     "dlg.useraccess-groups": "Autorizare (gol = acces complet pentru toți)",
     "dlg.userproperty-language": "Limbă",
+    "dlg.userproperty-password-hint": "O parolă nouă deconectează acest utilizator de peste tot.",
     "dlg.userproperty-start": "Ecran de pornire",
     "dlg.gauge-permission-title": "Autorizare",
     "dlg.gauge-permission-label": "(gol = acces complet pentru toți)",

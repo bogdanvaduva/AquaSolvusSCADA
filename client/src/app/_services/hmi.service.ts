@@ -400,6 +400,10 @@ export class HmiService {
         this.socket.on(IoEventTypes.USERS_STORE_CHANGED, () => {
             this.onUsersStoreChanged();
         });
+        // a new password was set for the user, or it was removed
+        this.socket.on(IoEventTypes.SESSION_ENDED, () => {
+            this.authService.sessionEnded();
+        });
         // recipes
         this.socket.on(IoEventTypes.RECIPE_DOWNLOAD_PROGRESS, (message) => {
             this.onRecipeDownloadProgress.emit(message);
@@ -996,7 +1000,8 @@ export enum IoEventTypes {
     PROJECT_CHANGED = 'project-changed',
     PROJECT_ACCESS = 'project-access',
     EDITOR_PRESENCE = 'editor-presence',
-    USERS_STORE_CHANGED = 'users-store-changed'
+    USERS_STORE_CHANGED = 'users-store-changed',
+    SESSION_ENDED = 'session-ended'
 }
 
 export const ScriptCommandEnum = {

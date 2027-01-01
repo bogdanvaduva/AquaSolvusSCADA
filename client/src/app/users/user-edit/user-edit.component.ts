@@ -131,6 +131,10 @@ export class UserEditComponent implements OnInit, AfterViewInit, OnDestroy {
         }
     }
 
+    isPasswordHintVisible(): boolean {
+        return !!this.data.current?.username && !!this.settingsService.getSettings()?.secureEnabled;
+    }
+
     keyDownStopPropagation(event) {
         event.stopPropagation();
     }

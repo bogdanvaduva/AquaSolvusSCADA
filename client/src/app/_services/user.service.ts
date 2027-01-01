@@ -12,6 +12,7 @@ import { ResDemoService } from './rcgi/resdemo.service';
 import { ResClientService } from './rcgi/resclient.service';
 import { ResourceStorageService } from './rcgi/resource-storage.service';
 import { AppService } from './app.service';
+import { AuthService } from './auth.service';
 
 @Injectable()
 export class UserService {
@@ -24,6 +25,7 @@ export class UserService {
                 private translateService: TranslateService,
                 private toastr: ToastrService,
                 private appService: AppService,
+                private authService: AuthService,
                 private resewbApiService: ResWebApiService,
                 private resDemoService: ResDemoService,
                 private resClientService: ResClientService) {
@@ -45,9 +47,19 @@ export class UserService {
         return new Observable((observer) => {
             if (environment.serverEnabled) {
                 let header = new HttpHeaders({ 'Content-Type': 'application/json' });
+                const ownPassword = !!user.password && user.username === this.authService.getUser()?.username;
+                if (ownPassword) {
+                    this.authService.beginOwnPasswordChange();
+                }
                 this.http.post<any>(this.endPointConfig + '/api/users', { headers: header, params: user }).subscribe(result => {
+                    if (ownPassword) {
+                        this.authService.endOwnPasswordChange(result?.token);
+                    }
                     observer.next(null);
                 }, err => {
+                    if (ownPassword) {
+                        this.authService.endOwnPasswordChange();
+                    }
                     console.error(err);
                     this.notifySaveError();
                     observer.error(err);

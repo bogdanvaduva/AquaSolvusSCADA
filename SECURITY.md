@@ -48,6 +48,8 @@ The following behaviors are intentional and are not considered vulnerabilities:
 - **Tag writes and device enabling without a write permission**: every signed-in user can perform them through the HMI connection (Socket.IO). Guests are refused, unless `secureOnlyEditor` is enabled.
 - **Permissions on HMI elements** (controls, menu items): they define what the interface shows and enables. They do not protect the tag or the view behind it. To protect the data, set the read/write permission on the tag or device (available from version 1.3.7).
 
+A new password, or removing a user, ends every session of that user on all the servers of the store. An account's session that keeps working after that is a vulnerability: please report it.
+
 A way to **bypass a permission that is configured** is not intended: please report it.
 
 ---

@@ -25,11 +25,19 @@ var pgUsersReady = false;  // the PostgreSQL users backend is initialized
 var backendType = null;     // backend in use: 'sqlite' | 'postgres'
 
 const OIDC_INDEX_SQL = 'CREATE UNIQUE INDEX IF NOT EXISTS idx_users_oidc_sub ON users(oidc_sub) WHERE oidc_sub IS NOT NULL';
-const USERS_TABLE_SQL = 'CREATE TABLE IF NOT EXISTS users (username TEXT PRIMARY KEY, fullname TEXT, password TEXT, groups INTEGER, info TEXT, oidc_sub TEXT)';
+const USERS_TABLE_SQL = 'CREATE TABLE IF NOT EXISTS users (username TEXT PRIMARY KEY, fullname TEXT, password TEXT, groups INTEGER, info TEXT, oidc_sub TEXT, session TEXT)';
 const ROLES_TABLE_SQL = 'CREATE TABLE IF NOT EXISTS roles (name TEXT PRIMARY KEY, value TEXT)';
 // security settings of the users of the store (PostgreSQL only, docs/specs/006-security-in-project-store)
 const SECURITY_TABLE_SQL = 'CREATE TABLE IF NOT EXISTS security_settings (name TEXT PRIMARY KEY, value TEXT)';
 const SECURITY_ROW = 'security';
+
+/**
+ * New session mark of a user: the tokens signed with another one are of an ended session
+ * (docs/specs/031-sessions-end-on-password-change)
+ */
+function _newSession() {
+    return crypto.randomBytes(9).toString('base64url');
+}
 
 function _backendType() {
     return (settings && settings.storage && settings.storage.type) === 'postgres' ? 'postgres' : 'sqlite';
@@ -102,6 +110,11 @@ async function _initPostgres() {
             await client.query(`CREATE SCHEMA IF NOT EXISTS ${schema}`);
         }
         await client.query(USERS_TABLE_SQL);
+        // table of an older version: looked up first, ALTER needs the owner of the table also with IF NOT EXISTS
+        const columns = await client.query("SELECT 1 FROM pg_attribute WHERE attrelid = 'users'::regclass AND attname = 'session' AND NOT attisdropped");
+        if (!columns.rows.length) {
+            await client.query('ALTER TABLE users ADD COLUMN IF NOT EXISTS session TEXT');
+        }
         await client.query(ROLES_TABLE_SQL);
         await client.query(SECURITY_TABLE_SQL);
         await client.query(OIDC_INDEX_SQL);
@@ -126,7 +139,7 @@ async function _migrateUsersFromSqlite() {
     db.on('error', () => { });
     try {
         const userColumns = (await _sqliteAllDb(db, 'PRAGMA table_info(users)')).map(row => row.name);
-        const selected = ['username', 'fullname', 'password', 'groups', 'info'].filter(column => userColumns.includes(column));
+        const selected = ['username', 'fullname', 'password', 'groups', 'info', 'session'].filter(column => userColumns.includes(column));
         const users = await _sqliteAllDb(db, `SELECT ${selected.join(', ')} FROM users`);
         const roles = await _sqliteAllDb(db, 'SELECT name, value FROM roles');
         const existing = await _all('SELECT username FROM users');
@@ -134,11 +147,12 @@ async function _migrateUsersFromSqlite() {
             const client = await _getPgPool().connect();
             try {
                 for (const user of users) {
+                    const session = userColumns.includes('session') ? user.session : null;
                     const oidcSub = userColumns.includes('oidc_sub') ? user.oidc_sub : null;
                     await client.query(
-                        `INSERT INTO users (username, fullname, password, groups, info, oidc_sub) VALUES ($1, $2, $3, $4, $5, $6)
-                         ON CONFLICT (username) DO UPDATE SET fullname = EXCLUDED.fullname, password = EXCLUDED.password, groups = EXCLUDED.groups, info = EXCLUDED.info, oidc_sub = EXCLUDED.oidc_sub`,
-                        [user.username, user.fullname, user.password, user.groups, user.info, oidcSub]
+                        `INSERT INTO users (username, fullname, password, groups, info, oidc_sub, session) VALUES ($1, $2, $3, $4, $5, $6, $7)
+                         ON CONFLICT (username) DO UPDATE SET fullname = EXCLUDED.fullname, password = EXCLUDED.password, groups = EXCLUDED.groups, info = EXCLUDED.info, oidc_sub = EXCLUDED.oidc_sub, session = EXCLUDED.session`,
+                        [user.username, user.fullname, user.password, user.groups, user.info, oidcSub, session]
                     );
                 }
                 for (const role of roles) {
@@ -185,7 +199,8 @@ async function _initSqlite() {
                 reject(err);
             } else {
                 const columnsToAdd = [{ name: 'fullname', type: 'TEXT' },
-                { name: 'info', type: 'TEXT' }];
+                { name: 'info', type: 'TEXT' },
+                { name: 'session', type: 'TEXT' }];
                 if (_isOidcEnabled()) {
                     // OpenID Connect identity (subject) of the user, additive
                     columnsToAdd.push({ name: 'oidc_sub', type: 'TEXT' });
@@ -368,12 +383,12 @@ async function setSecurity(values) {
  * Set default users value in database (administrator)
  */
 function setDefault() {
-    const params = ['admin', 'Administrator Account', bcrypt.hashSync('123456', 10), -1];
+    const params = ['admin', 'Administrator Account', bcrypt.hashSync('123456', 10), -1, _newSession()];
     if (backendType === 'postgres') {
-        const sql = 'INSERT INTO users (username, fullname, password, groups) VALUES ($1, $2, $3, $4) ON CONFLICT (username) DO UPDATE SET fullname = EXCLUDED.fullname, password = EXCLUDED.password, groups = EXCLUDED.groups';
+        const sql = 'INSERT INTO users (username, fullname, password, groups, session) VALUES ($1, $2, $3, $4, $5) ON CONFLICT (username) DO UPDATE SET fullname = EXCLUDED.fullname, password = EXCLUDED.password, groups = EXCLUDED.groups, session = EXCLUDED.session';
         return _run(sql, params);
     }
-    const sql = 'INSERT OR REPLACE INTO users (username, fullname, password, groups) VALUES(?, ?, ?, ?)';
+    const sql = 'INSERT OR REPLACE INTO users (username, fullname, password, groups, session) VALUES(?, ?, ?, ?, ?)';
     return _run(sql, params);
 }
 
@@ -381,13 +396,25 @@ function setDefault() {
  * Return the Users list
  */
 function getUsers(user) {
-    const sql = 'SELECT username, fullname, password, groups, info FROM users' + (user && user.username ? ' WHERE username = ' + _ph(1) : '');
+    const sql = 'SELECT username, fullname, password, groups, info, session FROM users' + (user && user.username ? ' WHERE username = ' + _ph(1) : '');
     const params = user && user.username ? [user.username] : [];
     return _all(sql, params);
 }
 
 /**
- * Set user value in database
+ * Session marks of the users [{ username, session }], null unless the PostgreSQL users store is in use:
+ * never binds the store (called by a timer, also while the storage is switched)
+ */
+async function getSessions() {
+    if (backendType !== 'postgres' || !pgUsersReady || _backendType() !== 'postgres') {
+        return null;
+    }
+    return (await _getPgPool().query('SELECT username, session FROM users')).rows;
+}
+
+/**
+ * Set user value in database. A password (or a new user) gets a new session mark: resolve { session },
+ * undefined when the mark was kept
  */
 async function setUser(usr, fullname, pwd, groups, info) {
     await _resolve();
@@ -395,31 +422,33 @@ async function setUser(usr, fullname, pwd, groups, info) {
     const exist = !!(users && users.length);
     let sql = '';
     let params = [];
+    const session = (pwd || !exist) ? _newSession() : undefined;
     if (pwd) {
         const hashedPwd = bcrypt.hashSync(pwd, 10);
         if (exist) {
-            sql = 'UPDATE users SET password = ' + _ph(1) + ', info = ' + _ph(2) + ', groups = ' + _ph(3) + ', fullname = ' + _ph(4) + ' WHERE username = ' + _ph(5);
-            params = [hashedPwd, info, groups, fullname, usr];
+            sql = 'UPDATE users SET password = ' + _ph(1) + ', info = ' + _ph(2) + ', groups = ' + _ph(3) + ', fullname = ' + _ph(4) + ', session = ' + _ph(5) + ' WHERE username = ' + _ph(6);
+            params = [hashedPwd, info, groups, fullname, session, usr];
         } else {
             if (backendType === 'postgres') {
-                sql = 'INSERT INTO users (username, fullname, password, groups, info) VALUES ($1, $2, $3, $4, $5) ON CONFLICT (username) DO UPDATE SET fullname = EXCLUDED.fullname, password = EXCLUDED.password, groups = EXCLUDED.groups, info = EXCLUDED.info';
+                sql = 'INSERT INTO users (username, fullname, password, groups, info, session) VALUES ($1, $2, $3, $4, $5, $6) ON CONFLICT (username) DO UPDATE SET fullname = EXCLUDED.fullname, password = EXCLUDED.password, groups = EXCLUDED.groups, info = EXCLUDED.info, session = EXCLUDED.session';
             } else {
-                sql = 'INSERT OR REPLACE INTO users (username, fullname, password, groups, info) VALUES (?, ?, ?, ?, ?)';
+                sql = 'INSERT OR REPLACE INTO users (username, fullname, password, groups, info, session) VALUES (?, ?, ?, ?, ?, ?)';
             }
-            params = [usr, fullname, hashedPwd, groups, info];
+            params = [usr, fullname, hashedPwd, groups, info, session];
         }
     } else if (exist) {
         sql = 'UPDATE users SET groups = ' + _ph(1) + ', info = ' + _ph(2) + ', fullname = ' + _ph(3) + ' WHERE username = ' + _ph(4);
         params = [groups, info, fullname, usr];
     } else {
         if (backendType === 'postgres') {
-            sql = 'INSERT INTO users (username, fullname, groups, info) VALUES ($1, $2, $3, $4) ON CONFLICT (username) DO UPDATE SET fullname = EXCLUDED.fullname, groups = EXCLUDED.groups, info = EXCLUDED.info';
+            sql = 'INSERT INTO users (username, fullname, groups, info, session) VALUES ($1, $2, $3, $4, $5) ON CONFLICT (username) DO UPDATE SET fullname = EXCLUDED.fullname, groups = EXCLUDED.groups, info = EXCLUDED.info, session = EXCLUDED.session';
         } else {
-            sql = 'INSERT OR REPLACE INTO users (username, fullname, groups, info) VALUES (?, ?, ?, ?)';
+            sql = 'INSERT OR REPLACE INTO users (username, fullname, groups, info, session) VALUES (?, ?, ?, ?, ?)';
         }
-        params = [usr, fullname, groups, info];
+        params = [usr, fullname, groups, info, session];
     }
-    return _run(sql, params);
+    await _run(sql, params);
+    return { session: session };
 }
 
 /**
@@ -498,7 +527,7 @@ async function removeRoles(roles) {
  * @param {*} sub
  */
 function getUserByOidcSub(sub) {
-    return _all('SELECT username, fullname, password, groups, info FROM users WHERE oidc_sub = ' + _ph(1), [sub]).then(rows => rows[0]);
+    return _all('SELECT username, fullname, password, groups, info, session FROM users WHERE oidc_sub = ' + _ph(1), [sub]).then(rows => rows[0]);
 }
 
 /**
@@ -532,9 +561,9 @@ function linkOidcSub(username, sub) {
  * @param {*} user { username, fullname, groups, info, oidcSub }
  */
 function createOidcUser(user) {
-    const sql = 'INSERT INTO users (username, fullname, password, groups, info, oidc_sub) VALUES(' + _ph(1) + ', ' + _ph(2) + ', NULL, ' + _ph(3) + ', ' + _ph(4) + ', ' + _ph(5) + ')';
-    const params = [user.username, user.fullname, user.groups, user.info, user.oidcSub];
-    return _run(sql, params);
+    const sql = 'INSERT INTO users (username, fullname, password, groups, info, oidc_sub, session) VALUES(' + _ph(1) + ', ' + _ph(2) + ', NULL, ' + _ph(3) + ', ' + _ph(4) + ', ' + _ph(5) + ', ' + _ph(6) + ')';
+    const params = [user.username, user.fullname, user.groups, user.info, user.oidcSub, _newSession()];
+    return _run(sql, params).then(() => ({ session: params[5] }));
 }
 
 /**
@@ -558,6 +587,7 @@ module.exports = {
     getSecurity: getSecurity,
     setSecurity: setSecurity,
     getUsers: getUsers,
+    getSessions: getSessions,
     setUser: setUser,
     removeUser: removeUser,
     getRoles: getRoles,

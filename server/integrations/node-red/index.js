@@ -283,19 +283,7 @@ function isAuthorizedNodeRedWebSocket(request, { settings, runtime, authJwt }) {
         return true;
     }
 
-    let requestUrl;
-    try {
-        requestUrl = new URL(request.url || '/', 'http://localhost');
-    } catch {
-        return false;
-    }
-
-    const cookies = (request.headers.cookie || '').split(';');
-    const cookieToken = cookies.reduce((value, cookie) => {
-        const [name, ...parts] = cookie.trim().split('=');
-        return name === 'nodered_auth' ? parts.join('=') : value;
-    }, null);
-    const token = request.headers['x-access-token'] || requestUrl.searchParams.get('token') || cookieToken;
+    const token = getNodeRedWebSocketToken(request);
     if (!token) return false;
 
     try {
@@ -306,12 +294,46 @@ function isAuthorizedNodeRedWebSocket(request, { settings, runtime, authJwt }) {
     }
 }
 
+function getNodeRedWebSocketToken(request) {
+    let requestUrl;
+    try {
+        requestUrl = new URL(request.url || '/', 'http://localhost');
+    } catch {
+        return null;
+    }
+
+    const cookies = (request.headers.cookie || '').split(';');
+    const cookieToken = cookies.reduce((value, cookie) => {
+        const [name, ...parts] = cookie.trim().split('=');
+        return name === 'nodered_auth' ? parts.join('=') : value;
+    }, null);
+    return request.headers['x-access-token'] || requestUrl.searchParams.get('token') || cookieToken;
+}
+
 function installNodeRedWebSocketAuth(server, { settings, runtime, authJwt }) {
+    const open = new Map();     // socket => token
+    // a new password or a removed user: close the connections of the ended sessions (docs/specs/031-sessions-end-on-password-change)
+    runtime?.users?.onSessionEnd?.(() => {
+        for (const [socket, token] of Array.from(open)) {
+            try {
+                authJwt.decode(token, { ignoreExpiration: true });
+            } catch {
+                socket.destroy();
+            }
+        }
+    });
     // Express middleware does not run for HTTP upgrade requests. Run this before
     // Node-RED's upgrade listeners so unauthorized sockets cannot reach /comms.
     server.prependListener('upgrade', (request, socket) => {
         if (!isNodeRedUpgradePath(request.url)) return;
-        if (isAuthorizedNodeRedWebSocket(request, { settings, runtime, authJwt })) return;
+        if (isAuthorizedNodeRedWebSocket(request, { settings, runtime, authJwt })) {
+            const token = getNodeRedWebSocketToken(request);
+            if (settings.secureEnabled && settings.nodeRedAuthMode !== 'legacy-open' && token) {
+                open.set(socket, token);
+                socket.once('close', () => open.delete(socket));
+            }
+            return;
+        }
 
         socket.write('HTTP/1.1 401 Unauthorized\r\nConnection: close\r\nContent-Length: 0\r\n\r\n');
         socket.destroy();

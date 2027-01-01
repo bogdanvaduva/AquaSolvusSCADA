@@ -32,9 +32,11 @@ export class AuthInterceptor implements HttpInterceptor {
         }
 
         const authService = this.injector.get(AuthService);
+        let sentToken: string = null;
         if (!skipAuth && authService.getUserToken) {
             const token = authService.getUserToken();
             if (token != null) {
+                sentToken = token;
                 const user = authService.getUser();
 
                 if (user) {
@@ -50,7 +52,7 @@ export class AuthInterceptor implements HttpInterceptor {
                 if (err instanceof HttpErrorResponse) {
                     // 401 means the request is unauthenticated. A 403 means the
                     // user is authenticated but lacks permission; do not sign them out.
-                    if (!skipError && err.status === 401) {
+                    if (!skipError && err.status === 401 && !authService.isReplacedToken(sentToken)) {
                         authService.signOut();
                         const projectService = this.injector.get(ProjectService);
                         projectService.reload();

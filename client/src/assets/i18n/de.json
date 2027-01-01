@@ -166,6 +166,7 @@
     "dlg.userproperty-roles": "Autorisierungsrollen",
     "dlg.useraccess-groups": "Berechtigung (nichts = Vollzugriff für alle)",
     "dlg.userproperty-language": "Sprache",
+    "dlg.userproperty-password-hint": "Ein neues Passwort meldet diesen Benutzer überall ab.",
     "dlg.userproperty-start": "Ansicht starten",
     "dlg.gauge-permission-title": "Autorisierung",
     "dlg.gauge-permission-label": "(nichts = Vollzugriff für alle)",

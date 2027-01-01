@@ -166,6 +166,7 @@
     "dlg.userproperty-roles": "Behörighetsroller",
     "dlg.useraccess-groups": "Behörighet (tom = full tillgång för alla)",
     "dlg.userproperty-language": "Språk",
+    "dlg.userproperty-password-hint": "Ett nytt lösenord loggar ut användaren överallt.",
     "dlg.userproperty-start": "Startvy",
     "dlg.gauge-permission-title": "Behörighet",
     "dlg.gauge-permission-label": "(tom = full tillgång för alla)",

@@ -166,6 +166,7 @@
     "dlg.userproperty-roles": "أدوار الصلاحيات",
     "dlg.useraccess-groups": "الصلاحيات (فارغ = وصول كامل للجميع)",
     "dlg.userproperty-language": "اللغة",
+    "dlg.userproperty-password-hint": "كلمة المرور الجديدة تسجل خروج هذا المستخدم من كل مكان.",
     "dlg.userproperty-start": "شاشة البدء",
     "dlg.gauge-permission-title": "الصلاحيات",
     "dlg.gauge-permission-label": "(فارغ = وصول كامل للجميع)",

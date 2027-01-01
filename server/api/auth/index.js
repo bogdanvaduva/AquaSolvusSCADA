@@ -52,11 +52,11 @@ function getCookieValue(req, name) {
 }
 
 function buildAccessToken(user) {
-    return jwt.sign(authJwt.withStore({ id: user.username, groups: user.groups }), secretCode, { expiresIn: tokenExpiresIn });
+    return jwt.sign(authJwt.withStore(authJwt.withSession({ id: user.username, groups: user.groups }, user.session)), secretCode, { expiresIn: tokenExpiresIn });
 }
 
 function buildRefreshToken(user) {
-    return jwt.sign(authJwt.withStore({ id: user.username, type: 'refresh' }), secretCode, { expiresIn: refreshTokenExpiresIn });
+    return jwt.sign(authJwt.withStore(authJwt.withSession({ id: user.username, type: 'refresh' }, user.session)), secretCode, { expiresIn: refreshTokenExpiresIn });
 }
 
 /**
@@ -155,6 +155,20 @@ module.exports = {
         setRefreshCookie(res, buildRefreshToken(user));
         return true;
     },
+    /**
+     * New session of a user that set its own password: the previous ones ended
+     * (docs/specs/031-sessions-end-on-password-change). Resolve the access token, set the refresh cookie when in use
+     */
+    renewSession: async function (res, username) {
+        const users = await runtime.users.getUsers({ username: username });
+        if (!users || !users.length) {
+            return null;
+        }
+        if (enableRefreshCookieAuth) {
+            setRefreshCookie(res, buildRefreshToken(users[0]));
+        }
+        return buildAccessToken(users[0]);
+    },
     app: function () {
         var authApp = express();
         authApp.use(function (req, res, next) {
@@ -246,12 +260,18 @@ module.exports = {
                 }
 
                 const userData = users[0];
+                if ((userData.session || null) !== (decoded.ses || null)) {
+                    // a new password was set after this session started
+                    clearRefreshCookie(res);
+                    return res.status(401).json({ status: 'error', message: 'Invalid refresh token' });
+                }
 
                 const user = {
                     username: decoded.id,
                     fullname: userData?.fullname,
                     groups: userData?.groups,
-                    info: userData?.info
+                    info: userData?.info,
+                    session: userData?.session
                 };
 
                 const newAccessToken = buildAccessToken(user);

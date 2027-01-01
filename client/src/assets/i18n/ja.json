@@ -166,6 +166,7 @@
     "dlg.userproperty-roles": "承認ロール",
     "dlg.useraccess-groups": "承認 (空 = 全員に完全アクセス権)",
     "dlg.userproperty-language": "言語",
+    "dlg.userproperty-password-hint": "新しいパスワードを設定すると、このユーザーはすべての場所でサインアウトされます。",
     "dlg.userproperty-start": "開始ビュー",
     "dlg.gauge-permission-title": "認証",
     "dlg.gauge-permission-label": "(空 = 全員に完全アクセス権)",

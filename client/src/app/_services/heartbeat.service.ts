@@ -29,7 +29,11 @@ export class HeartbeatService {
 			this.heartbeatSubscription = interval(this.heartbeatInterval).subscribe(() => {
 				const activitySinceLastHeartbeat = this.activity;
 				this.activity = false;
+				const token = this.authService.getUserToken();
 				this.server.heartbeat(activitySinceLastHeartbeat).subscribe(res => {
+					if (this.authService.isReplacedToken(token)) {
+						return;		// answer for an earlier token (own password just changed)
+					}
 					if (res?.message === 'tokenRefresh' && res?.token) {
 						this.authService.setNewToken(res.token, res.data);
 					} else if (res?.message === 'guest' && res?.token) {

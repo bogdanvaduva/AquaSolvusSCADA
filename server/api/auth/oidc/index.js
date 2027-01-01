@@ -208,6 +208,11 @@ module.exports = {
             try {
                 const result = await mapper.mapOidcUser(claims, cfg, runtime.users, !!runtime.settings.userRole);
                 const user = result.user;
+                if (typeof runtime.users.loadUser === 'function') {
+                    // session mark of the user for its tokens
+                    const current = await runtime.users.loadUser(user.username);
+                    user.session = current ? current.session : user.session;
+                }
                 if (!authApi.setLoginSession(res, user)) {
                     audit(false, { reason: 'refresh_cookie_disabled', sub: claims.sub });
                     return sendErrorPage(res, 503);

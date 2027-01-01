@@ -166,6 +166,7 @@
     "dlg.userproperty-roles": "Ролі авторизації",
     "dlg.useraccess-groups": "Авторизація (void = вимкнено для всіх)",
     "dlg.userproperty-language": "Мова",
+    "dlg.userproperty-password-hint": "Новий пароль завершує всі сеанси цього користувача.",
     "dlg.userproperty-start": "Почати перегляд",
     "dlg.gauge-permission-title": "Авторизація",
     "dlg.gauge-permission-label": "(void = вимкнено для всіх)",

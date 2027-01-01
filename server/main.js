@@ -457,7 +457,7 @@ function getCookieValue(req, name) {
     return null;
 }
 
-function snapshotAuth(req, res, next) {
+async function snapshotAuth(req, res, next) {
     if (!settings.secureEnabled) {
         return next();
     }
@@ -468,7 +468,7 @@ function snapshotAuth(req, res, next) {
     }
 
     try {
-        const decoded = authJwt.decode(token);
+        const decoded = await authJwt.decodeCurrent(token);
         if (!decoded?.id || authJwt.isGuestUser(decoded.id, decoded.groups)) {
             return res.status(401).end();
         }

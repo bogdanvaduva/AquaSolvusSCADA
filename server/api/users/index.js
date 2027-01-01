@@ -4,6 +4,7 @@
 
 var express = require("express");
 const authJwt = require('../jwt-helper');
+const authApi = require('../auth');
 var runtime;
 var secureFnc;
 var checkGroupsFnc;
@@ -14,6 +15,7 @@ function sanitizeUser(user) {
     }
     const sanitized = Object.assign({}, user);
     delete sanitized.password;
+    delete sanitized.session;
     return sanitized;
 }
 
@@ -83,7 +85,15 @@ module.exports = {
                 res.status(401).json({error:"unauthorized_error", message: "Unauthorized!"});
                 runtime.logger.error("api post users: Unauthorized");
             } else {
-                runtime.users.setUsers(req.body.params).then(function(data) {
+                const params = req.body.params;
+                runtime.users.setUsers(params).then(async function(data) {
+                    // own password: the sessions of the user ended, the one of this request goes on with a new token
+                    if (runtime.settings?.secureEnabled && !req.apiKey && params.password && params.username === req.userId) {
+                        const token = await authApi.renewSession(res, params.username);
+                        if (token) {
+                            return res.json({ token: token });
+                        }
+                    }
                     res.end();
                 }).catch(function(err) {
                     if (err.code) {

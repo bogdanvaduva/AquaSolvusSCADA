@@ -16,6 +16,7 @@
                 placeholder="•••••••">
             <mat-icon matSuffix (click)="showPassword = !showPassword" class="show-password">{{showPassword ? 'visibility' : 'visibility_off'}}</mat-icon>
         </div>
+        <div *ngIf="isPasswordHintVisible()" class="password-hint">{{'dlg.userproperty-password-hint' | translate}}</div>
         <div *ngIf="languages" class="my-form-field block mt10">
             <span>{{'dlg.userproperty-language' | translate}}</span>
             <mat-select formControlName="languageId">

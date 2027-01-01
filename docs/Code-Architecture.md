@@ -94,7 +94,7 @@ client's `HmiService`):
 | History | `daq-query` → `daq-result` / `daq-error` |
 | Alarms, scripts | `alarms-status`, `script-console`, `script-command` |
 | Scheduler, recipes | `scheduler:*`, `recipe:*` |
-| Project, users | `project-changed`, `project-access`, `editor-presence`, `users-store-changed` |
+| Project, users | `project-changed`, `project-access`, `editor-presence`, `users-store-changed`, `session-ended` |
 | Other | `host-interfaces`, `heartbeat` |
 
 A socket handler first waits for `requireProject(socket, event)`. Live data goes only through `runtime.live`
@@ -168,7 +168,8 @@ query after the time limit (SQLite `interrupt`, PostgreSQL `statement_timeout`) 
 
 * `runtime/users`: users and roles, in the users store (SQLite `_appdata/users.fuxap.db`, or the tables of the
   PostgreSQL project store). `security-store.js` keeps the security settings with the users on PostgreSQL.
-* `api/jwt-helper.js`: signs and checks the tokens (claim `us` = users store key). Check tokens only with
+* `api/jwt-helper.js`: signs and checks the tokens (claims `us` = users store key, `ses` = session mark of
+  the user: `users.session`, new with every password, spec 031). `decodeCurrent` also asks the store. Check tokens only with
   `authJwt.decode` / `verifyToken`.
 * `runtime/apikeys` (`_appdata/apikeys.fuxap.db`) and `api/apikeys/verify-api-or-token.js`: an API key in
   `x-api-key` or a token in `x-access-token`.

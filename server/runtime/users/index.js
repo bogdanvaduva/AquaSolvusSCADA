@@ -11,6 +11,11 @@ const version = '1.00';
 var settings;                   // Application settings
 var logger;                     // Application logger
 var usersMap;                   // User map for permission
+var sessionListeners = [];      // Callbacks called with the username when its sessions ended (new password or removed)
+var sessionTimer = null;        // reads the session marks of a shared PostgreSQL users store
+var sessionSyncing = false;
+var sessionSyncFailed = false;  // logged once
+const SESSION_SYNC_MS = 2000;
 var changeListeners = [];       // Callbacks called with the username when its permission changed or it was removed
 
 /**
@@ -113,7 +118,7 @@ function setUsers(query) {
             const groups = settings.userRole && (query.groups === null || query.groups === undefined)
                 ? 0
                 : query.groups;
-            usrstorage.setUser(query.username, query.fullname, query.password, groups, query.info).then(() => {
+            usrstorage.setUser(query.username, query.fullname, query.password, groups, query.info).then(async (result) => {
                 let info = {};
                 try {
                     if (query.info !== undefined && query.info !== null && query.info !== '') {
@@ -122,7 +127,11 @@ function setUsers(query) {
                 } catch (err) {
                     logger.warn(`users.set-users invalid info for ${query.username}, using empty info`);
                 }
-                _setUserCache(query.username, { info: info, groups: groups });
+                const session = result ? result.session : undefined;
+                if (session === undefined && !usersMap.has(query.username)) {
+                    await loadUser(query.username);     // created by another server: its session mark is in the store
+                }
+                _setUserCache(query.username, { info: info, groups: groups, session: session });
                 resolve();
             }).catch(function (err) {
                 logger.error(`users.usrstorage-set-users failed! ${err}`);
@@ -237,7 +246,7 @@ function findOne(user) {
 }
 
 /**
- * Return user info with permission { roles, groups }
+ * Return user info with permission { roles, groups } and session mark
  * @param {*} username 
  * @returns 
  */
@@ -247,17 +256,84 @@ function getUserCache(username) {
 
 /**
  * Read a user that is not in the cache from the store (created by another server of a shared
- * PostgreSQL users store) and keep it in the cache. Resolve the cached user or undefined
+ * PostgreSQL users store) or whose session mark is another one (password set on another server) and keep it
+ * in the cache. Resolve the cached user or undefined
  */
 function loadUser(username) {
     return usrstorage.getUsers({ username: username }).then(rows => {
         const row = username && rows && rows[0];
         if (!row) {
+            if (usersMap.has(username)) {
+                _setUserCache(username, null);      // removed by another server
+            }
             return undefined;
         }
-        usersMap.set(row.username, { info: _parseInfo(row.info), groups: row.groups });
+        const user = { info: _parseInfo(row.info), groups: row.groups, session: row.session || null };
+        if (usersMap.has(row.username)) {
+            _setUserCache(row.username, user);
+        } else {
+            usersMap.set(row.username, user);
+        }
         return usersMap.get(row.username);
     });
+}
+
+/**
+ * Register a callback called with the username when its sessions ended: a new password was set or it was removed
+ * (docs/specs/031-sessions-end-on-password-change). Called before the onUserChange callbacks
+ */
+function onSessionEnd(callback) {
+    if (typeof callback === 'function') {
+        sessionListeners.push(callback);
+    }
+}
+
+/**
+ * Apply the passwords set and the users removed by the other servers of a PostgreSQL users store: the cached users
+ * whose session mark is another one, or that are gone, are read again. Resolve the number of users read
+ */
+async function syncSessions() {
+    if (sessionSyncing || !usersMap) {
+        return 0;
+    }
+    sessionSyncing = true;
+    let count = 0;
+    try {
+        const rows = await usrstorage.getSessions();
+        if (rows) {
+            const stored = new Map(rows.map(row => [row.username, row.session || null]));
+            for (const [username, user] of Array.from(usersMap)) {
+                if (!stored.has(username) || stored.get(username) !== (user.session || null)) {
+                    await loadUser(username);
+                    count++;
+                }
+            }
+        }
+        sessionSyncFailed = false;
+    } catch (err) {
+        if (!sessionSyncFailed) {
+            logger.warn(`users: the password changes of the other servers can't be read, retry every ${SESSION_SYNC_MS / 1000}s: ${err && err.message || err}`);
+        }
+        sessionSyncFailed = true;
+    } finally {
+        sessionSyncing = false;
+    }
+    return count;
+}
+
+/**
+ * Run syncSessions periodically (it does nothing with the SQLite users store)
+ */
+function startSessionSync() {
+    if (!sessionTimer) {
+        sessionTimer = setInterval(syncSessions, SESSION_SYNC_MS);
+        sessionTimer.unref();
+    }
+}
+
+function stopSessionSync() {
+    clearInterval(sessionTimer);
+    sessionTimer = null;
 }
 
 /**
@@ -270,20 +346,31 @@ function onUserChange(callback) {
 }
 
 /**
- * Set (or remove with null) a user of the cache and tell the listeners when its permission changed
+ * Set (or remove with null) a user of the cache and tell the listeners when its sessions ended and when its
+ * permission changed. A user without session keeps the mark of the cache
  */
 function _setUserCache(username, user) {
     const permissionOf = (usr) => (usr ? JSON.stringify([usr.groups, (usr.info && usr.info.roles) || []]) : null);
-    const before = permissionOf(usersMap.get(username));
+    const cached = usersMap.get(username);
+    const before = permissionOf(cached);
+    if (user && user.session === undefined) {
+        user.session = (cached && cached.session) || null;
+    }
     if (user) {
         usersMap.set(username, user);
     } else {
         usersMap.delete(username);
     }
-    if (before === permissionOf(user)) {
-        return;
+    if (cached && (!user || (cached.session || null) !== (user.session || null))) {
+        _callListeners(sessionListeners, username);
     }
-    changeListeners.forEach(callback => {
+    if (before !== permissionOf(user)) {
+        _callListeners(changeListeners, username);
+    }
+}
+
+function _callListeners(listeners, username) {
+    listeners.forEach(callback => {
         try {
             callback(username);
         } catch (err) {
@@ -318,8 +405,8 @@ function linkOidcSub(username, sub) {
  * @param {*} user { username, fullname, groups, info, oidcSub }
  */
 function createOidcUser(user) {
-    return usrstorage.createOidcUser(user).then(() => {
-        _setUserCache(user.username, { info: _parseInfo(user.info), groups: user.groups });
+    return usrstorage.createOidcUser(user).then((result) => {
+        _setUserCache(user.username, { info: _parseInfo(user.info), groups: user.groups, session: result ? result.session : undefined });
     });
 }
 
@@ -347,7 +434,7 @@ function _loadUsers() {
         for (var id = 0; id < (users || []).length; id++) {
             try {
                 const info = JSON.parse(users[id].info);
-                loaded.set(users[id].username, { info: info, groups: users[id].groups });
+                loaded.set(users[id].username, { info: info, groups: users[id].groups, session: users[id].session || null });
             } catch (e) {
                 logger.error(`users.usrstorage-loadUsers failed! ${e}`);
             }
@@ -374,6 +461,10 @@ module.exports = {
     getUserCache: getUserCache,
     loadUser: loadUser,
     onUserChange: onUserChange,
+    onSessionEnd: onSessionEnd,
+    syncSessions: syncSessions,
+    startSessionSync: startSessionSync,
+    stopSessionSync: stopSessionSync,
     getUserByOidcSub: getUserByOidcSub,
     getOidcSub: getOidcSub,
     linkOidcSub: linkOidcSub,

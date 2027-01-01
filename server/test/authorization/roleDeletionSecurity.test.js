@@ -57,7 +57,9 @@ describe('Security - role deletion cleanup', () => {
             roles: ['role-keep'],
             start: 'view-1'
         });
-        expect(users.getUserCache('alice')).to.deep.equal({
+        const { session, ...cached } = users.getUserCache('alice');
+        expect(session).to.equal(storedUsers[0].session);
+        expect(cached).to.deep.equal({
             groups: 1,
             info: {
                 roles: ['role-keep'],

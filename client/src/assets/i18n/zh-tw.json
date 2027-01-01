@@ -166,6 +166,7 @@
     "dlg.userproperty-roles": "授權角色",
     "dlg.useraccess-groups": "授權（空白 = 對所有人授權）",
     "dlg.userproperty-language": "語言",
+    "dlg.userproperty-password-hint": "設定新密碼會使該使用者在所有位置登出。",
     "dlg.userproperty-start": "起始視圖",
     "dlg.gauge-permission-title": "授權",
     "dlg.gauge-permission-label": "（空白 = 對所有人授權）",

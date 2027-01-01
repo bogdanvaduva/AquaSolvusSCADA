@@ -238,7 +238,7 @@ describe('OpenID Connect login (mock IdP)', function () {
             const decoded = jwt.verify(token, SECRET_CODE);
             expect(decoded.id).to.equal('alice');
             expect(decoded.groups).to.equal(2);
-            expect(Object.keys(decoded).sort()).to.deep.equal(['exp', 'groups', 'iat', 'id']);
+            expect(Object.keys(decoded).sort()).to.deep.equal(['exp', 'groups', 'iat', 'id', 'ses']);
 
             // protected API ok, admin API refused
             const protectedRes = await request(null, 'GET', fuxa.base + '/api/protected', { headers: { 'x-access-token': token } });

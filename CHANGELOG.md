@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+**A new password ends the user's sessions.** Setting a password for a user signs that user out everywhere: open pages,
+renewed tokens, refresh cookies and Node-RED, on every server of a PostgreSQL store within a few seconds. Before, a
+browser that was signed in stayed signed in. Removing a user does the same. An administrator who changes their own
+password stays signed in where they do it. Updating signs nobody out. On a shared PostgreSQL store update all the
+servers. See [Passwords and open sessions](docs/Settings.md#passwords-and-open-sessions).
+
 **Packages with known vulnerabilities updated.** The server, the client and the desktop app use the patched compatible
 versions of their packages (among them axios, express, body-parser, ws, Socket.IO, qs, tar, ip-address, moment). The
 server's pinned versions of `qs`, `ip-address` and `brace-expansion` held back the fixes and now accept later compatible

@@ -17,6 +17,8 @@ export class AuthService {
 	currentUser$ = new BehaviorSubject<UserProfile>(null);
 	private useRefreshCookieAuth = false;
 	private signOutInProgress = false;
+	private ownPasswordChange = false;			// the request that sets the own password is running
+	private sessionEndedMeanwhile = false;
 
 	constructor(
 		private http: HttpClient,
@@ -108,6 +110,46 @@ export class AuthService {
 			return;
 		}
 		this.finalizeSignOut();
+	}
+
+	/**
+	 * The server ended the session (a new password was set for the user, or it was removed): local sign out.
+	 * Not /api/signout: it deletes the refresh cookie, that another tab of this browser may have just renewed
+	 */
+	sessionEnded() {
+		if (this.ownPasswordChange) {
+			this.sessionEndedMeanwhile = true;
+			return;
+		}
+		if (this.currentUser && !this.isGuestUser()) {
+			this.finalizeSignOut();
+		}
+	}
+
+	/**
+	 * The own password is being set: the sessions of the user end, this one goes on with the token of the answer
+	 */
+	beginOwnPasswordChange() {
+		this.ownPasswordChange = true;
+		this.sessionEndedMeanwhile = false;
+	}
+
+	endOwnPasswordChange(token: string = null) {
+		const ended = this.sessionEndedMeanwhile;
+		this.ownPasswordChange = false;
+		this.sessionEndedMeanwhile = false;
+		if (token) {
+			this.setNewToken(token);
+		} else if (ended) {
+			this.sessionEnded();
+		}
+	}
+
+	/**
+	 * A refused request doesn't end the session when its token was replaced, or is being replaced, by a newer one
+	 */
+	isReplacedToken(token: string): boolean {
+		return this.ownPasswordChange || (!!token && !!this.currentUser?.token && token !== this.currentUser.token);
 	}
 
 	getUser(): User {
