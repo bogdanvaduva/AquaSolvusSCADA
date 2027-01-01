@@ -780,9 +780,10 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   AuthInterceptor: () => (/* binding */ AuthInterceptor),
 /* harmony export */   httpInterceptorProviders: () => (/* binding */ httpInterceptorProviders)
 /* harmony export */ });
-/* harmony import */ var _angular_common_http__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @angular/common/http */ 46443);
-/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @angular/core */ 37580);
-/* harmony import */ var rxjs_operators__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! rxjs/operators */ 98764);
+/* harmony import */ var _angular_common_http__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @angular/common/http */ 46443);
+/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @angular/core */ 37580);
+/* harmony import */ var rxjs_operators__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! rxjs/operators */ 36647);
+/* harmony import */ var rxjs_operators__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! rxjs/operators */ 98764);
 /* harmony import */ var _services_auth_service__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../_services/auth.service */ 14205);
 /* harmony import */ var _services_project_service__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../_services/project.service */ 27324);
 /* harmony import */ var _tag_unauthorized_interceptor__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./tag-unauthorized-interceptor */ 92982);
@@ -826,6 +827,18 @@ let AuthInterceptor = class AuthInterceptor {
       });
     }
     const authService = this.injector.get(_services_auth_service__WEBPACK_IMPORTED_MODULE_0__.AuthService);
+    if (!skipAuth && !authService.isSessionReady() && this.needsSession(req)) {
+      return authService.whenSessionReady().pipe((0,rxjs_operators__WEBPACK_IMPORTED_MODULE_3__.switchMap)(() => this.send(req, next, authService, skipAuth, skipError)));
+    }
+    return this.send(req, next, authService, skipAuth, skipError);
+  }
+  /**
+   * The API answers by user, but the settings, that tell how the session is kept, and the sign out
+   */
+  needsSession(req) {
+    return /\/api\/(?!(settings|signout)([/?]|$))/.test(req.url);
+  }
+  send(req, next, authService, skipAuth, skipError) {
     let sentToken = null;
     if (!skipAuth && authService.getUserToken) {
       const token = authService.getUserToken();
@@ -846,8 +859,8 @@ let AuthInterceptor = class AuthInterceptor {
         });
       }
     }
-    return next.handle(req).pipe((0,rxjs_operators__WEBPACK_IMPORTED_MODULE_3__.tap)(event => {}, err => {
-      if (err instanceof _angular_common_http__WEBPACK_IMPORTED_MODULE_4__.HttpErrorResponse) {
+    return next.handle(req).pipe((0,rxjs_operators__WEBPACK_IMPORTED_MODULE_4__.tap)(event => {}, err => {
+      if (err instanceof _angular_common_http__WEBPACK_IMPORTED_MODULE_5__.HttpErrorResponse) {
         // 401 means the request is unauthenticated. A 403 means the
         // user is authenticated but lacks permission; do not sign them out.
         if (!skipError && err.status === 401 && !authService.isReplacedToken(sentToken)) {
@@ -859,13 +872,13 @@ let AuthInterceptor = class AuthInterceptor {
     }));
   }
   static ctorParameters = () => [{
-    type: _angular_core__WEBPACK_IMPORTED_MODULE_5__.Injector
+    type: _angular_core__WEBPACK_IMPORTED_MODULE_6__.Injector
   }];
 };
-AuthInterceptor = __decorate([(0,_angular_core__WEBPACK_IMPORTED_MODULE_5__.Injectable)(), __metadata("design:paramtypes", [_angular_core__WEBPACK_IMPORTED_MODULE_5__.Injector])], AuthInterceptor);
+AuthInterceptor = __decorate([(0,_angular_core__WEBPACK_IMPORTED_MODULE_6__.Injectable)(), __metadata("design:paramtypes", [_angular_core__WEBPACK_IMPORTED_MODULE_6__.Injector])], AuthInterceptor);
 
 const httpInterceptorProviders = [{
-  provide: _angular_common_http__WEBPACK_IMPORTED_MODULE_4__.HTTP_INTERCEPTORS,
+  provide: _angular_common_http__WEBPACK_IMPORTED_MODULE_5__.HTTP_INTERCEPTORS,
   useClass: AuthInterceptor,
   multi: true
 }, _tag_unauthorized_interceptor__WEBPACK_IMPORTED_MODULE_2__.tagUnauthorizedInterceptorProvider];
@@ -10737,14 +10750,18 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   AuthService: () => (/* binding */ AuthService),
 /* harmony export */   UserProfile: () => (/* binding */ UserProfile)
 /* harmony export */ });
-/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! @angular/core */ 37580);
-/* harmony import */ var _angular_common_http__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @angular/common/http */ 46443);
+/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! @angular/core */ 37580);
+/* harmony import */ var _angular_common_http__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! @angular/common/http */ 46443);
 /* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! rxjs */ 75797);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! rxjs */ 59452);
-/* harmony import */ var rxjs_operators__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! rxjs/operators */ 98764);
-/* harmony import */ var rxjs_operators__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! rxjs/operators */ 36647);
-/* harmony import */ var rxjs_operators__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! rxjs/operators */ 70271);
-/* harmony import */ var rxjs_operators__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! rxjs/operators */ 61318);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! rxjs */ 59452);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! rxjs */ 63617);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! rxjs */ 14876);
+/* harmony import */ var rxjs_operators__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! rxjs/operators */ 51567);
+/* harmony import */ var rxjs_operators__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! rxjs/operators */ 64334);
+/* harmony import */ var rxjs_operators__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! rxjs/operators */ 70271);
+/* harmony import */ var rxjs_operators__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! rxjs/operators */ 98764);
+/* harmony import */ var rxjs_operators__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! rxjs/operators */ 36647);
+/* harmony import */ var rxjs_operators__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! rxjs/operators */ 61318);
 /* harmony import */ var _models_user__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../_models/user */ 28411);
 /* harmony import */ var _environments_environment__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../environments/environment */ 45312);
 /* harmony import */ var _helpers_endpointapi__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../_helpers/endpointapi */ 68326);
@@ -10769,6 +10786,7 @@ var __metadata = undefined && undefined.__metadata || function (k, v) {
 
 
 
+const SESSION_READY_TIMEOUT = 10000; // ms: the requests don't wait longer for the session at the start
 let AuthService = class AuthService {
   http;
   settings;
@@ -10777,6 +10795,9 @@ let AuthService = class AuthService {
   currentUser$ = new rxjs__WEBPACK_IMPORTED_MODULE_5__.BehaviorSubject(null);
   useRefreshCookieAuth = false;
   signOutInProgress = false;
+  settingsLoaded = false;
+  refreshInProgress = false;
+  sessionReady$ = new rxjs__WEBPACK_IMPORTED_MODULE_5__.BehaviorSubject(false);
   ownPasswordChange = false; // the request that sets the own password is running
   sessionEndedMeanwhile = false;
   constructor(http, settings) {
@@ -10816,12 +10837,33 @@ let AuthService = class AuthService {
         this.refreshAccessToken();
       }
     });
+    // after settings$: with the refresh cookie the refresh has been started
+    this.settings.loaded$.pipe((0,rxjs_operators__WEBPACK_IMPORTED_MODULE_6__.filter)(loaded => loaded), (0,rxjs_operators__WEBPACK_IMPORTED_MODULE_7__.take)(1)).subscribe(() => {
+      this.settingsLoaded = true;
+      this.checkSessionReady();
+    });
+  }
+  /**
+   * Emit once when it is known who the user is. At the start of the page the settings tell if the refresh cookie
+   * is in use, then the cookie gives the token: a request sent before would be answered as for a guest
+   */
+  whenSessionReady() {
+    if (this.isSessionReady()) {
+      return (0,rxjs__WEBPACK_IMPORTED_MODULE_8__.of)(true);
+    }
+    return (0,rxjs__WEBPACK_IMPORTED_MODULE_9__.merge)(this.sessionReady$.pipe((0,rxjs_operators__WEBPACK_IMPORTED_MODULE_6__.filter)(ready => ready)), (0,rxjs__WEBPACK_IMPORTED_MODULE_10__.timer)(SESSION_READY_TIMEOUT).pipe((0,rxjs_operators__WEBPACK_IMPORTED_MODULE_11__.map)(() => true))).pipe((0,rxjs_operators__WEBPACK_IMPORTED_MODULE_7__.take)(1));
+  }
+  isSessionReady() {
+    return !!this.currentUser?.token || this.sessionReady$.value;
+  }
+  checkSessionReady() {
+    this.sessionReady$.next(this.settingsLoaded && !this.refreshInProgress);
   }
   signIn(username, password) {
     if (!_environments_environment__WEBPACK_IMPORTED_MODULE_1__.environment.serverEnabled) {
-      return (0,rxjs__WEBPACK_IMPORTED_MODULE_6__.of)(null);
+      return (0,rxjs__WEBPACK_IMPORTED_MODULE_8__.of)(null);
     }
-    const header = new _angular_common_http__WEBPACK_IMPORTED_MODULE_7__.HttpHeaders({
+    const header = new _angular_common_http__WEBPACK_IMPORTED_MODULE_12__.HttpHeaders({
       'Content-Type': 'application/json',
       'Skip-Auth': 'true',
       'Skip-Error': 'true'
@@ -10831,7 +10873,7 @@ let AuthService = class AuthService {
       password: password
     }, {
       headers: header
-    }).pipe((0,rxjs_operators__WEBPACK_IMPORTED_MODULE_8__.tap)(result => {
+    }).pipe((0,rxjs_operators__WEBPACK_IMPORTED_MODULE_13__.tap)(result => {
       if (result) {
         this.currentUser = result.data;
         if (this.currentUser.info) {
@@ -10841,10 +10883,10 @@ let AuthService = class AuthService {
         this.publishAccessToken(this.currentUser.token);
         this.currentUser$.next(this.currentUser);
       }
-    }), (0,rxjs_operators__WEBPACK_IMPORTED_MODULE_9__.switchMap)(() => this.settings.refreshSettings().pipe((0,rxjs_operators__WEBPACK_IMPORTED_MODULE_10__.map)(() => null), (0,rxjs_operators__WEBPACK_IMPORTED_MODULE_11__.catchError)(error => {
+    }), (0,rxjs_operators__WEBPACK_IMPORTED_MODULE_14__.switchMap)(() => this.settings.refreshSettings().pipe((0,rxjs_operators__WEBPACK_IMPORTED_MODULE_11__.map)(() => null), (0,rxjs_operators__WEBPACK_IMPORTED_MODULE_15__.catchError)(error => {
       // Settings refresh should not turn a successful sign-in into a failed sign-in.
       console.error('settings refresh after sign-in err: ' + error);
-      return (0,rxjs__WEBPACK_IMPORTED_MODULE_6__.of)(null);
+      return (0,rxjs__WEBPACK_IMPORTED_MODULE_8__.of)(null);
     }))));
   }
   signOut() {
@@ -10853,7 +10895,7 @@ let AuthService = class AuthService {
     }
     this.signOutInProgress = true;
     if (_environments_environment__WEBPACK_IMPORTED_MODULE_1__.environment.serverEnabled) {
-      const header = new _angular_common_http__WEBPACK_IMPORTED_MODULE_7__.HttpHeaders({
+      const header = new _angular_common_http__WEBPACK_IMPORTED_MODULE_12__.HttpHeaders({
         'Skip-Error': 'true'
       });
       const withCredentials = this.useRefreshCookieAuth;
@@ -10997,7 +11039,13 @@ let AuthService = class AuthService {
     if (!_environments_environment__WEBPACK_IMPORTED_MODULE_1__.environment.serverEnabled || !this.useRefreshCookieAuth) {
       return;
     }
-    let header = new _angular_common_http__WEBPACK_IMPORTED_MODULE_7__.HttpHeaders({
+    this.refreshInProgress = true;
+    this.checkSessionReady();
+    const done = () => {
+      this.refreshInProgress = false;
+      this.checkSessionReady();
+    };
+    let header = new _angular_common_http__WEBPACK_IMPORTED_MODULE_12__.HttpHeaders({
       'Skip-Auth': 'true',
       'Skip-Error': 'true'
     });
@@ -11023,11 +11071,13 @@ let AuthService = class AuthService {
           this.publishAccessToken(this.currentUser.token);
           this.currentUser$.next(this.currentUser);
         }
+        done();
       },
       error: () => {
         if (!this.isGuestUser(this.currentUser)) {
           this.removeUser();
         }
+        done();
       }
     });
   }
@@ -11137,12 +11187,12 @@ let AuthService = class AuthService {
     return result;
   }
   static ctorParameters = () => [{
-    type: _angular_common_http__WEBPACK_IMPORTED_MODULE_7__.HttpClient
+    type: _angular_common_http__WEBPACK_IMPORTED_MODULE_12__.HttpClient
   }, {
     type: _settings_service__WEBPACK_IMPORTED_MODULE_3__.SettingsService
   }];
 };
-AuthService = __decorate([(0,_angular_core__WEBPACK_IMPORTED_MODULE_12__.Injectable)(), __metadata("design:paramtypes", [_angular_common_http__WEBPACK_IMPORTED_MODULE_7__.HttpClient, _settings_service__WEBPACK_IMPORTED_MODULE_3__.SettingsService])], AuthService);
+AuthService = __decorate([(0,_angular_core__WEBPACK_IMPORTED_MODULE_16__.Injectable)(), __metadata("design:paramtypes", [_angular_common_http__WEBPACK_IMPORTED_MODULE_12__.HttpClient, _settings_service__WEBPACK_IMPORTED_MODULE_3__.SettingsService])], AuthService);
 
 class UserProfile extends _models_user__WEBPACK_IMPORTED_MODULE_0__.User {
   token;
@@ -21012,9 +21062,9 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _services_project_service__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./_services/project.service */ 27324);
 /* harmony import */ var ngx_toastr__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ngx-toastr */ 96371);
 /* harmony import */ var _ngx_translate_core__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @ngx-translate/core */ 597);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! rxjs */ 59452);
-/* harmony import */ var rxjs_operators__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! rxjs/operators */ 70271);
-/* harmony import */ var rxjs_operators__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! rxjs/operators */ 36647);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! rxjs */ 59452);
+/* harmony import */ var rxjs_operators__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! rxjs/operators */ 36647);
+/* harmony import */ var rxjs_operators__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! rxjs/operators */ 70271);
 /* harmony import */ var rxjs_operators__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! rxjs/operators */ 13255);
 /* harmony import */ var _login_login_component__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./login/login.component */ 3644);
 /* harmony import */ var _angular_material_dialog__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @angular/material/dialog */ 12587);
@@ -21054,32 +21104,36 @@ let AuthGuard = class AuthGuard {
     this.router = router;
   }
   canActivate(next, state) {
+    // page reloaded: the refresh cookie may still have to give the user
+    return this.authService.whenSessionReady().pipe((0,rxjs_operators__WEBPACK_IMPORTED_MODULE_3__.switchMap)(() => this.checkAccess()));
+  }
+  checkAccess() {
     if (!this.projectService.isSecurityEnabled()) {
-      return (0,rxjs__WEBPACK_IMPORTED_MODULE_3__.of)(true);
+      return (0,rxjs__WEBPACK_IMPORTED_MODULE_4__.of)(true);
     }
     if (this.authService.isAdmin()) {
-      return (0,rxjs__WEBPACK_IMPORTED_MODULE_3__.of)(true);
+      return (0,rxjs__WEBPACK_IMPORTED_MODULE_4__.of)(true);
     }
-    const serverSecureEnabled$ = this.projectService.checkServer().pipe((0,rxjs_operators__WEBPACK_IMPORTED_MODULE_4__.map)(response => {
+    const serverSecureEnabled$ = this.projectService.checkServer().pipe((0,rxjs_operators__WEBPACK_IMPORTED_MODULE_5__.map)(response => {
       if (!response?.secureEnabled) {
         return false;
       }
       return true;
     }));
-    return serverSecureEnabled$.pipe((0,rxjs_operators__WEBPACK_IMPORTED_MODULE_5__.switchMap)(secureEnabled => {
+    return serverSecureEnabled$.pipe((0,rxjs_operators__WEBPACK_IMPORTED_MODULE_3__.switchMap)(secureEnabled => {
       if (!secureEnabled) {
-        return (0,rxjs__WEBPACK_IMPORTED_MODULE_3__.of)(true);
+        return (0,rxjs__WEBPACK_IMPORTED_MODULE_4__.of)(true);
       } else {
         const dialogRef = this.dialog.open(_login_login_component__WEBPACK_IMPORTED_MODULE_2__.LoginComponent);
         return dialogRef.afterClosed().pipe((0,rxjs_operators__WEBPACK_IMPORTED_MODULE_6__.mergeMap)(result => {
           if (result) {
             if (this.authService.isAdmin()) {
-              return (0,rxjs__WEBPACK_IMPORTED_MODULE_3__.of)(true);
+              return (0,rxjs__WEBPACK_IMPORTED_MODULE_4__.of)(true);
             }
           }
           this.notifySaveError('msg.signin-unauthorized');
           this.router.navigateByUrl('/');
-          return (0,rxjs__WEBPACK_IMPORTED_MODULE_3__.of)(false);
+          return (0,rxjs__WEBPACK_IMPORTED_MODULE_4__.of)(false);
         }));
       }
     }));
@@ -95609,7 +95663,7 @@ module.exports = "<div id=\"container\"  class=\"view-container\" #container>\n 
 /***/ ((module) => {
 
 "use strict";
-module.exports = /*#__PURE__*/JSON.parse('{"name":"aquasolvusscada","version":"1.3.7-3715","keywords":[],"author":"Bogdan Vaduva <11473648+bogdanvaduva@users.noreply.github.com>","description":"Web-based Process Visualization (SCADA/HMI/Dashboard) software","repository":{"type":"git","url":"https://github.com/bogdanvaduva/AquaSolvusSCADA.git"},"scripts":{"ng":"ng","start":"ng serve","start:lan":"ng serve --host 0.0.0.0 --disable-host-check","demo":"ng serve -c demo","client":"ng serve -c client","prebuild":"node scripts/stamp-version.js","build":"ng build","lint":"ng lint","test":"node --test test/*.test.cjs","test:scripts":"node --test test/home-scheduled-scripts.test.cjs","test:internal-tags":"node --test test/internal-tag-init.test.cjs","test:input-confirm":"node --test test/input-confirm.test.cjs","test:chart-states":"node --test test/chart-states.test.cjs","test:connection-overlay":"node --test test/connection-overlay.test.cjs","test:tag-paste":"node --test test/pasted-tag-selection.test.cjs","test:svg-colors":"node --test test/svg-widget-colors.test.cjs","test:shape-actions":"node --test test/shape-concurrent-actions.test.cjs","test:treetable-ordering":"node --test test/treetable-ordering.test.cjs","test:script-authorization":"node --test test/script-authorization.test.cjs","test:dialog-page-navigation":"node --test test/dialog-page-navigation.test.cjs","test:device-import":"node --test test/device-import-duplicates.test.cjs","test:graph-change-detection":"node --test test/graph-change-detection.test.cjs","test:widget-bindings":"node --test test/widget-shared-tag-bindings.test.cjs","test:script-console":"node --test test/script-test-console.test.cjs","test:project-access":"node --test test/project-access.test.cjs","test:runtime-project":"node --test test/runtime-project.test.cjs","test:project-revisions":"node --test test/project-revisions.test.cjs","test:editor-presence":"node --test test/editor-presence.test.cjs"},"dependencies":{"@angular/animations":"18.2.14","@angular/cdk":"18.2.14","@angular/common":"18.2.14","@angular/compiler":"18.2.14","@angular/core":"18.2.14","@angular/forms":"18.2.14","@angular/material":"18.2.14","@angular/material-moment-adapter":"18.2.14","@angular/platform-browser":"18.2.14","@angular/platform-browser-dynamic":"18.2.14","@angular/router":"18.2.14","@ctrl/ngx-codemirror":"^5.1.1","@ngx-translate/core":"^14.0.0","@ngx-translate/http-loader":"^7.0.0","acorn":"^8.15.0","angular-gridster2":"^18.0.1","angular2-draggable":"^16.0.0","bcryptjs":"^2.4.3","body-parser":"^1.20.3","chart.js":"^3.9.1","chartjs-plugin-datalabels":"^2.1.0","codemirror":"^5.65.12","fecha":"^4.2.3","file-saver":"2.0.5","html5-qrcode":"^2.3.8","leaflet":"^1.9.4","material-icons":"^1.13.2","moment":"^2.29.4","ng2-charts":"^4.1.1","ngx-color-picker":"^13.0.0","ngx-toastr":"^16.2.0","panzoom":"^9.4.3","pdfmake":"^0.2.7","qrcode":"^1.5.4","rxjs":"^7.8.0","socket.io-client":"4.8.1","tslib":"^2.5.0","uplot":"1.6.32","xgplayer":"3.0.13","xgplayer-flv.js":"3.0.13","xgplayer-hls.js":"3.0.13","zone.js":"~0.14.10"},"devDependencies":{"@angular-devkit/build-angular":"18.2.21","@angular-eslint/builder":"18.4.3","@angular-eslint/eslint-plugin":"18.4.3","@angular-eslint/eslint-plugin-template":"18.4.3","@angular-eslint/schematics":"18.4.3","@angular-eslint/template-parser":"18.4.3","@angular/cli":"18.2.21","@angular/compiler-cli":"18.2.14","@angular/language-service":"18.2.14","@types/codemirror":"^5.60.7","@types/leaflet":"^1.9.16","@types/node":"^18.0.0","@types/qrcode":"^1.5.6","@typescript-eslint/eslint-plugin":"^7.11.0","@typescript-eslint/parser":"^7.11.0","@typescript-eslint/types":"^7.11.0","@typescript-eslint/utils":"^7.11.0","eslint":"^8.57.1","eslint-plugin-import":"2.26.0","eslint-plugin-jsdoc":"39.5.0","eslint-plugin-prefer-arrow":"1.2.3","eslint-plugin-unused-imports":"^3.2.0","playwright":"1.56.1","sass":"^1.36.0","ts-node":"~10.9.1","typescript":"~5.4.5"}}');
+module.exports = /*#__PURE__*/JSON.parse('{"name":"aquasolvusscada","version":"1.3.7-3720","keywords":[],"author":"Bogdan Vaduva <11473648+bogdanvaduva@users.noreply.github.com>","description":"Web-based Process Visualization (SCADA/HMI/Dashboard) software","repository":{"type":"git","url":"https://github.com/bogdanvaduva/AquaSolvusSCADA.git"},"scripts":{"ng":"ng","start":"ng serve","start:lan":"ng serve --host 0.0.0.0 --disable-host-check","demo":"ng serve -c demo","client":"ng serve -c client","prebuild":"node scripts/stamp-version.js","build":"ng build","lint":"ng lint","test":"node --test test/*.test.cjs","test:scripts":"node --test test/home-scheduled-scripts.test.cjs","test:internal-tags":"node --test test/internal-tag-init.test.cjs","test:input-confirm":"node --test test/input-confirm.test.cjs","test:chart-states":"node --test test/chart-states.test.cjs","test:connection-overlay":"node --test test/connection-overlay.test.cjs","test:tag-paste":"node --test test/pasted-tag-selection.test.cjs","test:svg-colors":"node --test test/svg-widget-colors.test.cjs","test:shape-actions":"node --test test/shape-concurrent-actions.test.cjs","test:treetable-ordering":"node --test test/treetable-ordering.test.cjs","test:script-authorization":"node --test test/script-authorization.test.cjs","test:dialog-page-navigation":"node --test test/dialog-page-navigation.test.cjs","test:device-import":"node --test test/device-import-duplicates.test.cjs","test:graph-change-detection":"node --test test/graph-change-detection.test.cjs","test:widget-bindings":"node --test test/widget-shared-tag-bindings.test.cjs","test:script-console":"node --test test/script-test-console.test.cjs","test:project-access":"node --test test/project-access.test.cjs","test:runtime-project":"node --test test/runtime-project.test.cjs","test:project-revisions":"node --test test/project-revisions.test.cjs","test:editor-presence":"node --test test/editor-presence.test.cjs"},"dependencies":{"@angular/animations":"18.2.14","@angular/cdk":"18.2.14","@angular/common":"18.2.14","@angular/compiler":"18.2.14","@angular/core":"18.2.14","@angular/forms":"18.2.14","@angular/material":"18.2.14","@angular/material-moment-adapter":"18.2.14","@angular/platform-browser":"18.2.14","@angular/platform-browser-dynamic":"18.2.14","@angular/router":"18.2.14","@ctrl/ngx-codemirror":"^5.1.1","@ngx-translate/core":"^14.0.0","@ngx-translate/http-loader":"^7.0.0","acorn":"^8.15.0","angular-gridster2":"^18.0.1","angular2-draggable":"^16.0.0","bcryptjs":"^2.4.3","body-parser":"^1.20.3","chart.js":"^3.9.1","chartjs-plugin-datalabels":"^2.1.0","codemirror":"^5.65.12","fecha":"^4.2.3","file-saver":"2.0.5","html5-qrcode":"^2.3.8","leaflet":"^1.9.4","material-icons":"^1.13.2","moment":"^2.29.4","ng2-charts":"^4.1.1","ngx-color-picker":"^13.0.0","ngx-toastr":"^16.2.0","panzoom":"^9.4.3","pdfmake":"^0.2.7","qrcode":"^1.5.4","rxjs":"^7.8.0","socket.io-client":"4.8.1","tslib":"^2.5.0","uplot":"1.6.32","xgplayer":"3.0.13","xgplayer-flv.js":"3.0.13","xgplayer-hls.js":"3.0.13","zone.js":"~0.14.10"},"devDependencies":{"@angular-devkit/build-angular":"18.2.21","@angular-eslint/builder":"18.4.3","@angular-eslint/eslint-plugin":"18.4.3","@angular-eslint/eslint-plugin-template":"18.4.3","@angular-eslint/schematics":"18.4.3","@angular-eslint/template-parser":"18.4.3","@angular/cli":"18.2.21","@angular/compiler-cli":"18.2.14","@angular/language-service":"18.2.14","@types/codemirror":"^5.60.7","@types/leaflet":"^1.9.16","@types/node":"^18.0.0","@types/qrcode":"^1.5.6","@typescript-eslint/eslint-plugin":"^7.11.0","@typescript-eslint/parser":"^7.11.0","@typescript-eslint/types":"^7.11.0","@typescript-eslint/utils":"^7.11.0","eslint":"^8.57.1","eslint-plugin-import":"2.26.0","eslint-plugin-jsdoc":"39.5.0","eslint-plugin-prefer-arrow":"1.2.3","eslint-plugin-unused-imports":"^3.2.0","playwright":"1.56.1","sass":"^1.36.0","ts-node":"~10.9.1","typescript":"~5.4.5"}}');
 
 /***/ })
 
