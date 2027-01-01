@@ -139,7 +139,7 @@ async function _migrateUsersFromSqlite() {
     db.on('error', () => { });
     try {
         const userColumns = (await _sqliteAllDb(db, 'PRAGMA table_info(users)')).map(row => row.name);
-        const selected = ['username', 'fullname', 'password', 'groups', 'info', 'session'].filter(column => userColumns.includes(column));
+        const selected = ['username', 'fullname', 'password', 'groups', 'info', 'oidc_sub', 'session'].filter(column => userColumns.includes(column));
         const users = await _sqliteAllDb(db, `SELECT ${selected.join(', ')} FROM users`);
         const roles = await _sqliteAllDb(db, 'SELECT name, value FROM roles');
         const existing = await _all('SELECT username FROM users');
