@@ -11,6 +11,7 @@ const version = '1.00';
 var settings;                   // Application settings
 var logger;                     // Application logger
 var usersMap;                   // User map for permission
+var changeListeners = [];       // Callbacks called with the username when its permission changed or it was removed
 
 /**
  * Init Users resource
@@ -27,13 +28,12 @@ function init(_settings, log) {
         usrstorage.init(settings, logger).then(result => {
             logger.info('users.usrstorage-init successful!', true);
             if (result) {
-                resolve();
-                _loadUsers();
+                // after the cache is loaded: the permission checks read it
+                _loadUsers().then(resolve);
             } else {
                 usrstorage.setDefault().then(result => {
                     logger.info('users.usrstorage-set-default successful!', true);
-                    resolve();
-                    _loadUsers();
+                    _loadUsers().then(resolve);
                 }).catch(function (err) {
                     logger.error(`users.usrstorage.set-default failed! ${err}`);
                     resolve();
@@ -122,7 +122,7 @@ function setUsers(query) {
                 } catch (err) {
                     logger.warn(`users.set-users invalid info for ${query.username}, using empty info`);
                 }
-                usersMap.set(query.username, { info: info, groups: groups });
+                _setUserCache(query.username, { info: info, groups: groups });
                 resolve();
             }).catch(function (err) {
                 logger.error(`users.usrstorage-set-users failed! ${err}`);
@@ -141,7 +141,7 @@ function removeUsers(username) {
     return new Promise(function (resolve, reject) {
         if (username) {
             usrstorage.removeUser(username).then(() => {
-                usersMap.delete(username);
+                _setUserCache(username, null);
                 resolve();
             }).catch(function (err) {
                 logger.error(`users.usrstorage-remove-users failed! ${err}`);
@@ -199,7 +199,7 @@ function removeRoles(roles) {
                 const roleIds = new Set(roles.map(role => role.id));
                 for (const [username, user] of usersMap) {
                     if (Array.isArray(user.info?.roles)) {
-                        usersMap.set(username, {
+                        _setUserCache(username, {
                             info: Object.assign({}, user.info, {
                                 roles: user.info.roles.filter(roleId => !roleIds.has(roleId))
                             }),
@@ -246,6 +246,53 @@ function getUserCache(username) {
 }
 
 /**
+ * Read a user that is not in the cache from the store (created by another server of a shared
+ * PostgreSQL users store) and keep it in the cache. Resolve the cached user or undefined
+ */
+function loadUser(username) {
+    return usrstorage.getUsers({ username: username }).then(rows => {
+        const row = username && rows && rows[0];
+        if (!row) {
+            return undefined;
+        }
+        usersMap.set(row.username, { info: _parseInfo(row.info), groups: row.groups });
+        return usersMap.get(row.username);
+    });
+}
+
+/**
+ * Register a callback called with the username when its permission (groups, roles) changed or it was removed
+ */
+function onUserChange(callback) {
+    if (typeof callback === 'function') {
+        changeListeners.push(callback);
+    }
+}
+
+/**
+ * Set (or remove with null) a user of the cache and tell the listeners when its permission changed
+ */
+function _setUserCache(username, user) {
+    const permissionOf = (usr) => (usr ? JSON.stringify([usr.groups, (usr.info && usr.info.roles) || []]) : null);
+    const before = permissionOf(usersMap.get(username));
+    if (user) {
+        usersMap.set(username, user);
+    } else {
+        usersMap.delete(username);
+    }
+    if (before === permissionOf(user)) {
+        return;
+    }
+    changeListeners.forEach(callback => {
+        try {
+            callback(username);
+        } catch (err) {
+            logger.error(`users.user-change listener failed! ${err}`);
+        }
+    });
+}
+
+/**
  * OpenID Connect: user linked to the subject (or undefined)
  */
 function getUserByOidcSub(sub) {
@@ -272,7 +319,7 @@ function linkOidcSub(username, sub) {
  */
 function createOidcUser(user) {
     return usrstorage.createOidcUser(user).then(() => {
-        usersMap.set(user.username, { info: _parseInfo(user.info), groups: user.groups });
+        _setUserCache(user.username, { info: _parseInfo(user.info), groups: user.groups });
     });
 }
 
@@ -281,7 +328,7 @@ function createOidcUser(user) {
  */
 function setOidcUserPermissions(username, sub, groups, info) {
     return usrstorage.setOidcUserPermissions(sub, groups, info).then(() => {
-        usersMap.set(username, { info: _parseInfo(info), groups: groups });
+        _setUserCache(username, { info: _parseInfo(info), groups: groups });
     });
 }
 
@@ -325,6 +372,8 @@ module.exports = {
     removeRoles: removeRoles,
     findOne: findOne,
     getUserCache: getUserCache,
+    loadUser: loadUser,
+    onUserChange: onUserChange,
     getUserByOidcSub: getUserByOidcSub,
     getOidcSub: getOidcSub,
     linkOidcSub: linkOidcSub,

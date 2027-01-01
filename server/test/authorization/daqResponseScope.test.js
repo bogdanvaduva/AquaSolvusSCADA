@@ -53,6 +53,8 @@ function createRuntime(getNodeValues) {
         './project/external-change': { applyExternalChange: async () => ({ devices: { updated: [], removed: [] }, reset: [] }) },
         './gateway/hub': { create: () => ({ init() {}, notifyChanged() {}, close() {} }) },
         './devices/tag-permission': require('../../runtime/devices/tag-permission'),
+        // every user exists with the groups of the test tokens
+        './users': { init: () => Promise.resolve(), onUserChange() {}, getUserCache: () => ({ groups: 1 }) },
         './storage/daqstorage': {
             init() {},
             getNodeValues(...args) {
@@ -61,7 +63,7 @@ function createRuntime(getNodeValues) {
             }
         }
     };
-    for (const name of ['devices', 'project', 'users', 'apikeys', 'plugins',
+    for (const name of ['devices', 'project', 'apikeys', 'plugins',
         'scheduler/scheduler-storage', 'scheduler/scheduler-service',
         'recipes/recipe-storage', 'recipes/recipe-service']) {
         dependencies[`./${name}`] = { init: () => Promise.resolve() };

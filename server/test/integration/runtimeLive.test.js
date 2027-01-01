@@ -81,14 +81,17 @@ describe('runtime live updates to the project room', () => {
     }
 
     it('sends device status, alarms status, script console and script command only to the granted client', async () => {
+        const admin = await fixture.attached(token('admin', -1));
         fixture.runtime.events.emit('device-status:changed', { id: 'd1', status: 'connect-ok' });
         fixture.runtime.events.emit('alarms-status:changed');
         fixture.runtime.events.emit('script-console', { msg: 'hello' });
         fixture.runtime.scriptSendCommand({ command: 'view', params: ['v1'] });
-        await fixture.settle(granted, denied);
+        await fixture.settle(granted, denied, admin);
         assert.deepEqual(fixture.receivedOf(granted, 'device-status'), [{ id: 'd1', status: 'connect-ok' }]);
         assert.deepEqual(fixture.receivedOf(granted, 'alarms-status'), [fixture.env.alarms]);
-        assert.deepEqual(fixture.receivedOf(granted, 'script-console'), [{ msg: 'hello' }]);
+        // the script console only to an admin of the project
+        assert.deepEqual(fixture.receivedOf(granted, 'script-console'), []);
+        assert.deepEqual(fixture.receivedOf(admin, 'script-console'), [{ msg: 'hello' }]);
         assert.deepEqual(fixture.receivedOf(granted, 'script-command'), [{ command: 'view', params: ['v1'] }]);
         for (const event of ['device-status', 'alarms-status', 'script-console', 'script-command']) {
             assert.deepEqual(fixture.receivedOf(denied, event), [], event);

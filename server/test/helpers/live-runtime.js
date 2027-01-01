@@ -48,7 +48,11 @@ function observedEvents(observe) {
     });
 }
 
+/** groups of the users of the tokens: every user of a token exists, unless options.users says otherwise */
+const tokenUsers = new Map();
+
 function token(id, groups) {
+    tokenUsers.set(id, { groups, info: {} });
     return jwt.sign({ id, groups }, SECRET, { expiresIn: '5m' });
 }
 
@@ -175,7 +179,7 @@ async function createLiveRuntime(options = {}) {
             stopDevice: record('devices.stopDevice', () => Promise.resolve(true)),
             runs: () => false
         },
-        './users': Object.assign({ init, reload: resolved('users.reload'), getUserCache: () => undefined }, options.users || {}),
+        './users': Object.assign({ init, reload: resolved('users.reload'), getUserCache: (username) => tokenUsers.get(username) }, options.users || {}),
         './scheduler/scheduler-service': {
             init, loadSchedulers: resolved('scheduler.load'), stopAllSchedulers: resolved('scheduler.stop'),
             reconcileProjectSchedulers: resolved('scheduler.reconcile')

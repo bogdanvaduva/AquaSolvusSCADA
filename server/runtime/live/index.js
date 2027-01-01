@@ -117,6 +117,14 @@ function LiveChannel() {
     };
 
     /**
+     * The open sockets of a signed in user, in any project or in none
+     */
+    this.forEachSocketOfUser = function (username, fn) {
+        const sockets = io ? Array.from(io.sockets.sockets.values()) : [];
+        sockets.filter(socket => socket.isAuthenticated && socket.userId === username).forEach(fn);
+    };
+
+    /**
      * Room of the running project (null when none and secure): the value dispatcher compares it
      * with socket.projectRoom (docs/specs/021-horizontal-scaling)
      */

@@ -171,3 +171,14 @@ test('sign-in, session restoration and subsequent sign-in use current role IDs',
     runtime.restoreAuth();
     assert.equal(runtime.auth.checkPermission(restricted).enabled, false);
 });
+
+test('a parameter value of a client script is data: system function names in it are not replaced', async () => {
+    const runtime = createRuntime(-1, []);
+    await runtime.signIn();
+    const value = `a"; this.clientRuns = 99; "$getTag('x') $setTag(\n'`;
+    const result = await rxjs.lastValueFrom(runtime.scripts.runScript(script('CLIENT', {
+        parameters: [{ name: 'text', type: 'value', value }], code: 'return text;'
+    })));
+    assert.equal(result, value);
+    assert.equal(runtime.scripts.clientRuns, 0);
+});

@@ -168,7 +168,69 @@ function isSocketAdminAuthorized(socket) {
     if (!settings || !settings.secureEnabled) {
         return true;
     }
-    return !!(socket && socket.isAuthenticated && api?.authJwt?.haveAdminPermission(socket.userGroups));
+    // same permission as the REST api: in role mode only the built-in admin, a legacy groups
+    // value (e.g. 255) left on a role user is not admin
+    return !!(socket && socket.isAuthenticated && api?.authJwt?.haveAdminPermission(getSocketPermission(socket)));
+}
+
+function _setSocketGuest(socket) {
+    socket.userId = 'guest';
+    socket.userGroups = ['guest'];
+    socket.isAuthenticated = false;
+    socket.tagsReadFilter = null;
+}
+
+/**
+ * Set the socket permission from the current user (users cache), as the REST api does, not from the
+ * groups of its token: called at the connection and at the user change, never on the socket events.
+ * A removed user becomes guest.
+ * @returns false when the user is not in the cache
+ */
+function applySocketUser(socket) {
+    const user = users.getUserCache(socket.userId);
+    if (!user) {
+        _setSocketGuest(socket);
+        return false;
+    }
+    socket.userGroups = user.groups;
+    // tag read filter computed again at the next values with the new permission
+    socket.tagsReadFilter = null;
+    return true;
+}
+
+/**
+ * The user of a new socket is not in the cache: removed, or created by another server of a shared
+ * PostgreSQL users store. Guest until the store answers; the attach of the socket (live) waits for it.
+ */
+async function _loadSocketUser(socket, username, token) {
+    try {
+        const user = await users.loadUser(username);
+        if (!user) {
+            return;
+        }
+        api.authJwt.decode(token);          // still valid: the users store can have changed meanwhile
+        socket.userId = username;
+        socket.isAuthenticated = true;
+        applySocketUser(socket);
+    } catch (err) {
+        logger.error(`socket.io client ${socket.id}: user '${username}' not loaded: ${err && err.message || err}`);
+    }
+}
+
+/**
+ * The permission of a user changed or the user was removed: applied to its open sockets, whose access
+ * to the project is checked again
+ * @param {*} username
+ */
+function onUserChange(username) {
+    if (!settings?.secureEnabled || !username) {
+        return;
+    }
+    live.forEachSocketOfUser(username, (socket) => {
+        applySocketUser(socket);
+        live.attach(socket);
+        logger.info(`socket.io client ${socket.id}: permission updated for changed user '${username}'`);
+    });
 }
 
 function init(_io, _api, _settings, _log, eventsMain) {
@@ -327,7 +389,7 @@ function init(_io, _api, _settings, _log, eventsMain) {
             managers: { alarms: alarms.create, notificator: notificator.create, scripts: scripts.create },
             alarmStoreOf: (pid) => (typeof alarms.storeOf === 'function' ? alarms.storeOf(pid) : undefined),
             sendAlarmsStatus: (pid) => updateAlarmsStatusOf(pid),
-            sendScriptConsole: (pid, output) => live.emitToProject(pid, Events.IoEventTypes.SCRIPT_CONSOLE, output),
+            sendScriptConsole: (pid, output) => scriptConsoleOutput(output, pid),
             sendScriptCommand: (pid, command) => live.emitToProject(pid, Events.IoEventTypes.SCRIPT_COMMAND, command),
             scheduler: (typeof schedulerService.create === 'function' && typeof schedulerStorage.forProject === 'function')
                 ? { create: schedulerService.create, storageOf: (pid) => schedulerStorage.forProject(pid) } : undefined,
@@ -355,7 +417,10 @@ function init(_io, _api, _settings, _log, eventsMain) {
     events.on('device-status:changed', updateDeviceStatus);
     events.on('alarms-status:changed', updateAlarmsStatus);
     events.on('tag-change:subscription', subscriptionTagChange);
-    events.on('script-console', scriptConsoleOutput);
+    events.on('script-console', (output) => scriptConsoleOutput(output));
+    if (typeof users.onUserChange === 'function') {
+        users.onUserChange(onUserChange);
+    }
 
     io.on('connection', async (socket) => {
         if (scale.enabled && !scale.isFront()) {
@@ -380,6 +445,9 @@ function init(_io, _api, _settings, _log, eventsMain) {
                 socket.userId = decoded.id;
                 socket.userGroups = decoded.groups;
                 socket.isAuthenticated = decoded.id && decoded.id !== 'guest';
+                if (socket.isAuthenticated && !applySocketUser(socket) && typeof users.loadUser === 'function') {
+                    socket.liveReady = _loadSocketUser(socket, decoded.id, token);
+                }
                 if (!settings.secureOnlyEditor) {
                     logger.info(`Client connected with ${socket.isAuthenticated ? 'authenticated token' : 'guest access'}`);
                 }
@@ -592,16 +660,61 @@ function init(_io, _api, _settings, _log, eventsMain) {
                         });
                         return;
                     }
-                    const timeChunks = utils.chunkTimeRange(msg.from, msg.to, msg.chunked ? TIME_CHUNK_SIZE : 0);
+                    const readTag = (sid, from, to) => unauthorizedSids?.has(sid) ? Promise.resolve([]) : scope.daqStorage.getNodeValues(sid, from, to);
+                    if (!msg.chunked) {
+                        // One result: read a tag and a time chunk at a time, up to the maximum of values
+                        // held in memory (settings.daqMaxPoints), as GET /api/daq does
+                        const SINGLE_READ_CHUNK_SIZE = 7 * 24 * 60 * 60 * 1000;
+                        const readChunks = utils.chunkTimeRange(msg.from, msg.to, SINGLE_READ_CHUNK_SIZE);
+                        const maxPoints = utils.getDaqMaxPoints(settings);
+                        const processSingle = async () => {
+                            try {
+                                const values = [];
+                                let points = 0;
+                                for (const sid of msg.sids) {
+                                    let tagValues = null;
+                                    for (let chunkIndex = 0; chunkIndex < readChunks.length; chunkIndex++) {
+                                        const chunk = readChunks[chunkIndex];
+                                        // the ranges are inclusive: 1 ms later, a value on a boundary is not read twice
+                                        const chunkValues = await readTag(sid, chunkIndex ? chunk.start + 1 : chunk.start, chunk.end);
+                                        points += chunkValues?.length || 0;
+                                        if (points > maxPoints) {
+                                            socket.emit(Events.IoEventTypes.DAQ_ERROR, {
+                                                gid: msg.gid,
+                                                error: `DAQ query exceeds the maximum of ${maxPoints} values, reduce the time range or the number of tags`
+                                            });
+                                            return;
+                                        }
+                                        if (readChunks.length === 1) {
+                                            tagValues = chunkValues;
+                                        } else {
+                                            tagValues = tagValues || [];
+                                            for (const value of Array.isArray(chunkValues) ? chunkValues : []) {
+                                                tagValues.push(value);
+                                            }
+                                        }
+                                    }
+                                    values.push(tagValues);
+                                }
+                                const daqResult = { gid: msg.gid, result: values, chunk: { index: 1, of: 1 } };
+                                if (unauthorizedSids) {
+                                    daqResult.unauthorized = { read: Array.from(unauthorizedSids) };
+                                }
+                                socket.emit(Events.IoEventTypes.DAQ_RESULT, daqResult);
+                            } catch (error) {
+                                logger.error(`${Events.IoEventTypes.DAQ_QUERY}: ${error.stack || error}`);
+                                socket.emit(Events.IoEventTypes.DAQ_ERROR, { gid: msg.gid, error });
+                            }
+                        };
+                        processSingle();
+                        return;
+                    }
+                    const timeChunks = utils.chunkTimeRange(msg.from, msg.to, TIME_CHUNK_SIZE);
                     const processChunks = async () => {
                         var counter = 1;
                         for (const chunk of timeChunks) {
                             try {
-                                var dbfncs = [];
-                                for (let i = 0; i < msg.sids.length; i++) {
-                                    dbfncs.push(unauthorizedSids?.has(msg.sids[i]) ? Promise.resolve([]) : scope.daqStorage.getNodeValues(msg.sids[i], chunk.start, chunk.end));
-                                }
-                                const values = await Promise.all(dbfncs);
+                                const values = await Promise.all(msg.sids.map(sid => readTag(sid, chunk.start, chunk.end)));
                                 const daqResult = {
                                     gid: msg.gid,
                                     result: values,
@@ -975,7 +1088,8 @@ async function _startScaled() {
         hub: gatewayHub,
         metrics: metrics,
         dispatch: (event) => sendDeviceValuesTo(undefined, event),
-        emitToRunning: (name, data) => live.emitToRunning(name, data),
+        emitToRunning: (name, data) => (name === Events.IoEventTypes.SCRIPT_CONSOLE
+            ? scriptConsoleOutput(data) : live.emitToRunning(name, data)),
         alarmsStatusChanged: () => updateAlarmsStatus(),
         holder: {
             create: projectRuntimeModule.create,
@@ -1585,12 +1699,23 @@ function updateAlarmsStatusOf(projectId) {
 }
 
 /**
- * Trasmit the scripts console output
+ * Trasmit the scripts console output to the admin sockets only: it is read by the script editor and
+ * may contain anything a server script logs (upstream GHSA-7w69-58ph-rj7m)
  * @param {*} output
+ * @param {*} projectId undefined = the open project
  */
-function scriptConsoleOutput(output) {
+function scriptConsoleOutput(output, projectId) {
+    const send = (socket) => {
+        if (isSocketAdminAuthorized(socket)) {
+            socket.emit(Events.IoEventTypes.SCRIPT_CONSOLE, output);
+        }
+    };
     try {
-        live.emitToRunning(Events.IoEventTypes.SCRIPT_CONSOLE, output);
+        if (projectId === undefined) {
+            live.forEachSocketInRunning(send);
+        } else {
+            live.forEachSocketInProject(projectId, send);
+        }
     } catch (err) {
     }
 }

@@ -96,9 +96,10 @@ export class ScriptService {
                     parameterToAdd += `\n`;
                 });
                 try {
-                    const code = `${parameterToAdd}${script.code}`;
+                    // only the code of the script: a parameter value stays as it is
+                    const code = `${parameterToAdd}${this.addSysFunctions(script.code, script.name)}`;
                     const asyncText = script.sync ? 'function' : 'async function';
-                    const callText = `${asyncText} ${script.name}() {\n${this.addSysFunctions(code, script.name)} \n }\nreturn ${script.name}.call(this);\n`;
+                    const callText = `${asyncText} ${script.name}() {\n${code} \n }\nreturn ${script.name}.call(this);\n`;
                     let scriptConsole = console;
                     if (consoleOutput) {
                         scriptConsole = Object.create(console);
