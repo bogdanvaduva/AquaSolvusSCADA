@@ -44,7 +44,7 @@ FUXA_TEST_PG=postgres://fuxa:fuxa@127.0.0.1:55432/fuxa FUXA_TEST_REDIS=redis://1
 ```
 
 `npm run test:parallel` runs the same tests several files at a time, each file in its own process, and is what the GitHub
-workflow `.github/workflows/server_tests.yml` runs: about 1 minute instead of 4 to 5. `-- test/storage` runs one folder,
+workflow `.github/workflows/server_tests.yml` runs, with PostgreSQL and Redis: about 1 minute instead of 4 to 5. `-- test/storage` runs one folder,
 `TEST_JOBS=4` sets how many files at a time. On Linux, `TMPDIR=/dev/shm` keeps the test databases in memory, which saves
 most of the waiting. A test file must load all it needs itself: it can't count on another file that ran before. Use
 schema and folder names of its own (process id or random), and port 0.

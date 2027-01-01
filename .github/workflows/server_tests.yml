@@ -1,7 +1,8 @@
 name: Server tests
 
 # The server test suite, with the PostgreSQL tests (project storage, sync between instances,
-# migrate-storage, reader logins) that are skipped without FUXA_TEST_PG.
+# migrate-storage, reader logins) that are skipped without FUXA_TEST_PG, and the scaled-mode tests
+# on a real Redis that are skipped without FUXA_TEST_REDIS.
 # Several files at the same time, each in its own process (server/scripts/test-parallel.js); the test
 # databases (PostgreSQL and the SQLite files in TMPDIR) are in memory: writing to the disk was most of the time
 
@@ -41,6 +42,16 @@ jobs:
           --health-timeout 5s
           --health-retries 10
 
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 56379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
     defaults:
       run:
         working-directory: server
@@ -62,5 +73,6 @@ jobs:
       - name: Test
         env:
           FUXA_TEST_PG: postgres://fuxa:fuxa@127.0.0.1:55432/fuxa
+          FUXA_TEST_REDIS: redis://127.0.0.1:56379
           TMPDIR: /dev/shm
         run: npm run test:parallel

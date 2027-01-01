@@ -161,7 +161,7 @@ docker compose -f test/compose.postgres.yml down
 ```
 
 `npm run test:parallel` runs them several files at a time. The GitHub workflow `.github/workflows/server_tests.yml` does
-that on every server change.
+that on every server change, with PostgreSQL and Redis.
 
 ### Client tests
 

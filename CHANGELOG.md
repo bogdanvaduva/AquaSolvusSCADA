@@ -31,7 +31,7 @@ and `node-schedule` on the server, Angular on the client. `sqlite3` stays at 5.1
 version 6 needs glibc 2.38, newer than Debian 12 and the Docker image (2.36), where the server would not start.
 
 **The server tests on GitHub run several files at a time**, with the test databases in memory (`npm run test:parallel` in
-`server`).
+`server`), and now include the scaled-mode tests on a real Redis.
 
 **The client tests run on GitHub** on every push to `master` and every pull request (`client_tests.yml`), and with
 `npm test` in `client`.
