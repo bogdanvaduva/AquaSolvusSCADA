@@ -343,6 +343,17 @@ function NotificatorManager(_runtime) {
     }
 
     /**
+     * Sender of the mails: a Mail sender that is only a name ("Station 1") needs an address, the username
+     */
+    var _mailSender = function (smtpServer) {
+        const sender = smtpServer.mailsender;
+        if (sender && !sender.includes('@') && smtpServer.username && smtpServer.username.includes('@')) {
+            return { name: sender, address: smtpServer.username };
+        }
+        return sender || smtpServer.username;
+    }
+
+    /**
      * Send mail
      * @returns
      */
@@ -367,10 +378,14 @@ function NotificatorManager(_runtime) {
                     }
                     const transporter = nodemailer.createTransport(transportOptions);
                     if (!msg.from || smtpServer.mailsender) {
-                        msg.from = smtpServer.mailsender || smtpServer.username;
+                        msg.from = _mailSender(smtpServer);
                     }
                     let info = await transporter.sendMail(msg);
                     console.log(info.messageId);
+                    if (info.rejected && info.rejected.length) {
+                        // the other receivers got the message
+                        logger.warn(`notificator.send-mail: not sent to ${info.rejected.join(', ')} (address not valid or refused)`);
+                    }
                     resolve(`Message sent: ${info.messageId}`);
                 } else {
                     reject('SMTP data error!');

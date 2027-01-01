@@ -41,7 +41,7 @@
     "mqtt": "4.3.7",
     "net-snmp": "3.29.2",
     "node-schedule": "2.1.1",
-    "nodemailer": "^8.0.8",
+    "nodemailer": "^11.4.1",
     "nodes7": "^0.3.18",
     "nopt": "5.0.0",
     "openid-client": "^6.8.9",

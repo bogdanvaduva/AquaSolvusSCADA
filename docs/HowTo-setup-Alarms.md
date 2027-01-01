@@ -87,7 +87,11 @@ Open **Automate → Notifications** and add a notification:
 | **Mode** | Send for every new active alarm, or once per level |
 
 For e-mail, set the mail server in **Settings → SMTP** (host, port, user, sender). A relay that accepts the server by
-its address needs no user.
+its address needs no user. The sender is an address, or a name with an address (`Station 1 <scada@example.com>`); a name
+alone is sent with the address of the SMTP user, when the user is an address.
+
+Separate the receivers with `;` or `,`, not with spaces or new lines. When some receivers are not valid or are refused,
+the others still get the message and the log lists the ones left out (`notificator.send-mail: not sent to ...`).
 
 Check the server log when a message doesn't arrive: each sent or failed notification is logged
 (`notificator.notify...`).

@@ -5,8 +5,14 @@
 **Packages with known vulnerabilities updated.** The server, the client and the desktop app use the patched compatible
 versions of their packages (among them axios, express, body-parser, ws, Socket.IO, qs, tar, ip-address, moment). The
 server's pinned versions of `qs`, `ip-address` and `brace-expansion` held back the fixes and now accept later compatible
-ones. Run `npm ci` in `server` after updating. What `npm audit` still lists needs a new major version: `sqlite3`,
-`nodemailer` and `node-schedule` on the server, Angular on the client.
+ones. Run `npm ci` in `server` after updating. What `npm audit` still lists needs a new major version: `sqlite3`
+and `node-schedule` on the server, Angular on the client. `sqlite3` stays at 5.1.7: the ready-made Linux binary of
+version 6 needs glibc 2.38, newer than Debian 12 and the Docker image (2.36), where the server would not start.
+
+**E-mail library updated** (`nodemailer` 8 to 11), which checks addresses more strictly. Separate the receivers of a
+notification with `;` or `,`: a list separated by spaces or new lines is no longer sent. A receiver that is not valid
+or is refused is now listed in the server log, and the others still get the message. A **Mail sender** that is only a
+name is sent with the address of the SMTP username.
 
 **A start view per user, documented.** Set **Start View** on a user in **Access → Users** so that user opens on
 their own view at `http://localhost:1881` instead of **Design → Layout → Start View**: `?viewName=` wins on a
