@@ -34,7 +34,7 @@ function setup(user = { username: 'admin', groups: -1, token: 't1' }) {
     const env = { reloads: 0, posts: [], tokens: [] };
     const storage = new Map(user ? [['currentUser', JSON.stringify(user)]] : []);
     const http = { post: (url, body) => { const reply = new rxjs.Subject(); env.posts.push({ url, body, reply }); return reply; } };
-    const settings = { getSettings: () => ({}), settings$: new rxjs.Subject() };
+    const settings = { getSettings: () => ({}), settings$: new rxjs.Subject(), loaded$: new rxjs.BehaviorSubject(true) };
     const payload = Buffer.from(JSON.stringify({ exp: 4e9 })).toString('base64');
     if (user?.token) {
         storage.set('currentUser', JSON.stringify({ ...user, token: user.token = `h.${payload}.${user.token}` }));

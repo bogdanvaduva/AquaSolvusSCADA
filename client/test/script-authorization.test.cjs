@@ -42,6 +42,7 @@ function createRuntime(groups, roles, userRole = true) {
     const settings = {
         getSettings: () => settingsValue,
         settings$: new rxjs.BehaviorSubject(settingsValue),
+        loaded$: new rxjs.BehaviorSubject(true),
         refreshSettings: () => rxjs.of(settingsValue)
     };
     const token = 'test.' + Buffer.from(JSON.stringify({ exp: 4102444800 })).toString('base64') + '.test';

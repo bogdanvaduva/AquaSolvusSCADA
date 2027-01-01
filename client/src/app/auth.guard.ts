@@ -20,6 +20,11 @@ export class AuthGuard  {
         }
 
     canActivate(next: ActivatedRouteSnapshot, state: RouterStateSnapshot): Observable<boolean> {
+        // page reloaded: the refresh cookie may still have to give the user
+        return this.authService.whenSessionReady().pipe(switchMap(() => this.checkAccess()));
+    }
+
+    private checkAccess(): Observable<boolean> {
         if (!this.projectService.isSecurityEnabled()) {
             return of(true);
         }

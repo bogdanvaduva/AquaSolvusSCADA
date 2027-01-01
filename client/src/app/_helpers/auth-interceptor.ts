@@ -2,7 +2,7 @@ import { HTTP_INTERCEPTORS } from '@angular/common/http';
 import { Injectable, Injector } from '@angular/core';
 import { HttpEvent, HttpInterceptor, HttpHandler, HttpRequest, HttpErrorResponse } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { tap } from 'rxjs/operators';
+import { switchMap, tap } from 'rxjs/operators';
 
 import { AuthService } from '../_services/auth.service';
 import { ProjectService } from '../_services/project.service';
@@ -32,6 +32,20 @@ export class AuthInterceptor implements HttpInterceptor {
         }
 
         const authService = this.injector.get(AuthService);
+        if (!skipAuth && !authService.isSessionReady() && this.needsSession(req)) {
+            return authService.whenSessionReady().pipe(switchMap(() => this.send(req, next, authService, skipAuth, skipError)));
+        }
+        return this.send(req, next, authService, skipAuth, skipError);
+    }
+
+    /**
+     * The API answers by user, but the settings, that tell how the session is kept, and the sign out
+     */
+    private needsSession(req: HttpRequest<any>): boolean {
+        return /\/api\/(?!(settings|signout)([/?]|$))/.test(req.url);
+    }
+
+    private send(req: HttpRequest<any>, next: HttpHandler, authService: AuthService, skipAuth: boolean, skipError: boolean): Observable<HttpEvent<any>> {
         let sentToken: string = null;
         if (!skipAuth && authService.getUserToken) {
             const token = authService.getUserToken();

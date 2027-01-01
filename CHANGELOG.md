@@ -8,6 +8,16 @@ browser that was signed in stayed signed in. Removing a user does the same. An a
 password stays signed in where they do it. Updating signs nobody out. On a shared PostgreSQL store update all the
 servers. See [Passwords and open sessions](docs/Settings.md#passwords-and-open-sessions).
 
+**A reloaded page keeps the user's rights with the refresh-cookie sign-in.** After a browser reload, or in a new tab, the
+page asked for the project before the cookie gave the user: the editor got the project as a guest sees it, without
+permissions and restricted scripts, saving it could lose them, and the setup pages asked to sign in again. The page now
+waits for the user first.
+
+**Single sign-on links are kept when the users move from SQLite to PostgreSQL.** Before, the link of a user to its
+identity was lost in the move and the next single sign-on was refused, or linked again with `linkExistingUsers`. For users
+moved with an earlier version, turn on **Link existing users** for their next sign-in (only with a provider whose user
+names you trust).
+
 **Packages with known vulnerabilities updated.** The server, the client and the desktop app use the patched compatible
 versions of their packages (among them axios, express, body-parser, ws, Socket.IO, qs, tar, ip-address, moment). The
 server's pinned versions of `qs`, `ip-address` and `brace-expansion` held back the fixes and now accept later compatible

@@ -1,13 +1,15 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { BehaviorSubject, of } from 'rxjs';
-import { catchError, map, switchMap, tap } from 'rxjs/operators';
+import { BehaviorSubject, Observable, merge, of, timer } from 'rxjs';
+import { catchError, filter, map, switchMap, take, tap } from 'rxjs/operators';
 
 import { User, UserGroups } from '../_models/user';
 import { environment } from '../../environments/environment';
 import { EndPointApi } from '../_helpers/endpointapi';
 import { SettingsService } from './settings.service';
 import { Utils } from '../_helpers/utils';
+
+const SESSION_READY_TIMEOUT = 10000;			// ms: the requests don't wait longer for the session at the start
 
 @Injectable()
 export class AuthService {
@@ -17,6 +19,9 @@ export class AuthService {
 	currentUser$ = new BehaviorSubject<UserProfile>(null);
 	private useRefreshCookieAuth = false;
 	private signOutInProgress = false;
+	private settingsLoaded = false;
+	private refreshInProgress = false;
+	private sessionReady$ = new BehaviorSubject<boolean>(false);
 	private ownPasswordChange = false;			// the request that sets the own password is running
 	private sessionEndedMeanwhile = false;
 
@@ -60,6 +65,30 @@ export class AuthService {
 				this.refreshAccessToken();
 			}
 		});
+		// after settings$: with the refresh cookie the refresh has been started
+		this.settings.loaded$.pipe(filter(loaded => loaded), take(1)).subscribe(() => {
+			this.settingsLoaded = true;
+			this.checkSessionReady();
+		});
+	}
+
+	/**
+	 * Emit once when it is known who the user is. At the start of the page the settings tell if the refresh cookie
+	 * is in use, then the cookie gives the token: a request sent before would be answered as for a guest
+	 */
+	whenSessionReady(): Observable<boolean> {
+		if (this.isSessionReady()) {
+			return of(true);
+		}
+		return merge(this.sessionReady$.pipe(filter(ready => ready)), timer(SESSION_READY_TIMEOUT).pipe(map(() => true))).pipe(take(1));
+	}
+
+	isSessionReady(): boolean {
+		return !!this.currentUser?.token || this.sessionReady$.value;
+	}
+
+	private checkSessionReady() {
+		this.sessionReady$.next(this.settingsLoaded && !this.refreshInProgress);
 	}
 
 	signIn(username: string, password: string) {
@@ -258,6 +287,12 @@ export class AuthService {
 		if (!environment.serverEnabled || !this.useRefreshCookieAuth) {
 			return;
 		}
+		this.refreshInProgress = true;
+		this.checkSessionReady();
+		const done = () => {
+			this.refreshInProgress = false;
+			this.checkSessionReady();
+		};
 		let header = new HttpHeaders({ 'Skip-Auth': 'true', 'Skip-Error': 'true' });
 		this.http.post(this.endPointConfig + '/api/refresh', {}, { headers: header, withCredentials: true }).subscribe({
 			next: (result: any) => {
@@ -278,11 +313,13 @@ export class AuthService {
 					this.publishAccessToken(this.currentUser.token);
 					this.currentUser$.next(this.currentUser);
 				}
+				done();
 			},
 			error: () => {
 				if (!this.isGuestUser(this.currentUser)) {
 					this.removeUser();
 				}
+				done();
 			}
 		});
 	}
