@@ -166,6 +166,7 @@
     "dlg.userproperty-roles": "Роли авторизации",
     "dlg.useraccess-groups": "Доступы (пусто = полный доступ для всех)",
     "dlg.userproperty-language": "Язык",
+    "dlg.userproperty-password-hint": "Новый пароль завершает все сеансы этого пользователя.",
     "dlg.userproperty-start": "Начать просмотр",
     "dlg.gauge-permission-title": "Авторизация",
     "dlg.gauge-permission-label": "(пусто = полный доступ для всех)",

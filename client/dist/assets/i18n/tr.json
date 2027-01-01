@@ -166,6 +166,7 @@
     "dlg.userproperty-roles": "Yetkilendirme Rolleri",
     "dlg.useraccess-groups": "Yetkilendirme (geçersiz = herkes için tam yetki)",
     "dlg.userproperty-language": "Dil",
+    "dlg.userproperty-password-hint": "Yeni bir parola bu kullanıcının tüm oturumlarını kapatır.",
     "dlg.userproperty-start": "Görünümü Başlat",
     "dlg.gauge-permission-title": "Yetkilendirme",
     "dlg.gauge-permission-label": "(geçersiz = herkes için tam yetki)",

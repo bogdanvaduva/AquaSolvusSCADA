@@ -166,6 +166,7 @@
     "dlg.userproperty-roles": "승인 역할",
     "dlg.useraccess-groups": "권한 (void = full for everyone)",
     "dlg.userproperty-language": "언어",
+    "dlg.userproperty-password-hint": "새 비밀번호를 설정하면 이 사용자는 모든 곳에서 로그아웃됩니다.",
     "dlg.userproperty-start": "보기 시작",
     "dlg.gauge-permission-title": "권환",
     "dlg.gauge-permission-label": "(void = full for everyone)",

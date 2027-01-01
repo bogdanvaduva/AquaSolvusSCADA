@@ -166,6 +166,7 @@
     "dlg.userproperty-roles": "Rôles d'autorisation",
     "dlg.useraccess-groups": "Autorisation (vide = pour tout le monde)",
     "dlg.userproperty-language": "Langue",
+    "dlg.userproperty-password-hint": "Un nouveau mot de passe déconnecte cet utilisateur partout.",
     "dlg.userproperty-start": "Vue de démarrage",
     "dlg.gauge-permission-title": "Autorisation",
     "dlg.gauge-permission-label": "(vide = pour tout le monde)",

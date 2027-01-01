@@ -826,9 +826,11 @@ let AuthInterceptor = class AuthInterceptor {
       });
     }
     const authService = this.injector.get(_services_auth_service__WEBPACK_IMPORTED_MODULE_0__.AuthService);
+    let sentToken = null;
     if (!skipAuth && authService.getUserToken) {
       const token = authService.getUserToken();
       if (token != null) {
+        sentToken = token;
         const user = authService.getUser();
         if (user) {
           let locuser = {
@@ -848,7 +850,7 @@ let AuthInterceptor = class AuthInterceptor {
       if (err instanceof _angular_common_http__WEBPACK_IMPORTED_MODULE_4__.HttpErrorResponse) {
         // 401 means the request is unauthenticated. A 403 means the
         // user is authenticated but lacks permission; do not sign them out.
-        if (!skipError && err.status === 401) {
+        if (!skipError && err.status === 401 && !authService.isReplacedToken(sentToken)) {
           authService.signOut();
           const projectService = this.injector.get(_services_project_service__WEBPACK_IMPORTED_MODULE_1__.ProjectService);
           projectService.reload();
@@ -10775,6 +10777,8 @@ let AuthService = class AuthService {
   currentUser$ = new rxjs__WEBPACK_IMPORTED_MODULE_5__.BehaviorSubject(null);
   useRefreshCookieAuth = false;
   signOutInProgress = false;
+  ownPasswordChange = false; // the request that sets the own password is running
+  sessionEndedMeanwhile = false;
   constructor(http, settings) {
     this.http = http;
     this.settings = settings;
@@ -10863,6 +10867,42 @@ let AuthService = class AuthService {
       return;
     }
     this.finalizeSignOut();
+  }
+  /**
+   * The server ended the session (a new password was set for the user, or it was removed): local sign out.
+   * Not /api/signout: it deletes the refresh cookie, that another tab of this browser may have just renewed
+   */
+  sessionEnded() {
+    if (this.ownPasswordChange) {
+      this.sessionEndedMeanwhile = true;
+      return;
+    }
+    if (this.currentUser && !this.isGuestUser()) {
+      this.finalizeSignOut();
+    }
+  }
+  /**
+   * The own password is being set: the sessions of the user end, this one goes on with the token of the answer
+   */
+  beginOwnPasswordChange() {
+    this.ownPasswordChange = true;
+    this.sessionEndedMeanwhile = false;
+  }
+  endOwnPasswordChange(token = null) {
+    const ended = this.sessionEndedMeanwhile;
+    this.ownPasswordChange = false;
+    this.sessionEndedMeanwhile = false;
+    if (token) {
+      this.setNewToken(token);
+    } else if (ended) {
+      this.sessionEnded();
+    }
+  }
+  /**
+   * A refused request doesn't end the session when its token was replaced, or is being replaced, by a newer one
+   */
+  isReplacedToken(token) {
+    return this.ownPasswordChange || !!token && !!this.currentUser?.token && token !== this.currentUser.token;
   }
   getUser() {
     return this.currentUser;
@@ -11562,7 +11602,11 @@ let HeartbeatService = class HeartbeatService {
       this.heartbeatSubscription = (0,rxjs__WEBPACK_IMPORTED_MODULE_2__.interval)(this.heartbeatInterval).subscribe(() => {
         const activitySinceLastHeartbeat = this.activity;
         this.activity = false;
+        const token = this.authService.getUserToken();
         this.server.heartbeat(activitySinceLastHeartbeat).subscribe(res => {
+          if (this.authService.isReplacedToken(token)) {
+            return; // answer for an earlier token (own password just changed)
+          }
           if (res?.message === 'tokenRefresh' && res?.token) {
             this.authService.setNewToken(res.token, res.data);
           } else if (res?.message === 'guest' && res?.token) {
@@ -12057,6 +12101,10 @@ let HmiService = class HmiService {
     // the project storage switched to another database: its users, sign in again with them
     this.socket.on(IoEventTypes.USERS_STORE_CHANGED, () => {
       this.onUsersStoreChanged();
+    });
+    // a new password was set for the user, or it was removed
+    this.socket.on(IoEventTypes.SESSION_ENDED, () => {
+      this.authService.sessionEnded();
     });
     // recipes
     this.socket.on(IoEventTypes.RECIPE_DOWNLOAD_PROGRESS, message => {
@@ -12746,6 +12794,7 @@ var IoEventTypes;
   IoEventTypes["PROJECT_ACCESS"] = "project-access";
   IoEventTypes["EDITOR_PRESENCE"] = "editor-presence";
   IoEventTypes["USERS_STORE_CHANGED"] = "users-store-changed";
+  IoEventTypes["SESSION_ENDED"] = "session-ended";
 })(IoEventTypes || (IoEventTypes = {}));
 const ScriptCommandEnum = {
   SETVIEW: 'SETVIEW',
@@ -17494,17 +17543,18 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   UserService: () => (/* binding */ UserService)
 /* harmony export */ });
-/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! @angular/core */ 37580);
-/* harmony import */ var _angular_common_http__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @angular/common/http */ 46443);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! rxjs */ 43942);
+/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! @angular/core */ 37580);
+/* harmony import */ var _angular_common_http__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @angular/common/http */ 46443);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! rxjs */ 43942);
 /* harmony import */ var _helpers_endpointapi__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../_helpers/endpointapi */ 68326);
 /* harmony import */ var _environments_environment__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../environments/environment */ 45312);
-/* harmony import */ var ngx_toastr__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ngx-toastr */ 96371);
-/* harmony import */ var _ngx_translate_core__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @ngx-translate/core */ 597);
+/* harmony import */ var ngx_toastr__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ngx-toastr */ 96371);
+/* harmony import */ var _ngx_translate_core__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @ngx-translate/core */ 597);
 /* harmony import */ var _rcgi_reswebapi_service__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./rcgi/reswebapi.service */ 72679);
 /* harmony import */ var _rcgi_resdemo_service__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./rcgi/resdemo.service */ 16894);
 /* harmony import */ var _rcgi_resclient_service__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./rcgi/resclient.service */ 83830);
 /* harmony import */ var _app_service__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./app.service */ 4910);
+/* harmony import */ var _auth_service__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./auth.service */ 14205);
 var __decorate = undefined && undefined.__decorate || function (decorators, target, key, desc) {
   var c = arguments.length,
     r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc,
@@ -17526,21 +17576,24 @@ var __metadata = undefined && undefined.__metadata || function (k, v) {
 
 
 
+
 let UserService = class UserService {
   http;
   translateService;
   toastr;
   appService;
+  authService;
   resewbApiService;
   resDemoService;
   resClientService;
   endPointConfig = _helpers_endpointapi__WEBPACK_IMPORTED_MODULE_0__.EndPointApi.getURL();
   storage;
-  constructor(http, translateService, toastr, appService, resewbApiService, resDemoService, resClientService) {
+  constructor(http, translateService, toastr, appService, authService, resewbApiService, resDemoService, resClientService) {
     this.http = http;
     this.translateService = translateService;
     this.toastr = toastr;
     this.appService = appService;
+    this.authService = authService;
     this.resewbApiService = resewbApiService;
     this.resDemoService = resDemoService;
     this.resClientService = resClientService;
@@ -17552,7 +17605,7 @@ let UserService = class UserService {
     }
   }
   getUsers(user) {
-    let header = new _angular_common_http__WEBPACK_IMPORTED_MODULE_6__.HttpHeaders({
+    let header = new _angular_common_http__WEBPACK_IMPORTED_MODULE_7__.HttpHeaders({
       'Content-Type': 'application/json'
     });
     let params = user;
@@ -17562,17 +17615,27 @@ let UserService = class UserService {
     });
   }
   setUser(user) {
-    return new rxjs__WEBPACK_IMPORTED_MODULE_7__.Observable(observer => {
+    return new rxjs__WEBPACK_IMPORTED_MODULE_8__.Observable(observer => {
       if (_environments_environment__WEBPACK_IMPORTED_MODULE_1__.environment.serverEnabled) {
-        let header = new _angular_common_http__WEBPACK_IMPORTED_MODULE_6__.HttpHeaders({
+        let header = new _angular_common_http__WEBPACK_IMPORTED_MODULE_7__.HttpHeaders({
           'Content-Type': 'application/json'
         });
+        const ownPassword = !!user.password && user.username === this.authService.getUser()?.username;
+        if (ownPassword) {
+          this.authService.beginOwnPasswordChange();
+        }
         this.http.post(this.endPointConfig + '/api/users', {
           headers: header,
           params: user
         }).subscribe(result => {
+          if (ownPassword) {
+            this.authService.endOwnPasswordChange(result?.token);
+          }
           observer.next(null);
         }, err => {
+          if (ownPassword) {
+            this.authService.endOwnPasswordChange();
+          }
           console.error(err);
           this.notifySaveError();
           observer.error(err);
@@ -17583,9 +17646,9 @@ let UserService = class UserService {
     });
   }
   removeUser(user) {
-    return new rxjs__WEBPACK_IMPORTED_MODULE_7__.Observable(observer => {
+    return new rxjs__WEBPACK_IMPORTED_MODULE_8__.Observable(observer => {
       if (_environments_environment__WEBPACK_IMPORTED_MODULE_1__.environment.serverEnabled) {
-        let header = new _angular_common_http__WEBPACK_IMPORTED_MODULE_6__.HttpHeaders({
+        let header = new _angular_common_http__WEBPACK_IMPORTED_MODULE_7__.HttpHeaders({
           'Content-Type': 'application/json'
         });
         this.http.delete(this.endPointConfig + '/api/users', {
@@ -17606,7 +17669,7 @@ let UserService = class UserService {
     });
   }
   getRoles() {
-    return new rxjs__WEBPACK_IMPORTED_MODULE_7__.Observable(observer => {
+    return new rxjs__WEBPACK_IMPORTED_MODULE_8__.Observable(observer => {
       this.storage.getRoles().subscribe(result => {
         observer.next(result);
       }, err => {
@@ -17616,7 +17679,7 @@ let UserService = class UserService {
     });
   }
   setRole(role) {
-    return new rxjs__WEBPACK_IMPORTED_MODULE_7__.Observable(observer => {
+    return new rxjs__WEBPACK_IMPORTED_MODULE_8__.Observable(observer => {
       this.storage.setRoles([role]).subscribe(result => {
         observer.next(result);
       }, err => {
@@ -17626,7 +17689,7 @@ let UserService = class UserService {
     });
   }
   removeRole(role) {
-    return new rxjs__WEBPACK_IMPORTED_MODULE_7__.Observable(observer => {
+    return new rxjs__WEBPACK_IMPORTED_MODULE_8__.Observable(observer => {
       this.storage.removeRoles([role]).subscribe(result => {
         observer.next(result);
       }, err => {
@@ -17648,13 +17711,15 @@ let UserService = class UserService {
     });
   }
   static ctorParameters = () => [{
-    type: _angular_common_http__WEBPACK_IMPORTED_MODULE_6__.HttpClient
+    type: _angular_common_http__WEBPACK_IMPORTED_MODULE_7__.HttpClient
   }, {
-    type: _ngx_translate_core__WEBPACK_IMPORTED_MODULE_8__.TranslateService
+    type: _ngx_translate_core__WEBPACK_IMPORTED_MODULE_9__.TranslateService
   }, {
-    type: ngx_toastr__WEBPACK_IMPORTED_MODULE_9__.ToastrService
+    type: ngx_toastr__WEBPACK_IMPORTED_MODULE_10__.ToastrService
   }, {
     type: _app_service__WEBPACK_IMPORTED_MODULE_5__.AppService
+  }, {
+    type: _auth_service__WEBPACK_IMPORTED_MODULE_6__.AuthService
   }, {
     type: _rcgi_reswebapi_service__WEBPACK_IMPORTED_MODULE_2__.ResWebApiService
   }, {
@@ -17663,7 +17728,7 @@ let UserService = class UserService {
     type: _rcgi_resclient_service__WEBPACK_IMPORTED_MODULE_4__.ResClientService
   }];
 };
-UserService = __decorate([(0,_angular_core__WEBPACK_IMPORTED_MODULE_10__.Injectable)(), __metadata("design:paramtypes", [_angular_common_http__WEBPACK_IMPORTED_MODULE_6__.HttpClient, _ngx_translate_core__WEBPACK_IMPORTED_MODULE_8__.TranslateService, ngx_toastr__WEBPACK_IMPORTED_MODULE_9__.ToastrService, _app_service__WEBPACK_IMPORTED_MODULE_5__.AppService, _rcgi_reswebapi_service__WEBPACK_IMPORTED_MODULE_2__.ResWebApiService, _rcgi_resdemo_service__WEBPACK_IMPORTED_MODULE_3__.ResDemoService, _rcgi_resclient_service__WEBPACK_IMPORTED_MODULE_4__.ResClientService])], UserService);
+UserService = __decorate([(0,_angular_core__WEBPACK_IMPORTED_MODULE_11__.Injectable)(), __metadata("design:paramtypes", [_angular_common_http__WEBPACK_IMPORTED_MODULE_7__.HttpClient, _ngx_translate_core__WEBPACK_IMPORTED_MODULE_9__.TranslateService, ngx_toastr__WEBPACK_IMPORTED_MODULE_10__.ToastrService, _app_service__WEBPACK_IMPORTED_MODULE_5__.AppService, _auth_service__WEBPACK_IMPORTED_MODULE_6__.AuthService, _rcgi_reswebapi_service__WEBPACK_IMPORTED_MODULE_2__.ResWebApiService, _rcgi_resdemo_service__WEBPACK_IMPORTED_MODULE_3__.ResDemoService, _rcgi_resclient_service__WEBPACK_IMPORTED_MODULE_4__.ResClientService])], UserService);
 
 
 /***/ }),
@@ -73932,6 +73997,9 @@ let UserEditComponent = class UserEditComponent {
       return false;
     }
   }
+  isPasswordHintVisible() {
+    return !!this.data.current?.username && !!this.settingsService.getSettings()?.secureEnabled;
+  }
   keyDownStopPropagation(event) {
     event.stopPropagation();
   }
@@ -92821,7 +92889,12 @@ ___CSS_LOADER_EXPORT___.push([module.id, `:host form {
   bottom: 4px;
   opacity: 0.7;
   cursor: pointer;
-}`, "",{"version":3,"sources":["webpack://./src/app/users/user-edit/user-edit.component.scss"],"names":[],"mappings":"AACI;EACI,YAAA;EACA,6BAAA;AAAR;AAGI;EACI,WAAA;AADR;AAII;;;;EAII,WAAA;EACA,sBAAA;AAFR;AAKI;EACI,WAAA;AAHR;AAMI;EACI,mBAAA;AAJR;AAOI;EACI,kBAAA;EACA,UAAA;EACA,WAAA;EACA,YAAA;EACA,eAAA;AALR","sourcesContent":[":host {\n    form {\n        width: 350px;\n        max-width: calc(100vw - 48px);\n    }\n\n    .my-form-field.block {\n        width: 100%;\n    }\n\n    .my-form-field input,\n    .my-form-field mat-select,\n    .my-form-field textarea,\n    sel-options {\n        width: 100%;\n        box-sizing: border-box;\n    }\n\n    .my-form-field .mat-mdc-select {\n        width: 100%;\n    }\n\n    .password-field input {\n        padding-right: 34px;\n    }\n\n    .show-password {\n        position: absolute;\n        right: 6px;\n        bottom: 4px;\n        opacity: 0.7;\n        cursor: pointer;\n    }\n}\n"],"sourceRoot":""}]);
+}
+:host .password-hint {
+  margin-top: 4px;
+  font-size: 11px;
+  opacity: 0.7;
+}`, "",{"version":3,"sources":["webpack://./src/app/users/user-edit/user-edit.component.scss"],"names":[],"mappings":"AACI;EACI,YAAA;EACA,6BAAA;AAAR;AAGI;EACI,WAAA;AADR;AAII;;;;EAII,WAAA;EACA,sBAAA;AAFR;AAKI;EACI,WAAA;AAHR;AAMI;EACI,mBAAA;AAJR;AAOI;EACI,kBAAA;EACA,UAAA;EACA,WAAA;EACA,YAAA;EACA,eAAA;AALR;AAQI;EACI,eAAA;EACA,eAAA;EACA,YAAA;AANR","sourcesContent":[":host {\n    form {\n        width: 350px;\n        max-width: calc(100vw - 48px);\n    }\n\n    .my-form-field.block {\n        width: 100%;\n    }\n\n    .my-form-field input,\n    .my-form-field mat-select,\n    .my-form-field textarea,\n    sel-options {\n        width: 100%;\n        box-sizing: border-box;\n    }\n\n    .my-form-field .mat-mdc-select {\n        width: 100%;\n    }\n\n    .password-field input {\n        padding-right: 34px;\n    }\n\n    .show-password {\n        position: absolute;\n        right: 6px;\n        bottom: 4px;\n        opacity: 0.7;\n        cursor: pointer;\n    }\n\n    .password-hint {\n        margin-top: 4px;\n        font-size: 11px;\n        opacity: 0.7;\n    }\n}\n"],"sourceRoot":""}]);
 // Exports
 module.exports = ___CSS_LOADER_EXPORT___.toString();
 
@@ -95481,7 +95554,7 @@ module.exports = "<div class=\"tester-panel\" *ngIf=\"show\" ngDraggable>\n    <
 /***/ ((module) => {
 
 "use strict";
-module.exports = "<form [formGroup]=\"formGroup\">\n    <h1 mat-dialog-title class=\"force-lbk pointer-move\" mat-dialog-draggable>{{'dlg.userproperty-title' | translate}}</h1>\n    <mat-icon (click)=\"onCancelClick()\" class=\"dialog-close-btn\">clear</mat-icon>\n    <div mat-dialog-content>\n        <div class=\"my-form-field block\">\n            <span>{{'general.username' | translate}}</span>\n            <input formControlName=\"username\" type=\"text\">\n        </div>\n        <div class=\"my-form-field block mt10\">\n            <span>{{'general.fullname' | translate}}</span>\n            <input formControlName=\"fullname\" type=\"text\">\n        </div>\n        <div class=\"my-form-field block mt10 password-field\">\n            <span>{{'general.password' | translate}}</span>\n            <input autocomplete=\"off\" formControlName=\"password\" (keydown)=\"keyDownStopPropagation($event)\" [type]=\"showPassword ? 'text' : 'password'\"\n                placeholder=\"•••••••\">\n            <mat-icon matSuffix (click)=\"showPassword = !showPassword\" class=\"show-password\">{{showPassword ? 'visibility' : 'visibility_off'}}</mat-icon>\n        </div>\n        <div *ngIf=\"languages\" class=\"my-form-field block mt10\">\n            <span>{{'dlg.userproperty-language' | translate}}</span>\n            <mat-select formControlName=\"languageId\">\n                <mat-option [value]=\"languages?.default?.id\">{{ languages?.default?.name }}</mat-option>\n                <mat-option *ngFor=\"let language of languages?.options\" [value]=\"language.id\">\n                    {{ language.name }}\n                </mat-option>\n            </mat-select>\n        </div>\n        <div class=\"my-form-field block mt10\">\n            <ng-template *ngIf=\"isRolePermission(); else groups\">\n                <span>{{'dlg.userproperty-role' | translate}}</span>\n            </ng-template>\n            <ng-template #groups>\n                <span>{{'dlg.userproperty-groups' | translate}}</span>\n            </ng-template>\n            <sel-options #seloptions [selected]=\"selected\" [disabled]=\"isAdmin()\" [options]=\"options\"></sel-options>\n        </div>\n        <div class=\"my-form-field block mt10 mb5\">\n            <span>{{'dlg.userproperty-start' | translate}}</span>\n            <mat-select formControlName=\"start\">\n                <mat-option *ngFor=\"let view of views\" [value]=\"view.id\">\n                    {{ view.name }}\n                </mat-option>\n            </mat-select>\n        </div>\n    </div>\n    <div mat-dialog-actions class=\"dialog-action\">\n        <button mat-raised-button (click)=\"onCancelClick()\">{{'dlg.cancel' | translate}}</button>\n        <button mat-raised-button [disabled]=\"formGroup.invalid\" color=\"primary\" (click)=\"onOkClick()\">{{'dlg.ok' | translate}}</button>\n    </div>\n</form>\n";
+module.exports = "<form [formGroup]=\"formGroup\">\n    <h1 mat-dialog-title class=\"force-lbk pointer-move\" mat-dialog-draggable>{{'dlg.userproperty-title' | translate}}</h1>\n    <mat-icon (click)=\"onCancelClick()\" class=\"dialog-close-btn\">clear</mat-icon>\n    <div mat-dialog-content>\n        <div class=\"my-form-field block\">\n            <span>{{'general.username' | translate}}</span>\n            <input formControlName=\"username\" type=\"text\">\n        </div>\n        <div class=\"my-form-field block mt10\">\n            <span>{{'general.fullname' | translate}}</span>\n            <input formControlName=\"fullname\" type=\"text\">\n        </div>\n        <div class=\"my-form-field block mt10 password-field\">\n            <span>{{'general.password' | translate}}</span>\n            <input autocomplete=\"off\" formControlName=\"password\" (keydown)=\"keyDownStopPropagation($event)\" [type]=\"showPassword ? 'text' : 'password'\"\n                placeholder=\"•••••••\">\n            <mat-icon matSuffix (click)=\"showPassword = !showPassword\" class=\"show-password\">{{showPassword ? 'visibility' : 'visibility_off'}}</mat-icon>\n        </div>\n        <div *ngIf=\"isPasswordHintVisible()\" class=\"password-hint\">{{'dlg.userproperty-password-hint' | translate}}</div>\n        <div *ngIf=\"languages\" class=\"my-form-field block mt10\">\n            <span>{{'dlg.userproperty-language' | translate}}</span>\n            <mat-select formControlName=\"languageId\">\n                <mat-option [value]=\"languages?.default?.id\">{{ languages?.default?.name }}</mat-option>\n                <mat-option *ngFor=\"let language of languages?.options\" [value]=\"language.id\">\n                    {{ language.name }}\n                </mat-option>\n            </mat-select>\n        </div>\n        <div class=\"my-form-field block mt10\">\n            <ng-template *ngIf=\"isRolePermission(); else groups\">\n                <span>{{'dlg.userproperty-role' | translate}}</span>\n            </ng-template>\n            <ng-template #groups>\n                <span>{{'dlg.userproperty-groups' | translate}}</span>\n            </ng-template>\n            <sel-options #seloptions [selected]=\"selected\" [disabled]=\"isAdmin()\" [options]=\"options\"></sel-options>\n        </div>\n        <div class=\"my-form-field block mt10 mb5\">\n            <span>{{'dlg.userproperty-start' | translate}}</span>\n            <mat-select formControlName=\"start\">\n                <mat-option *ngFor=\"let view of views\" [value]=\"view.id\">\n                    {{ view.name }}\n                </mat-option>\n            </mat-select>\n        </div>\n    </div>\n    <div mat-dialog-actions class=\"dialog-action\">\n        <button mat-raised-button (click)=\"onCancelClick()\">{{'dlg.cancel' | translate}}</button>\n        <button mat-raised-button [disabled]=\"formGroup.invalid\" color=\"primary\" (click)=\"onOkClick()\">{{'dlg.ok' | translate}}</button>\n    </div>\n</form>\n";
 
 /***/ }),
 
@@ -95536,7 +95609,7 @@ module.exports = "<div id=\"container\"  class=\"view-container\" #container>\n 
 /***/ ((module) => {
 
 "use strict";
-module.exports = /*#__PURE__*/JSON.parse('{"name":"aquasolvusscada","version":"1.3.7-3711","keywords":[],"author":"Bogdan Vaduva <11473648+bogdanvaduva@users.noreply.github.com>","description":"Web-based Process Visualization (SCADA/HMI/Dashboard) software","repository":{"type":"git","url":"https://github.com/bogdanvaduva/AquaSolvusSCADA.git"},"scripts":{"ng":"ng","start":"ng serve","start:lan":"ng serve --host 0.0.0.0 --disable-host-check","demo":"ng serve -c demo","client":"ng serve -c client","prebuild":"node scripts/stamp-version.js","build":"ng build","lint":"ng lint","test:scripts":"node --test test/home-scheduled-scripts.test.cjs","test:internal-tags":"node --test test/internal-tag-init.test.cjs","test:input-confirm":"node --test test/input-confirm.test.cjs","test:chart-states":"node --test test/chart-states.test.cjs","test:connection-overlay":"node --test test/connection-overlay.test.cjs","test:tag-paste":"node --test test/pasted-tag-selection.test.cjs","test:svg-colors":"node --test test/svg-widget-colors.test.cjs","test:shape-actions":"node --test test/shape-concurrent-actions.test.cjs","test:treetable-ordering":"node --test test/treetable-ordering.test.cjs","test:script-authorization":"node --test test/script-authorization.test.cjs","test:dialog-page-navigation":"node --test test/dialog-page-navigation.test.cjs","test:device-import":"node --test test/device-import-duplicates.test.cjs","test:graph-change-detection":"node --test test/graph-change-detection.test.cjs","test:widget-bindings":"node --test test/widget-shared-tag-bindings.test.cjs","test:script-console":"node --test test/script-test-console.test.cjs","test:project-access":"node --test test/project-access.test.cjs","test:runtime-project":"node --test test/runtime-project.test.cjs","test:project-revisions":"node --test test/project-revisions.test.cjs","test:editor-presence":"node --test test/editor-presence.test.cjs"},"dependencies":{"@angular/animations":"18.2.14","@angular/cdk":"18.2.14","@angular/common":"18.2.14","@angular/compiler":"18.2.14","@angular/core":"18.2.14","@angular/forms":"18.2.14","@angular/material":"18.2.14","@angular/material-moment-adapter":"18.2.14","@angular/platform-browser":"18.2.14","@angular/platform-browser-dynamic":"18.2.14","@angular/router":"18.2.14","@ctrl/ngx-codemirror":"^5.1.1","@ngx-translate/core":"^14.0.0","@ngx-translate/http-loader":"^7.0.0","acorn":"^8.15.0","angular-gridster2":"^18.0.1","angular2-draggable":"^16.0.0","bcryptjs":"^2.4.3","body-parser":"^1.20.3","chart.js":"^3.9.1","chartjs-plugin-datalabels":"^2.1.0","codemirror":"^5.65.12","fecha":"^4.2.3","file-saver":"2.0.5","html5-qrcode":"^2.3.8","leaflet":"^1.9.4","material-icons":"^1.13.2","moment":"^2.29.4","ng2-charts":"^4.1.1","ngx-color-picker":"^13.0.0","ngx-toastr":"^16.2.0","panzoom":"^9.4.3","pdfmake":"^0.2.7","qrcode":"^1.5.4","rxjs":"^7.8.0","socket.io-client":"4.8.1","tslib":"^2.5.0","uplot":"1.6.32","xgplayer":"3.0.13","xgplayer-flv.js":"3.0.13","xgplayer-hls.js":"3.0.13","zone.js":"~0.14.10"},"devDependencies":{"@angular-devkit/build-angular":"18.2.21","@angular-eslint/builder":"18.4.3","@angular-eslint/eslint-plugin":"18.4.3","@angular-eslint/eslint-plugin-template":"18.4.3","@angular-eslint/schematics":"18.4.3","@angular-eslint/template-parser":"18.4.3","@angular/cli":"18.2.21","@angular/compiler-cli":"18.2.14","@angular/language-service":"18.2.14","@types/codemirror":"^5.60.7","@types/leaflet":"^1.9.16","@types/node":"^18.0.0","@types/qrcode":"^1.5.6","@typescript-eslint/eslint-plugin":"^7.11.0","@typescript-eslint/parser":"^7.11.0","@typescript-eslint/types":"^7.11.0","@typescript-eslint/utils":"^7.11.0","eslint":"^8.57.1","eslint-plugin-import":"2.26.0","eslint-plugin-jsdoc":"39.5.0","eslint-plugin-prefer-arrow":"1.2.3","eslint-plugin-unused-imports":"^3.2.0","playwright":"1.56.1","sass":"^1.36.0","ts-node":"~10.9.1","typescript":"~5.4.5"}}');
+module.exports = /*#__PURE__*/JSON.parse('{"name":"aquasolvusscada","version":"1.3.7-3715","keywords":[],"author":"Bogdan Vaduva <11473648+bogdanvaduva@users.noreply.github.com>","description":"Web-based Process Visualization (SCADA/HMI/Dashboard) software","repository":{"type":"git","url":"https://github.com/bogdanvaduva/AquaSolvusSCADA.git"},"scripts":{"ng":"ng","start":"ng serve","start:lan":"ng serve --host 0.0.0.0 --disable-host-check","demo":"ng serve -c demo","client":"ng serve -c client","prebuild":"node scripts/stamp-version.js","build":"ng build","lint":"ng lint","test":"node --test test/*.test.cjs","test:scripts":"node --test test/home-scheduled-scripts.test.cjs","test:internal-tags":"node --test test/internal-tag-init.test.cjs","test:input-confirm":"node --test test/input-confirm.test.cjs","test:chart-states":"node --test test/chart-states.test.cjs","test:connection-overlay":"node --test test/connection-overlay.test.cjs","test:tag-paste":"node --test test/pasted-tag-selection.test.cjs","test:svg-colors":"node --test test/svg-widget-colors.test.cjs","test:shape-actions":"node --test test/shape-concurrent-actions.test.cjs","test:treetable-ordering":"node --test test/treetable-ordering.test.cjs","test:script-authorization":"node --test test/script-authorization.test.cjs","test:dialog-page-navigation":"node --test test/dialog-page-navigation.test.cjs","test:device-import":"node --test test/device-import-duplicates.test.cjs","test:graph-change-detection":"node --test test/graph-change-detection.test.cjs","test:widget-bindings":"node --test test/widget-shared-tag-bindings.test.cjs","test:script-console":"node --test test/script-test-console.test.cjs","test:project-access":"node --test test/project-access.test.cjs","test:runtime-project":"node --test test/runtime-project.test.cjs","test:project-revisions":"node --test test/project-revisions.test.cjs","test:editor-presence":"node --test test/editor-presence.test.cjs"},"dependencies":{"@angular/animations":"18.2.14","@angular/cdk":"18.2.14","@angular/common":"18.2.14","@angular/compiler":"18.2.14","@angular/core":"18.2.14","@angular/forms":"18.2.14","@angular/material":"18.2.14","@angular/material-moment-adapter":"18.2.14","@angular/platform-browser":"18.2.14","@angular/platform-browser-dynamic":"18.2.14","@angular/router":"18.2.14","@ctrl/ngx-codemirror":"^5.1.1","@ngx-translate/core":"^14.0.0","@ngx-translate/http-loader":"^7.0.0","acorn":"^8.15.0","angular-gridster2":"^18.0.1","angular2-draggable":"^16.0.0","bcryptjs":"^2.4.3","body-parser":"^1.20.3","chart.js":"^3.9.1","chartjs-plugin-datalabels":"^2.1.0","codemirror":"^5.65.12","fecha":"^4.2.3","file-saver":"2.0.5","html5-qrcode":"^2.3.8","leaflet":"^1.9.4","material-icons":"^1.13.2","moment":"^2.29.4","ng2-charts":"^4.1.1","ngx-color-picker":"^13.0.0","ngx-toastr":"^16.2.0","panzoom":"^9.4.3","pdfmake":"^0.2.7","qrcode":"^1.5.4","rxjs":"^7.8.0","socket.io-client":"4.8.1","tslib":"^2.5.0","uplot":"1.6.32","xgplayer":"3.0.13","xgplayer-flv.js":"3.0.13","xgplayer-hls.js":"3.0.13","zone.js":"~0.14.10"},"devDependencies":{"@angular-devkit/build-angular":"18.2.21","@angular-eslint/builder":"18.4.3","@angular-eslint/eslint-plugin":"18.4.3","@angular-eslint/eslint-plugin-template":"18.4.3","@angular-eslint/schematics":"18.4.3","@angular-eslint/template-parser":"18.4.3","@angular/cli":"18.2.21","@angular/compiler-cli":"18.2.14","@angular/language-service":"18.2.14","@types/codemirror":"^5.60.7","@types/leaflet":"^1.9.16","@types/node":"^18.0.0","@types/qrcode":"^1.5.6","@typescript-eslint/eslint-plugin":"^7.11.0","@typescript-eslint/parser":"^7.11.0","@typescript-eslint/types":"^7.11.0","@typescript-eslint/utils":"^7.11.0","eslint":"^8.57.1","eslint-plugin-import":"2.26.0","eslint-plugin-jsdoc":"39.5.0","eslint-plugin-prefer-arrow":"1.2.3","eslint-plugin-unused-imports":"^3.2.0","playwright":"1.56.1","sass":"^1.36.0","ts-node":"~10.9.1","typescript":"~5.4.5"}}');
 
 /***/ })
 

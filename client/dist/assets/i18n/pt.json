@@ -166,6 +166,7 @@
     "dlg.userproperty-roles": "Funções de autorização",
     "dlg.useraccess-groups": "Autorização (void = Todas as permissões)",
     "dlg.userproperty-language": "Idioma",
+    "dlg.userproperty-password-hint": "Uma nova senha encerra todas as sessões deste usuário.",
     "dlg.userproperty-start": "Iniciar visualização",
     "dlg.gauge-permission-title": "Autorização",
     "dlg.gauge-permission-label": "(void = Todas as permissões)",

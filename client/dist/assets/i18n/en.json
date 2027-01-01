@@ -166,6 +166,7 @@
     "dlg.userproperty-roles": "Authorization Roles",
     "dlg.useraccess-groups": "Authorization (void = full for everyone)",
     "dlg.userproperty-language": "Language",
+    "dlg.userproperty-password-hint": "A new password signs this user out everywhere.",
     "dlg.userproperty-start": "Start View",
     "dlg.gauge-permission-title": "Authorization",
     "dlg.gauge-permission-label": "(void = full for everyone)",
