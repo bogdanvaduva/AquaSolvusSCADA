@@ -10,7 +10,9 @@ describe('Security - Socket.IO admin response scoping', () => {
     before(async () => {
         const chai = await import('chai');
         expect = chai.expect;
-        source = fs.readFileSync(path.join(__dirname, '..', '..', 'runtime', 'index.js'), 'utf8');
+        const folder = path.join(__dirname, '..', '..', 'runtime', 'sockets');
+        source = fs.readdirSync(folder).filter(name => name.endsWith('-handlers.js'))
+            .map(name => fs.readFileSync(path.join(folder, name), 'utf8')).join('\n');
     });
 
     function getHandlerSource(eventName) {

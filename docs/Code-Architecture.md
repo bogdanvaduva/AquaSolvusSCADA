@@ -66,8 +66,7 @@ compiled by `tsc` to `server/dist`.
 `runtime/index.js` is the hub of the server. It holds the singletons and is passed to almost every module as
 `runtime`:
 
-* **`init`** creates the managers, connects socket.io (authentication by JWT in the handshake, room of the project,
-  the socket event handlers) and listens to the runtime events.
+* **`init`** creates the managers, connects socket.io (`runtime/sockets`) and listens to the runtime events.
 * **`start`** opens the project store and the project, then starts the processing (or waits, on a standby server or
   a scaled-mode front).
 * **`startProcessing` / `stopProcessing`** start and stop what processes the project: devices, alarms, notificator,
@@ -75,8 +74,22 @@ compiled by `tsc` to `server/dist`.
   (`onHaRoleChange`); in scaled mode the workers do (`_startScaled`).
 * **`update(cmd, data)`** applies a project change (a view, a device, an alarm, ...) to the running managers.
 * **`restart`** reloads everything after a project switch or a storage switch.
-* **Security**: `_syncSecurity`, `signOutUsers` and the users-store key keep the sessions valid only for the users
-  store in use.
+
+The rest of the runtime is in modules that `runtime/index.js` creates with the **runtime context** `ctx`, an object with
+the current settings, logger and managers. Most of it is set by `init` and can change later, so a module reads
+`ctx.settings`, `ctx.alarmsMgr`, ... when it needs them and never keeps a copy.
+
+| Module | Role |
+|---|---|
+| `sockets/index.js` | `onConnection`: the user of a new socket, its request handlers, the attach to the project room. |
+| `sockets/users.js` | The user and the permission of a socket: authentication by JWT in the handshake, changes of the user, end of its session. |
+| `sockets/scope.js` | The project a socket works on (`requireScope`, `requireOpenProject`): the open project or a project runtime. |
+| `sockets/sender.js` | What the server sends: device values (filtered by the tag read permission) and status, alarms status, script console and commands. |
+| `sockets/device-handlers.js`, `daq-handlers.js`, `general-handlers.js` | The handlers of the socket requests: devices; history; presence, alarms, host interfaces, recipes. |
+| `plugins/store-sync.js` | Installs the plugins recorded in the project store that this server is missing. |
+| `users/store-sync.js` | The users store in use and its security settings: keeps the sessions valid only for that store, `signOutUsers`. |
+| `project/store-changes.js` | Collects and applies the project changes made by the other servers of a PostgreSQL store. |
+| `permissions.js` | `checkPermission`, `checkPermissionEnabled`: the permission of a user on a project item. |
 
 The managers talk to each other through the event bus `runtime/events.js`. The drivers emit
 `device-value:changed` and `device-status:changed`; the runtime forwards them to DAQ, the alarms, the scripts and
@@ -97,7 +110,8 @@ client's `HmiService`):
 | Project, users | `project-changed`, `project-access`, `editor-presence`, `users-store-changed`, `session-ended` |
 | Other | `host-interfaces`, `heartbeat` |
 
-A socket handler first waits for `requireProject(socket, event)`. Live data goes only through `runtime.live`
+A socket handler (`runtime/sockets/*-handlers.js`) first waits for `requireScope(socket, event)`, or
+`requireOpenProject(socket, event)` when it is only for the open project. Live data goes only through `runtime.live`
 (`emitToRunning`, `forEachSocketInRunning`, `forEachSocketOfUser`, `emitToAll`) or `runtime.emitDeviceValues`, never `io.emit`
 (a test enforces it).
 

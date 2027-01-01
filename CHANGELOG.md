@@ -30,6 +30,11 @@ ones. Run `npm ci` in `server` after updating. What `npm audit` still lists need
 and `node-schedule` on the server, Angular on the client. `sqlite3` stays at 5.1.7: the ready-made Linux binary of
 version 6 needs glibc 2.38, newer than Debian 12 and the Docker image (2.36), where the server would not start.
 
+**The server's runtime is split into smaller modules.** `server/runtime/index.js` went from 1,919 to about 670 lines: the
+socket requests and what is sent to the clients are in `runtime/sockets`, the plugin, users-store and project changes and
+the permission checks in modules of their own. Nothing changes in use. See
+[Code architecture](docs/Code-Architecture.md#the-runtime-runtimeindexjs).
+
 **The server tests on GitHub run several files at a time**, with the test databases in memory (`npm run test:parallel` in
 `server`), and now include the scaled-mode tests on a real Redis.
 

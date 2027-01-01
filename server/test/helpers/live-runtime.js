@@ -127,6 +127,12 @@ async function createLiveRuntime(options = {}) {
             getSection: async () => [],
             TableType: { DEVICESSECURITY: 'devicesSecurity' }
         },
+        // parts of the runtime: the real ones, they use these stubs through the runtime context
+        './sockets': require('../../runtime/sockets'),
+        './permissions': require('../../runtime/permissions'),
+        './plugins/store-sync': require('../../runtime/plugins/store-sync'),
+        './users/store-sync': require('../../runtime/users/store-sync'),
+        './project/store-changes': require('../../runtime/project/store-changes'),
         './project/external-change': { applyExternalChange: async () => ({ devices: { updated: [], removed: [] }, reset: [] }) },
         './gateway/hub': { create: () => ({ init() {}, notifyChanged() {}, close() {}, closeAll: record('gateway.closeAll') }) },
         './storage/daqstorage': { init, getNodeValues: record('daqstorage.getNodeValues', () => Promise.resolve([])), create: daqInstance },

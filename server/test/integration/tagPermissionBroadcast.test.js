@@ -84,6 +84,12 @@ function registerRuntime(io, log, settings) {
         './ha': require('../../runtime/ha'),
         './scale': require('../../runtime/scale'),
         './ha/pg-lease': require('../../runtime/ha/pg-lease'),
+        // parts of the runtime: the real ones, they use these stubs through the runtime context
+        './sockets': require('../../runtime/sockets'),
+        './permissions': require('../../runtime/permissions'),
+        './plugins/store-sync': require('../../runtime/plugins/store-sync'),
+        './users/store-sync': require('../../runtime/users/store-sync'),
+        './project/store-changes': require('../../runtime/project/store-changes'),
         './project/external-change': { applyExternalChange: async () => ({ devices: { updated: [], removed: [] }, reset: [] }) },
         './gateway/hub': { create: () => ({ init() {}, notifyChanged() {}, close() {} }) }
     };
