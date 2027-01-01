@@ -168,6 +168,7 @@ query after the time limit (SQLite `interrupt`, PostgreSQL `statement_timeout`) 
 
 * `runtime/users`: users and roles, in the users store (SQLite `_appdata/users.fuxap.db`, or the tables of the
   PostgreSQL project store). `security-store.js` keeps the security settings with the users on PostgreSQL.
+  `syncUsers` reads the changes of the other servers every 2 s (spec 032).
 * `api/jwt-helper.js`: signs and checks the tokens (claims `us` = users store key, `ses` = session mark of
   the user: `users.session`, new with every password, spec 031). `decodeCurrent` also asks the store. Check tokens only with
   `authJwt.decode` / `verifyToken`.

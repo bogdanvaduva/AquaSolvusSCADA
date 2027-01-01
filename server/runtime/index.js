@@ -310,9 +310,9 @@ function init(_io, _api, _settings, _log, eventsMain) {
     }
     users.init(settings, logger).then(async result => {
         logger.info('runtime init users successful!', true);
-        // the passwords set by the other servers of a PostgreSQL users store
-        if (typeof users.startSessionSync === 'function') {
-            users.startSessionSync();
+        // the user changes of the other servers of a PostgreSQL users store
+        if (typeof users.startUsersSync === 'function') {
+            users.startUsersSync();
         }
         usersStoreKey = _usersStoreKey();
         _setTokensUsersStore(usersStoreKey);

@@ -3,12 +3,12 @@
 ## 1. Users store and cache
 
 * `usrstorage.setUser` writes a new mark with a password and for a new user, and resolves `{ session }` (undefined when
-  the mark was kept). `setDefault` and `createOidcUser` write one. `getSessions()` resolves `[{ username, session }]`,
+  the mark was kept). `setDefault` and `createOidcUser` write one. `getSessions()` (since spec 032 `getUsersState()`) resolves `[{ username, session }]`,
   or null unless PostgreSQL is bound.
 * `users` cache entries are `{ info, groups, session }`. When the mark of a cached user changes, or the user is removed,
   the callbacks of `onSessionEnd(fn)` are called **before** those of `onUserChange`.
 * `loadUser(name)` reads the row and updates the cache through the same path (a user gone from the store leaves it).
-* `syncSessions()` compares the cache with `getSessions()`; `startSessionSync()` runs it every 2 s. A failure is logged
+* `syncSessions()` (since spec 032 `syncUsers()`) compares the cache with `getSessions()`; `startSessionSync()` runs it every 2 s. A failure is logged
   once, until it works again.
 
 ## 2. Tokens (`api/jwt-helper.js`)

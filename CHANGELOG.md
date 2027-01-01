@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+**New groups and roles apply on every server.** With several servers on one PostgreSQL store, new groups or roles of a
+user, and deleted roles, now apply on all of them within a few seconds, also on open pages; before, the other servers
+kept the old rights until a restart. An open Node-RED editor connection is closed when its user is no longer
+administrator. Update all the servers of the store.
+
 **A new password ends the user's sessions.** Setting a password for a user signs that user out everywhere: open pages,
 renewed tokens, refresh cookies and Node-RED, on every server of a PostgreSQL store within a few seconds. Before, a
 browser that was signed in stayed signed in. Removing a user does the same. An administrator who changes their own

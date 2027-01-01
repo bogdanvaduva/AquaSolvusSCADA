@@ -98,7 +98,7 @@ over the one of server A (the old one is only kept as a backup schema). Choose o
 
 Sign in to server B with an account of server A: the users, the roles and the security settings (including the
 token secret) now come from PostgreSQL, so a token signed by one server is accepted by the other. A new password, or removing a user, ends the user's sessions on
-both servers within a few seconds.
+both servers within a few seconds, and new groups or roles apply on both.
 
 ### 4. Copy what is not in the project store
 

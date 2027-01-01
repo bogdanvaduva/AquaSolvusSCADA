@@ -11,39 +11,17 @@ const os = require('node:os');
 const path = require('node:path');
 const jwt = require('jsonwebtoken');
 const { Pool } = require('pg');
+const { startUsersServer } = require('../helpers/users-server');
 
 const PG_URL = process.env.FUXA_TEST_PG;
 const SECRET = 'sessions-postgres';
-const logger = { info() {}, warn() {}, error() {} };
 
 (PG_URL ? describe : describe.skip)('A new password ends the sessions on every server of the store (031)', () => {
     const schema = `sessions_${process.pid}`;
     let dir, pool, servers;
 
-    /** the modules of another server: loaded again, with their own cache and store connection */
-    function loadServer() {
-        const files = ['../../runtime/users', '../../runtime/users/usrstorage', '../../api/jwt-helper'].map(f => require.resolve(f));
-        const saved = files.map(f => require.cache[f]);
-        files.forEach(f => delete require.cache[f]);
-        const [users, storage, authJwt] = files.map(f => require(f));
-        files.forEach((f, i) => { saved[i] ? require.cache[f] = saved[i] : delete require.cache[f]; });
-        return { users, storage, authJwt, ended: [], warnings: [] };
-    }
-
     async function start() {
-        const url = new URL(PG_URL);
-        const postgres = {
-            host: url.hostname, port: Number(url.port) || 5432, database: url.pathname.slice(1),
-            user: decodeURIComponent(url.username), password: decodeURIComponent(url.password), schema
-        };
-        const server = loadServer();
-        const log = Object.assign({}, logger, { warn: m => server.warnings.push(m) });
-        server.settings = { workDir: dir, secureEnabled: true, storage: { type: 'postgres', postgres } };
-        await server.users.init(server.settings, log);
-        server.authJwt.init(true, SECRET, 60);
-        server.authJwt.setSessionSource({ get: server.users.getUserCache, load: server.users.loadUser });
-        server.users.onSessionEnd(name => server.ended.push(name));
-        server.token = (name) => jwt.sign(server.authJwt.withSession({ id: name }, server.users.getUserCache(name).session), SECRET);
+        const server = await startUsersServer({ url: PG_URL, schema, dir, secret: SECRET });
         servers.push(server);
         return server;
     }
@@ -57,7 +35,7 @@ const logger = { info() {}, warn() {}, error() {} };
     });
 
     afterEach(async () => {
-        servers.forEach(server => { server.users.stopSessionSync(); server.storage.close(); });
+        servers.forEach(server => { server.close(); });
         await pool.query(`DROP SCHEMA IF EXISTS ${schema} CASCADE`);
         await pool.end();
         fs.rmSync(dir, { recursive: true, force: true });
@@ -67,7 +45,7 @@ const logger = { info() {}, warn() {}, error() {} };
         const one = await start();
         await one.users.setUsers(bob('one'));
         const two = await start();
-        two.users.startSessionSync();
+        two.users.startUsersSync();
         const old = two.token('bob');
         assert.equal(two.authJwt.decode(old).id, 'bob');
         const at = Date.now();
@@ -101,13 +79,13 @@ const logger = { info() {}, warn() {}, error() {} };
         const two = await start();
         const old = one.token('bob');
         await one.users.removeUsers('bob');
-        assert.equal(await two.users.syncSessions(), 1);
+        assert.equal(await two.users.syncUsers(), 1);
         assert.deepEqual(two.ended, ['bob']);
         assert.equal(two.users.getUserCache('bob'), undefined);
         await one.users.setUsers(bob('one'));
         const three = await start();        // off until now
         assert.throws(() => three.authJwt.decode(old), { code: 'session-ended' });
-        assert.equal(await three.users.syncSessions(), 0);
+        assert.equal(await three.users.syncUsers(), 0);
     });
 
     it('a user saved without password on a server that does not know it keeps its sessions', async () => {
@@ -117,7 +95,9 @@ const logger = { info() {}, warn() {}, error() {} };
         const token = one.token('bob');
         await two.users.setUsers(bob('', 4));
         assert.equal(two.authJwt.decode(token).id, 'bob');
-        assert.equal(await one.users.syncSessions(), 0);
+        assert.equal(await one.users.syncUsers(), 1);       // the new groups (spec 032)
+        assert.deepEqual(one.ended, []);
+        assert.equal(one.authJwt.decode(token).id, 'bob');
     });
 
     it('FR-10: the table of an older version gets the column and its tokens stay valid', async () => {
@@ -136,12 +116,12 @@ const logger = { info() {}, warn() {}, error() {} };
         const one = await start();
         await one.users.setUsers(bob('one'));
         await pool.query(`ALTER TABLE ${schema}.users RENAME TO hidden`);
-        await one.users.syncSessions();
-        await one.users.syncSessions();
-        assert.equal(one.warnings.filter(m => /password changes/.test(m)).length, 1);
+        await one.users.syncUsers();
+        await one.users.syncUsers();
+        assert.equal(one.warnings.filter(m => /user changes/.test(m)).length, 1);
         assert.equal(one.authJwt.decode(one.token('bob')).id, 'bob');
         await pool.query(`ALTER TABLE ${schema}.hidden RENAME TO users`);
-        assert.equal(await one.users.syncSessions(), 0);
+        assert.equal(await one.users.syncUsers(), 0);
         assert.deepEqual(one.ended, []);
     });
 });

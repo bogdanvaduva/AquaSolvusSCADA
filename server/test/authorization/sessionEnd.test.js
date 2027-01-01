@@ -332,7 +332,12 @@ describe('A new password ends the sessions of the user (031)', () => {
         assert.equal(await connect(old), 401);
         const next = await connect(tokenOf('root'));
         assert.notEqual(next, 401);
-        next.destroy();
+        // no longer administrator: closed too (spec 032)
+        const demoted = new Promise(resolve => next.on('close', resolve));
+        next.resume();
+        await users.setUsers({ username: 'root', fullname: 'R', password: '', groups: 2, info: '{}' });
+        await demoted;
+        assert.equal(admin.destroyed, false);
         admin.destroy();
         sockets.forEach(socket => socket.destroy());
     });

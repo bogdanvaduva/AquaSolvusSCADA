@@ -12,10 +12,10 @@ var settings;                   // Application settings
 var logger;                     // Application logger
 var usersMap;                   // User map for permission
 var sessionListeners = [];      // Callbacks called with the username when its sessions ended (new password or removed)
-var sessionTimer = null;        // reads the session marks of a shared PostgreSQL users store
-var sessionSyncing = false;
-var sessionSyncFailed = false;  // logged once
-const SESSION_SYNC_MS = 2000;
+var usersSyncTimer = null;        // reads the user changes of the other servers of a PostgreSQL users store
+var usersSyncing = false;
+var usersSyncFailed = false;  // logged once
+const USERS_SYNC_MS = 2000;
 var changeListeners = [];       // Callbacks called with the username when its permission changed or it was removed
 
 /**
@@ -289,51 +289,58 @@ function onSessionEnd(callback) {
 }
 
 /**
- * Apply the passwords set and the users removed by the other servers of a PostgreSQL users store: the cached users
- * whose session mark is another one, or that are gone, are read again. Resolve the number of users read
+ * Apply the user changes of the other servers of a PostgreSQL users store: the cached users with another session mark
+ * (new password), other groups or roles, or that are gone, are read again. Resolve the number of users read
+ * (docs/specs/031-sessions-end-on-password-change, 032-user-changes-on-every-server)
  */
-async function syncSessions() {
-    if (sessionSyncing || !usersMap) {
+async function syncUsers() {
+    if (usersSyncing || !usersMap) {
         return 0;
     }
-    sessionSyncing = true;
+    usersSyncing = true;
     let count = 0;
     try {
-        const rows = await usrstorage.getSessions();
+        const rows = await usrstorage.getUsersState();
         if (rows) {
-            const stored = new Map(rows.map(row => [row.username, row.session || null]));
+            const stored = new Map(rows.map(row => [row.username, row]));
             for (const [username, user] of Array.from(usersMap)) {
-                if (!stored.has(username) || stored.get(username) !== (user.session || null)) {
-                    await loadUser(username);
+                const row = stored.get(username);
+                const rights = _permissionOf(user);
+                if (!row || (row.session || null) !== (user.session || null) ||
+                    _permissionOf({ groups: row.groups, info: _parseInfo(row.info) }) !== rights) {
+                    const current = await loadUser(username);
                     count++;
+                    if (current && _permissionOf(current) !== rights) {
+                        logger.info(`users: rights of user '${username}' updated, changed by another server`, true);
+                    }
                 }
             }
         }
-        sessionSyncFailed = false;
+        usersSyncFailed = false;
     } catch (err) {
-        if (!sessionSyncFailed) {
-            logger.warn(`users: the password changes of the other servers can't be read, retry every ${SESSION_SYNC_MS / 1000}s: ${err && err.message || err}`);
+        if (!usersSyncFailed) {
+            logger.warn(`users: the user changes of the other servers can't be read, retry every ${USERS_SYNC_MS / 1000}s: ${err && err.message || err}`);
         }
-        sessionSyncFailed = true;
+        usersSyncFailed = true;
     } finally {
-        sessionSyncing = false;
+        usersSyncing = false;
     }
     return count;
 }
 
 /**
- * Run syncSessions periodically (it does nothing with the SQLite users store)
+ * Run syncUsers periodically (it does nothing with the SQLite users store)
  */
-function startSessionSync() {
-    if (!sessionTimer) {
-        sessionTimer = setInterval(syncSessions, SESSION_SYNC_MS);
-        sessionTimer.unref();
+function startUsersSync() {
+    if (!usersSyncTimer) {
+        usersSyncTimer = setInterval(syncUsers, USERS_SYNC_MS);
+        usersSyncTimer.unref();
     }
 }
 
-function stopSessionSync() {
-    clearInterval(sessionTimer);
-    sessionTimer = null;
+function stopUsersSync() {
+    clearInterval(usersSyncTimer);
+    usersSyncTimer = null;
 }
 
 /**
@@ -346,13 +353,19 @@ function onUserChange(callback) {
 }
 
 /**
+ * Rights of a user (groups and roles) as text, to compare them
+ */
+function _permissionOf(user) {
+    return user ? JSON.stringify([user.groups, (user.info && user.info.roles) || []]) : null;
+}
+
+/**
  * Set (or remove with null) a user of the cache and tell the listeners when its sessions ended and when its
  * permission changed. A user without session keeps the mark of the cache
  */
 function _setUserCache(username, user) {
-    const permissionOf = (usr) => (usr ? JSON.stringify([usr.groups, (usr.info && usr.info.roles) || []]) : null);
     const cached = usersMap.get(username);
-    const before = permissionOf(cached);
+    const before = _permissionOf(cached);
     if (user && user.session === undefined) {
         user.session = (cached && cached.session) || null;
     }
@@ -364,7 +377,7 @@ function _setUserCache(username, user) {
     if (cached && (!user || (cached.session || null) !== (user.session || null))) {
         _callListeners(sessionListeners, username);
     }
-    if (before !== permissionOf(user)) {
+    if (before !== _permissionOf(user)) {
         _callListeners(changeListeners, username);
     }
 }
@@ -462,9 +475,9 @@ module.exports = {
     loadUser: loadUser,
     onUserChange: onUserChange,
     onSessionEnd: onSessionEnd,
-    syncSessions: syncSessions,
-    startSessionSync: startSessionSync,
-    stopSessionSync: stopSessionSync,
+    syncUsers: syncUsers,
+    startUsersSync: startUsersSync,
+    stopUsersSync: stopUsersSync,
     getUserByOidcSub: getUserByOidcSub,
     getOidcSub: getOidcSub,
     linkOidcSub: linkOidcSub,

@@ -312,16 +312,23 @@ function getNodeRedWebSocketToken(request) {
 
 function installNodeRedWebSocketAuth(server, { settings, runtime, authJwt }) {
     const open = new Map();     // socket => token
-    // a new password or a removed user: close the connections of the ended sessions (docs/specs/031-sessions-end-on-password-change)
-    runtime?.users?.onSessionEnd?.(() => {
+    // a new password, a removed user or no longer administrator: close the connections that would not be accepted now
+    // (docs/specs/031-sessions-end-on-password-change, 032-user-changes-on-every-server)
+    const closeRefused = () => {
         for (const [socket, token] of Array.from(open)) {
+            let accepted = false;
             try {
-                authJwt.decode(token, { ignoreExpiration: true });
+                accepted = isCurrentAdmin(authJwt.decode(token, { ignoreExpiration: true }), { settings, runtime, authJwt });
             } catch {
+                // the session has ended
+            }
+            if (!accepted) {
                 socket.destroy();
             }
         }
-    });
+    };
+    runtime?.users?.onSessionEnd?.(closeRefused);
+    runtime?.users?.onUserChange?.(closeRefused);
     // Express middleware does not run for HTTP upgrade requests. Run this before
     // Node-RED's upgrade listeners so unauthorized sockets cannot reach /comms.
     server.prependListener('upgrade', (request, socket) => {

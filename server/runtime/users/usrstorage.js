@@ -402,14 +402,14 @@ function getUsers(user) {
 }
 
 /**
- * Session marks of the users [{ username, session }], null unless the PostgreSQL users store is in use:
+ * Session marks and rights of the users [{ username, groups, info, session }], null unless the PostgreSQL users store is in use:
  * never binds the store (called by a timer, also while the storage is switched)
  */
-async function getSessions() {
+async function getUsersState() {
     if (backendType !== 'postgres' || !pgUsersReady || _backendType() !== 'postgres') {
         return null;
     }
-    return (await _getPgPool().query('SELECT username, session FROM users')).rows;
+    return (await _getPgPool().query('SELECT username, groups, info, session FROM users')).rows;
 }
 
 /**
@@ -587,7 +587,7 @@ module.exports = {
     getSecurity: getSecurity,
     setSecurity: setSecurity,
     getUsers: getUsers,
-    getSessions: getSessions,
+    getUsersState: getUsersState,
     setUser: setUser,
     removeUser: removeUser,
     getRoles: getRoles,
