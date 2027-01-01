@@ -57,12 +57,12 @@
   },
   "overrides": {
     "body-parser": "$body-parser",
-    "brace-expansion": "2.0.3",
+    "brace-expansion": "^2.1.8",
     "express": "$express",
-    "ip-address": "10.1.1",
+    "ip-address": "^10.7.8",
     "picomatch": "4.0.4",
-    "qs": "6.15.2",
-    "tar": "^7.5.15"
+    "qs": "^6.17.2",
+    "tar": "^7.5.24"
   },
   "devDependencies": {
     "@mapbox/node-pre-gyp": "^1.0.0",

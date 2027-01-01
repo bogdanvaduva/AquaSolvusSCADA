@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+**Packages with known vulnerabilities updated.** The server, the client and the desktop app use the patched compatible
+versions of their packages (among them axios, express, body-parser, ws, Socket.IO, qs, tar, ip-address, moment). The
+server's pinned versions of `qs`, `ip-address` and `brace-expansion` held back the fixes and now accept later compatible
+ones. Run `npm ci` in `server` after updating. What `npm audit` still lists needs a new major version: `sqlite3`,
+`nodemailer` and `node-schedule` on the server, Angular on the client.
+
 **A start view per user, documented.** Set **Start View** on a user in **Access → Users** so that user opens on
 their own view at `http://localhost:1881` instead of **Design → Layout → Start View**: `?viewName=` wins on a
 fresh page load, while the user's view wins after an interactive sign-in. The standalone single-view URL
