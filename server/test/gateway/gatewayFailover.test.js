@@ -101,7 +101,8 @@ describe('Gateway failover (004 TASK-003)', function () {
         b.state.active = true;
         a.hub.closeAll('standby');
         await waitFor(() => b.hub.isConnected('gw-ha'));
-        assert.strictEqual(a.hub.isConnected('gw-ha'), false);
+        // a sees the close on its own side of the socket, maybe after the gateway has reached b
+        await waitFor(() => !a.hub.isConnected('gw-ha'));
     });
 
     it('moves on when a server cannot be reached', async () => {
