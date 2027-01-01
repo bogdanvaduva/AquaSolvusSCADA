@@ -69973,6 +69973,83 @@ var ZXingHtml5QrcodeDecoder = function () {
 
 /***/ }),
 
+/***/ 84268:
+/*!*********************************************!*\
+  !*** ./node_modules/moment/locale/am-et.js ***!
+  \*********************************************/
+/***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
+
+//! moment.js locale configuration
+//! locale : Amharic (Ethiopia) [am-et]
+//! author : Tekle Ayele : https://github.com/tekleayele
+
+;
+(function (global, factory) {
+   true ? factory(__webpack_require__(/*! ../moment */ 39545)) : 0;
+})(this, function (moment) {
+  'use strict';
+
+  //! moment.js locale configuration
+  var amEt = moment.defineLocale('am-et', {
+    months: 'ጃንዩወሪ_ፌብሩወሪ_ማርች_ኤፕሪል_ሜይ_ጁን_ጁላይ_ኦገስት_ሴፕቴምበር_ኦክቶበር_ኖቬምበር_ዲሴምበር'.split('_'),
+    monthsShort: 'ጃን_ፌብ_ማር_ኤፕር_ሜይ_ጁን_ጁላይ_ኦገ_ሴፕ_ኦክቶ_ኖቬ_ዲሴ'.split('_'),
+    weekdays: 'እሑድ_ሰኞ_ማክሰኞ_እሮብ_ሀሙስ_ዓርብ_ቅዳሜ'.split('_'),
+    weekdaysShort: 'እሑ_ሰኞ_ማክ_እሮ_ሀሙ_ዓር_ቅዳ'.split('_'),
+    weekdaysMin: 'እሁ_ሰ_ማ_እ_ሀ_ዓ_ቅ'.split('_'),
+    meridiemParse: /ጥዋት|ከሰዓት/,
+    isPM: function (input) {
+      return input === 'ከሰዓት';
+    },
+    meridiem: function (hours) {
+      return hours < 12 ? 'ጥዋት' : 'ከሰዓት';
+    },
+    longDateFormat: {
+      LT: 'h:mm A',
+      LTS: 'h:mm:ss A',
+      L: 'DD/MM/YYYY',
+      LL: 'D MMMM YYYY',
+      LLL: 'D MMMM YYYY h:mm A',
+      LLLL: 'dddd, D MMMM YYYY h:mm A'
+    },
+    calendar: {
+      sameDay: '[ዛሬ በ] LT',
+      nextDay: '[ነገ በ] LT',
+      nextWeek: 'dddd [በ] LT',
+      lastDay: '[ትናንትና በ] LT',
+      lastWeek: '[ያለፈው ሳምንት] dddd [በ] LT',
+      sameElse: 'L'
+    },
+    relativeTime: {
+      future: '%s ውስጥ',
+      past: '%s በፊት',
+      s: 'ጥቂት ሰከንዶች',
+      ss: '%d ሰከንዶች',
+      m: 'አንድ ደቂቃ',
+      mm: '%d ደቂቃዎች',
+      h: 'አንድ ሰአት',
+      hh: '%d ሰአታት',
+      d: 'አንድ ቀን',
+      dd: '%d ቀናት',
+      M: 'አንድ ወር',
+      MM: '%d ወራት',
+      y: 'አንድ ዓመት',
+      yy: '%d ዓመታት'
+    },
+    dayOfMonthOrdinalParse: /\d{1,2}(ኛ)/,
+    ordinal: function (number) {
+      return number + 'ኛ';
+    },
+    week: {
+      dow: 0,
+      // Sunday is the first day of the week.
+      doy: 6 // The week that contains Jan 1st is the first week of the year.
+    }
+  });
+  return amEt;
+});
+
+/***/ }),
+
 /***/ 74508:
 /*!*********************************************!*\
   !*** ./node_modules/moment/locale/ar-dz.js ***!
@@ -71134,6 +71211,7 @@ var ZXingHtml5QrcodeDecoder = function () {
   'use strict';
 
   //! moment.js locale configuration
+  // Language contact person : Abdoufata Kane : https://github.com/abdoufata
   var bm = moment.defineLocale('bm', {
     months: 'Zanwuyekalo_Fewuruyekalo_Marisikalo_Awirilikalo_Mɛkalo_Zuwɛnkalo_Zuluyekalo_Utikalo_Sɛtanburukalo_ɔkutɔburukalo_Nowanburukalo_Desanburukalo'.split('_'),
     monthsShort: 'Zan_Few_Mar_Awi_Mɛ_Zuw_Zul_Uti_Sɛt_ɔku_Now_Des'.split('_'),
@@ -71893,7 +71971,7 @@ var ZXingHtml5QrcodeDecoder = function () {
   var ca = moment.defineLocale('ca', {
     months: {
       standalone: 'gener_febrer_març_abril_maig_juny_juliol_agost_setembre_octubre_novembre_desembre'.split('_'),
-      format: "de gener_de febrer_de març_d'abril_de maig_de juny_de juliol_d'agost_de setembre_d'octubre_de novembre_de desembre".split('_'),
+      format: 'de gener_de febrer_de març_d’abril_de maig_de juny_de juliol_d’agost_de setembre_d’octubre_de novembre_de desembre'.split('_'),
       isFormat: /D[oD]?(\s)+MMMM/
     },
     monthsShort: 'gen._febr._març_abr._maig_juny_jul._ag._set._oct._nov._des.'.split('_'),
@@ -72401,6 +72479,8 @@ var ZXingHtml5QrcodeDecoder = function () {
   'use strict';
 
   //! moment.js locale configuration
+  var monthsParse = [/^jän/i, /^feb/i, /^mär/i, /^apr/i, /^mai/i, /^jun/i, /^jul/i, /^aug/i, /^sep/i, /^okt/i, /^nov/i, /^dez/i],
+    monthsRegex = /^(Jänner|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember|Jän\.?|Feb\.?|Mär\.?|Apr\.?|Jun\.?|Jul\.?|Aug\.?|Sep\.?|Okt\.?|Nov\.?|Dez\.?)/i;
   function processRelativeTime(number, withoutSuffix, key, isFuture) {
     var format = {
       m: ['eine Minute', 'einer Minute'],
@@ -72418,7 +72498,13 @@ var ZXingHtml5QrcodeDecoder = function () {
   var deAt = moment.defineLocale('de-at', {
     months: 'Jänner_Februar_März_April_Mai_Juni_Juli_August_September_Oktober_November_Dezember'.split('_'),
     monthsShort: 'Jän._Feb._März_Apr._Mai_Juni_Juli_Aug._Sep._Okt._Nov._Dez.'.split('_'),
-    monthsParseExact: true,
+    monthsRegex: monthsRegex,
+    monthsShortRegex: monthsRegex,
+    monthsStrictRegex: /^(Jänner|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember)/i,
+    monthsShortStrictRegex: /^(Jän\.?|Feb\.?|März|Mär\.?|Apr\.?|Mai|Juni|Jun\.?|Juli|Jul\.?|Aug\.?|Sep\.?|Okt\.?|Nov\.?|Dez\.?)/i,
+    monthsParse: monthsParse,
+    longMonthsParse: monthsParse,
+    shortMonthsParse: monthsParse,
     weekdays: 'Sonntag_Montag_Dienstag_Mittwoch_Donnerstag_Freitag_Samstag'.split('_'),
     weekdaysShort: 'So._Mo._Di._Mi._Do._Fr._Sa.'.split('_'),
     weekdaysMin: 'So_Mo_Di_Mi_Do_Fr_Sa'.split('_'),
@@ -72487,6 +72573,8 @@ var ZXingHtml5QrcodeDecoder = function () {
   'use strict';
 
   //! moment.js locale configuration
+  var monthsParse = [/^jan/i, /^feb/i, /^mär/i, /^apr/i, /^mai/i, /^jun/i, /^jul/i, /^aug/i, /^sep/i, /^okt/i, /^nov/i, /^dez/i],
+    monthsRegex = /^(Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember|Jan\.?|Feb\.?|Mär\.?|Apr\.?|Jun\.?|Jul\.?|Aug\.?|Sep\.?|Okt\.?|Nov\.?|Dez\.?)/i;
   function processRelativeTime(number, withoutSuffix, key, isFuture) {
     var format = {
       m: ['eine Minute', 'einer Minute'],
@@ -72504,7 +72592,13 @@ var ZXingHtml5QrcodeDecoder = function () {
   var deCh = moment.defineLocale('de-ch', {
     months: 'Januar_Februar_März_April_Mai_Juni_Juli_August_September_Oktober_November_Dezember'.split('_'),
     monthsShort: 'Jan._Feb._März_Apr._Mai_Juni_Juli_Aug._Sep._Okt._Nov._Dez.'.split('_'),
-    monthsParseExact: true,
+    monthsRegex: monthsRegex,
+    monthsShortRegex: monthsRegex,
+    monthsStrictRegex: /^(Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember)/i,
+    monthsShortStrictRegex: /^(Jan\.?|Feb\.?|März|Mär\.?|Apr\.?|Mai|Juni|Jun\.?|Juli|Jul\.?|Aug\.?|Sep\.?|Okt\.?|Nov\.?|Dez\.?)/i,
+    monthsParse: monthsParse,
+    longMonthsParse: monthsParse,
+    shortMonthsParse: monthsParse,
     weekdays: 'Sonntag_Montag_Dienstag_Mittwoch_Donnerstag_Freitag_Samstag'.split('_'),
     weekdaysShort: 'So_Mo_Di_Mi_Do_Fr_Sa'.split('_'),
     weekdaysMin: 'So_Mo_Di_Mi_Do_Fr_Sa'.split('_'),
@@ -72575,6 +72669,8 @@ var ZXingHtml5QrcodeDecoder = function () {
   'use strict';
 
   //! moment.js locale configuration
+  var monthsParse = [/^jan/i, /^feb/i, /^mär/i, /^apr/i, /^mai/i, /^jun/i, /^jul/i, /^aug/i, /^sep/i, /^okt/i, /^nov/i, /^dez/i],
+    monthsRegex = /^(Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember|Jan\.?|Feb\.?|Mär\.?|Apr\.?|Jun\.?|Jul\.?|Aug\.?|Sep\.?|Okt\.?|Nov\.?|Dez\.?)/i;
   function processRelativeTime(number, withoutSuffix, key, isFuture) {
     var format = {
       m: ['eine Minute', 'einer Minute'],
@@ -72592,7 +72688,13 @@ var ZXingHtml5QrcodeDecoder = function () {
   var de = moment.defineLocale('de', {
     months: 'Januar_Februar_März_April_Mai_Juni_Juli_August_September_Oktober_November_Dezember'.split('_'),
     monthsShort: 'Jan._Feb._März_Apr._Mai_Juni_Juli_Aug._Sep._Okt._Nov._Dez.'.split('_'),
-    monthsParseExact: true,
+    monthsRegex: monthsRegex,
+    monthsShortRegex: monthsRegex,
+    monthsStrictRegex: /^(Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember)/i,
+    monthsShortStrictRegex: /^(Jan\.?|Feb\.?|März|Mär\.?|Apr\.?|Mai|Juni|Jun\.?|Juli|Jul\.?|Aug\.?|Sep\.?|Okt\.?|Nov\.?|Dez\.?)/i,
+    monthsParse: monthsParse,
+    longMonthsParse: monthsParse,
+    shortMonthsParse: monthsParse,
     weekdays: 'Sonntag_Montag_Dienstag_Mittwoch_Donnerstag_Freitag_Samstag'.split('_'),
     weekdaysShort: 'So._Mo._Di._Mi._Do._Fr._Sa.'.split('_'),
     weekdaysMin: 'So_Mo_Di_Mi_Do_Fr_Sa'.split('_'),
@@ -75844,7 +75946,7 @@ var ZXingHtml5QrcodeDecoder = function () {
       case 's':
         return isFuture || withoutSuffix ? 'néhány másodperc' : 'néhány másodperce';
       case 'ss':
-        return num + (isFuture || withoutSuffix) ? ' másodperc' : ' másodperce';
+        return num + (isFuture || withoutSuffix ? ' másodperc' : ' másodperce');
       case 'm':
         return 'egy' + (isFuture || withoutSuffix ? ' perc' : ' perce');
       case 'mm':
@@ -76059,9 +76161,18 @@ var ZXingHtml5QrcodeDecoder = function () {
   'use strict';
 
   //! moment.js locale configuration
+  var monthsParse = [],
+    longMonthsParse = [],
+    shortMonthsParse = [];
+  monthsParse[7] = /^agustus|^agu|^agt/i;
+  longMonthsParse[7] = /^agustus$/i;
+  shortMonthsParse[7] = /^agu$|^agt$/i;
   var id = moment.defineLocale('id', {
     months: 'Januari_Februari_Maret_April_Mei_Juni_Juli_Agustus_September_Oktober_November_Desember'.split('_'),
-    monthsShort: 'Jan_Feb_Mar_Apr_Mei_Jun_Jul_Agt_Sep_Okt_Nov_Des'.split('_'),
+    monthsShort: 'Jan_Feb_Mar_Apr_Mei_Jun_Jul_Agu_Sep_Okt_Nov_Des'.split('_'),
+    monthsParse: monthsParse,
+    longMonthsParse: longMonthsParse,
+    shortMonthsParse: shortMonthsParse,
     weekdays: 'Minggu_Senin_Selasa_Rabu_Kamis_Jumat_Sabtu'.split('_'),
     weekdaysShort: 'Min_Sen_Sel_Rab_Kam_Jum_Sab'.split('_'),
     weekdaysMin: 'Mg_Sn_Sl_Rb_Km_Jm_Sb'.split('_'),
@@ -76710,7 +76821,7 @@ var ZXingHtml5QrcodeDecoder = function () {
     longDateFormat: {
       LT: 'HH:mm',
       LTS: 'HH:mm:ss',
-      L: 'DD/MM/YYYY',
+      L: 'DD.MM.YYYY',
       LL: 'D MMMM YYYY',
       LLL: 'D MMMM YYYY HH:mm',
       LLLL: 'dddd, D MMMM YYYY HH:mm'
@@ -79276,7 +79387,7 @@ var ZXingHtml5QrcodeDecoder = function () {
     longDateFormat: {
       LT: 'HH:mm',
       LTS: 'HH:mm:ss',
-      L: 'DD/MM/YYYY',
+      L: 'D/MM/YYYY',
       LL: 'D MMMM YYYY',
       LLL: 'D MMMM YYYY HH:mm',
       LLLL: 'dddd D MMMM YYYY HH:mm'
@@ -79748,7 +79859,7 @@ var ZXingHtml5QrcodeDecoder = function () {
     months: function (momentToFormat, format) {
       if (!momentToFormat) {
         return monthsNominative;
-      } else if (/D MMMM/.test(format)) {
+      } else if (/D\.? MMMM/.test(format)) {
         return monthsSubjective[momentToFormat.month()];
       } else {
         return monthsNominative[momentToFormat.month()];
@@ -79832,6 +79943,164 @@ var ZXingHtml5QrcodeDecoder = function () {
 
 /***/ }),
 
+/***/ 93303:
+/*!******************************************!*\
+  !*** ./node_modules/moment/locale/ps.js ***!
+  \******************************************/
+/***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
+
+//! moment.js locale configuration
+//! locale : Pashto [ps]
+//! author : Hanif Hefaz : https://github.com/hanifhefaz
+
+;
+(function (global, factory) {
+   true ? factory(__webpack_require__(/*! ../moment */ 39545)) : 0;
+})(this, function (moment) {
+  'use strict';
+
+  //! moment.js locale configuration
+  var symbolMap = {
+      1: '۱',
+      2: '۲',
+      3: '۳',
+      4: '۴',
+      5: '۵',
+      6: '۶',
+      7: '۷',
+      8: '۸',
+      9: '۹',
+      0: '۰'
+    },
+    numberMap = {
+      '۱': '1',
+      '۲': '2',
+      '۳': '3',
+      '۴': '4',
+      '۵': '5',
+      '۶': '6',
+      '۷': '7',
+      '۸': '8',
+      '۹': '9',
+      '۰': '0'
+    },
+    months = {
+      format: 'جنوري_فبروري_مارچ_اپریل_مۍ_جون_جولای_اګست_سېپتمبر_اکتوبر_نومبر_دسمبر'.split('_'),
+      standalone: 'جنوري_فېبروري_مارچ_اپریل_مۍ_جون_جولای_اګست_سپتمبر_اکتوبر_نومبر_دسمبر'.split('_'),
+      isFormat: /D[oD]?(\[[^\[\]]*\]|\s|,)+MMMM?/
+    },
+    monthsShort = {
+      format: 'جنوري_فبروري_مارچ_اپریل_مۍ_جون_جولای_اګست_سېپتمبر_اکتوبر_نومبر_دسمبر'.split('_'),
+      standalone: 'جنوري_فبروري_مارچ_اپریل_مۍ_جون_جولای_اګست_سپتمبر_اکتوبر_نومبر_دسمبر'.split('_')
+    },
+    monthsParse = [/^جنوري$/i, /^(فبروري|فېبروري)$/i, /^مارچ$/i, /^اپریل$/i, /^مۍ$/i, /^جون$/i, /^جولای$/i, /^اګست$/i, /^(سپتمبر|سېپتمبر)$/i, /^اکتوبر$/i, /^نومبر$/i, /^دسمبر$/i],
+    monthsRegex = /^(جنوري|فبروري|فېبروري|مارچ|اپریل|مۍ|جون|جولای|اګست|سپتمبر|سېپتمبر|اکتوبر|نومبر|دسمبر)/i;
+  function relativeTime(number, withoutSuffix, key, isFuture) {
+    var format = isFuture && !withoutSuffix ? {
+      s: 'څو ثانيو',
+      ss: '%d ثانيو',
+      m: 'يوه دقيقه',
+      mm: '%d دقيقو',
+      h: 'يو ساعت',
+      hh: '%d ساعتو',
+      d: 'يوه ورځ',
+      dd: '%d ورځو',
+      M: 'يوه مياشت',
+      MM: '%d مياشتو',
+      y: 'يو کال',
+      yy: '%d کالونو'
+    } : {
+      s: 'څو ثانيې',
+      ss: '%d ثانيې',
+      m: 'يوه دقيقه',
+      mm: '%d دقيقې',
+      h: 'يو ساعت',
+      hh: '%d ساعتونه',
+      d: 'يوه ورځ',
+      dd: '%d ورځې',
+      M: 'يوه مياشت',
+      MM: '%d مياشتې',
+      y: 'يو کال',
+      yy: '%d کاله'
+    };
+    return format[key].replace('%d', number);
+  }
+  var ps = moment.defineLocale('ps', {
+    months: months,
+    monthsShort: monthsShort,
+    monthsParse: monthsParse,
+    longMonthsParse: monthsParse,
+    shortMonthsParse: monthsParse,
+    monthsRegex: monthsRegex,
+    monthsShortRegex: monthsRegex,
+    monthsStrictRegex: monthsRegex,
+    monthsShortStrictRegex: monthsRegex,
+    weekdays: 'یکشنبه_دوشنبه_سه شنبه_چهارشنبه_پنج شنبه_جمعه_شنبه'.split('_'),
+    weekdaysShort: 'یکشنبه_دوشنبه_سه شنبه_چهارشنبه_پنج شنبه_جمعه_شنبه'.split('_'),
+    weekdaysMin: 'ی_د_س_چ_پ_ج_ش'.split('_'),
+    weekdaysParseExact: true,
+    longDateFormat: {
+      LT: 'H:mm',
+      LTS: 'H:mm:ss',
+      L: 'YYYY/M/D',
+      LL: 'D MMMM YYYY',
+      LLL: 'D MMMM YYYY H:mm',
+      LLLL: 'dddd D, MMMM, YYYY [په] H:mm'
+    },
+    meridiemParse: /غ\.م|غ\.و\./,
+    isPM: function (input) {
+      return input === 'غ.و.';
+    },
+    meridiem: function (hour) {
+      return hour < 12 ? 'غ.م' : 'غ.و.';
+    },
+    calendar: {
+      sameDay: '[نن په] LT',
+      nextDay: '[سبا په] LT',
+      nextWeek: 'dddd [په] LT',
+      lastDay: '[پرون په] LT',
+      lastWeek: 'dddd [په] LT',
+      sameElse: 'L'
+    },
+    relativeTime: {
+      future: 'په %s کې',
+      past: '%s مخکې',
+      s: relativeTime,
+      ss: relativeTime,
+      m: relativeTime,
+      mm: relativeTime,
+      h: relativeTime,
+      hh: relativeTime,
+      d: relativeTime,
+      dd: relativeTime,
+      M: relativeTime,
+      MM: relativeTime,
+      y: relativeTime,
+      yy: relativeTime
+    },
+    preparse: function (string) {
+      return string.replace(/[۰-۹]/g, function (match) {
+        return numberMap[match];
+      }).replace(/،/g, ',');
+    },
+    postformat: function (string) {
+      return string.replace(/\d/g, function (match) {
+        return symbolMap[match];
+      }).replace(/,/g, '،');
+    },
+    dayOfMonthOrdinalParse: /\d{1,2}/,
+    ordinal: '%d',
+    week: {
+      dow: 6,
+      // Saturday is the first day of the week.
+      doy: 12 // The week that contains Jan 12th is the first week of the year.
+    }
+  });
+  return ps;
+});
+
+/***/ }),
+
 /***/ 73003:
 /*!*********************************************!*\
   !*** ./node_modules/moment/locale/pt-br.js ***!
@@ -79865,13 +80134,21 @@ var ZXingHtml5QrcodeDecoder = function () {
       LLLL: 'dddd, D [de] MMMM [de] YYYY [às] HH:mm'
     },
     calendar: {
-      sameDay: '[Hoje às] LT',
-      nextDay: '[Amanhã às] LT',
-      nextWeek: 'dddd [às] LT',
-      lastDay: '[Ontem às] LT',
+      sameDay: function () {
+        return '[Hoje ' + (this.hours() >= 2 ? 'às' : 'à') + '] LT';
+      },
+      nextDay: function () {
+        return '[Amanhã ' + (this.hours() >= 2 ? 'às' : 'à') + '] LT';
+      },
+      nextWeek: function () {
+        return 'dddd [' + (this.hours() >= 2 ? 'às' : 'à') + '] LT';
+      },
+      lastDay: function () {
+        return '[Ontem ' + (this.hours() >= 2 ? 'às' : 'à') + '] LT';
+      },
       lastWeek: function () {
-        return this.day() === 0 || this.day() === 6 ? '[Último] dddd [às] LT' // Saturday + Sunday
-        : '[Última] dddd [às] LT'; // Monday - Friday
+        return this.day() === 0 || this.day() === 6 ? '[Último] dddd [' + (this.hours() >= 2 ? 'às' : 'à') + '] LT' // Saturday + Sunday
+        : '[Última] dddd [' + (this.hours() >= 2 ? 'às' : 'à') + '] LT'; // Monday - Friday
       },
       sameElse: 'L'
     },
@@ -81276,7 +81553,7 @@ var ZXingHtml5QrcodeDecoder = function () {
     months: 'januari_februari_mars_april_maj_juni_juli_augusti_september_oktober_november_december'.split('_'),
     monthsShort: 'jan_feb_mar_apr_maj_jun_jul_aug_sep_okt_nov_dec'.split('_'),
     weekdays: 'söndag_måndag_tisdag_onsdag_torsdag_fredag_lördag'.split('_'),
-    weekdaysShort: 'sön_mån_tis_ons_tor_fre_lör'.split('_'),
+    weekdaysShort: 'sön_mån_tis_ons_tors_fre_lör'.split('_'),
     weekdaysMin: 'sö_må_ti_on_to_fr_lö'.split('_'),
     longDateFormat: {
       LT: 'HH:mm',
@@ -81346,6 +81623,42 @@ var ZXingHtml5QrcodeDecoder = function () {
   'use strict';
 
   //! moment.js locale configuration
+  var relativeTime = {
+    ss: 'sekunde %d',
+    m: 'dakika moja',
+    mm: 'dakika %d',
+    h: 'saa moja',
+    hh: 'saa %d',
+    d: 'siku moja',
+    dd: 'siku %d',
+    M: 'mwezi mmoja',
+    MM: 'miezi %d',
+    y: 'mwaka mmoja',
+    yy: 'miaka %d'
+  };
+  function relativeTimeWithSuffix(number, withoutSuffix, key, isFuture) {
+    var output = relativeTime[key].replace(/%d/i, number);
+    if (withoutSuffix || isFuture) {
+      return output;
+    }
+    switch (key) {
+      case 'ss':
+      case 'mm':
+      case 'hh':
+      case 'dd':
+        return output + (number === 1 ? ' iliyopita' : ' zilizopita');
+      case 'm':
+      case 'h':
+      case 'd':
+        return output + ' iliyopita';
+      case 'M':
+      case 'y':
+        return output + ' uliopita';
+      case 'MM':
+      case 'yy':
+        return output + ' iliyopita';
+    }
+  }
   var sw = moment.defineLocale('sw', {
     months: 'Januari_Februari_Machi_Aprili_Mei_Juni_Julai_Agosti_Septemba_Oktoba_Novemba_Desemba'.split('_'),
     monthsShort: 'Jan_Feb_Mac_Apr_Mei_Jun_Jul_Ago_Sep_Okt_Nov_Des'.split('_'),
@@ -81364,26 +81677,28 @@ var ZXingHtml5QrcodeDecoder = function () {
     calendar: {
       sameDay: '[leo saa] LT',
       nextDay: '[kesho saa] LT',
-      nextWeek: '[wiki ijayo] dddd [saat] LT',
+      nextWeek: 'dddd [ijayo saa] LT',
       lastDay: '[jana] LT',
-      lastWeek: '[wiki iliyopita] dddd [saat] LT',
+      lastWeek: 'dddd [iliyopita saa] LT',
       sameElse: 'L'
     },
     relativeTime: {
       future: '%s baadaye',
-      past: 'tokea %s',
+      past: function (output) {
+        return output === 'hivi punde' ? 'tokea ' + output : output;
+      },
       s: 'hivi punde',
-      ss: 'sekunde %d',
-      m: 'dakika moja',
-      mm: 'dakika %d',
-      h: 'saa limoja',
-      hh: 'masaa %d',
-      d: 'siku moja',
-      dd: 'siku %d',
-      M: 'mwezi mmoja',
-      MM: 'miezi %d',
-      y: 'mwaka mmoja',
-      yy: 'miaka %d'
+      ss: relativeTimeWithSuffix,
+      m: relativeTimeWithSuffix,
+      mm: relativeTimeWithSuffix,
+      h: relativeTimeWithSuffix,
+      hh: relativeTimeWithSuffix,
+      d: relativeTimeWithSuffix,
+      dd: relativeTimeWithSuffix,
+      M: relativeTimeWithSuffix,
+      MM: relativeTimeWithSuffix,
+      y: relativeTimeWithSuffix,
+      yy: relativeTimeWithSuffix
     },
     week: {
       dow: 1,
@@ -82669,6 +82984,7 @@ var ZXingHtml5QrcodeDecoder = function () {
 //! locale : Ukrainian [uk]
 //! author : zemlanin : https://github.com/zemlanin
 //! Author : Menelion Elensúle : https://github.com/Oire
+//! Author : Oleksandr Trukhnii : https://github.com/JohnJunior
 
 ;
 (function (global, factory) {
@@ -82700,9 +83016,9 @@ var ZXingHtml5QrcodeDecoder = function () {
   }
   function weekdaysCaseReplace(m, format) {
     var weekdays = {
-        nominative: 'неділя_понеділок_вівторок_середа_четвер_п’ятниця_субота'.split('_'),
-        accusative: 'неділю_понеділок_вівторок_середу_четвер_п’ятницю_суботу'.split('_'),
-        genitive: 'неділі_понеділка_вівторка_середи_четверга_п’ятниці_суботи'.split('_')
+        nominative: 'неділя_понеділок_вівторок_середа_четвер_пʼятниця_субота'.split('_'),
+        accusative: 'неділю_понеділок_вівторок_середу_четвер_пʼятницю_суботу'.split('_'),
+        genitive: 'неділі_понеділка_вівторка_середи_четверга_пʼятниці_суботи'.split('_')
       },
       nounCase;
     if (m === true) {
@@ -82806,7 +83122,7 @@ var ZXingHtml5QrcodeDecoder = function () {
     week: {
       dow: 1,
       // Monday is the first day of the week.
-      doy: 7 // The week that contains Jan 7th is the first week of the year.
+      doy: 4 // The week that contains Jan 4th is the first week of the year.
     }
   });
   return uk;
@@ -82940,7 +83256,7 @@ var ZXingHtml5QrcodeDecoder = function () {
     },
     relativeTime: {
       future: 'Yaqin %s ichida',
-      past: 'Bir necha %s oldin',
+      past: '%s oldin',
       s: 'soniya',
       ss: '%d soniya',
       m: 'bir daqiqa',
@@ -83006,7 +83322,7 @@ var ZXingHtml5QrcodeDecoder = function () {
     },
     relativeTime: {
       future: 'Якин %s ичида',
-      past: 'Бир неча %s олдин',
+      past: '%s олдин',
       s: 'фурсат',
       ss: '%d фурсат',
       m: 'бир дакика',
@@ -83739,7 +84055,7 @@ var ZXingHtml5QrcodeDecoder = function () {
 
 /* module decorator */ module = __webpack_require__.nmd(module);
 //! moment.js
-//! version : 2.30.1
+//! version : 2.31.0
 //! authors : Tim Wood, Iskren Chernev, Moment.js contributors
 //! license : MIT
 //! momentjs.com
@@ -83830,6 +84146,7 @@ var ZXingHtml5QrcodeDecoder = function () {
       nullInput: false,
       invalidEra: null,
       invalidMonth: null,
+      invalidOffset: null,
       invalidFormat: false,
       userInvalidated: false,
       iso: false,
@@ -83862,7 +84179,7 @@ var ZXingHtml5QrcodeDecoder = function () {
       return false;
     };
   }
-  function isValid(m) {
+  function isValid$2(m) {
     var flags = null,
       parsedParts = false,
       isNowValid = m._d && !isNaN(m._d.getTime());
@@ -83871,7 +84188,7 @@ var ZXingHtml5QrcodeDecoder = function () {
       parsedParts = some.call(flags.parsedDateParts, function (i) {
         return i != null;
       });
-      isNowValid = flags.overflow < 0 && !flags.empty && !flags.invalidEra && !flags.invalidMonth && !flags.invalidWeekday && !flags.weekdayMismatch && !flags.nullInput && !flags.invalidFormat && !flags.userInvalidated && (!flags.meridiem || flags.meridiem && parsedParts);
+      isNowValid = flags.overflow < 0 && !flags.empty && !flags.invalidEra && !flags.invalidMonth && !flags.invalidOffset && !flags.invalidWeekday && !flags.weekdayMismatch && !flags.nullInput && !flags.invalidFormat && !flags.userInvalidated && (!flags.meridiem || flags.meridiem && parsedParts);
       if (m._strict) {
         isNowValid = isNowValid && flags.charsLeftOver === 0 && flags.unusedTokens.length === 0 && flags.bigHour === undefined;
       }
@@ -83883,7 +84200,7 @@ var ZXingHtml5QrcodeDecoder = function () {
     }
     return m._isValid;
   }
-  function createInvalid(flags) {
+  function createInvalid$1(flags) {
     var m = createUTC(NaN);
     if (flags != null) {
       extend(getParsingFlags(m), flags);
@@ -84006,7 +84323,7 @@ var ZXingHtml5QrcodeDecoder = function () {
       hooks.deprecationHandler(name, msg);
     }
     if (!deprecations[name]) {
-      warn(msg);
+      warn(msg + '\n' + new Error().stack);
       deprecations[name] = true;
     }
   }
@@ -84014,222 +84331,6 @@ var ZXingHtml5QrcodeDecoder = function () {
   hooks.deprecationHandler = null;
   function isFunction(input) {
     return typeof Function !== 'undefined' && input instanceof Function || Object.prototype.toString.call(input) === '[object Function]';
-  }
-  function set(config) {
-    var prop, i;
-    for (i in config) {
-      if (hasOwnProp(config, i)) {
-        prop = config[i];
-        if (isFunction(prop)) {
-          this[i] = prop;
-        } else {
-          this['_' + i] = prop;
-        }
-      }
-    }
-    this._config = config;
-    // Lenient ordinal parsing accepts just a number in addition to
-    // number + (possibly) stuff coming from _dayOfMonthOrdinalParse.
-    // TODO: Remove "ordinalParse" fallback in next major release.
-    this._dayOfMonthOrdinalParseLenient = new RegExp((this._dayOfMonthOrdinalParse.source || this._ordinalParse.source) + '|' + /\d{1,2}/.source);
-  }
-  function mergeConfigs(parentConfig, childConfig) {
-    var res = extend({}, parentConfig),
-      prop;
-    for (prop in childConfig) {
-      if (hasOwnProp(childConfig, prop)) {
-        if (isObject(parentConfig[prop]) && isObject(childConfig[prop])) {
-          res[prop] = {};
-          extend(res[prop], parentConfig[prop]);
-          extend(res[prop], childConfig[prop]);
-        } else if (childConfig[prop] != null) {
-          res[prop] = childConfig[prop];
-        } else {
-          delete res[prop];
-        }
-      }
-    }
-    for (prop in parentConfig) {
-      if (hasOwnProp(parentConfig, prop) && !hasOwnProp(childConfig, prop) && isObject(parentConfig[prop])) {
-        // make sure changes to properties don't modify parent config
-        res[prop] = extend({}, res[prop]);
-      }
-    }
-    return res;
-  }
-  function Locale(config) {
-    if (config != null) {
-      this.set(config);
-    }
-  }
-  var keys;
-  if (Object.keys) {
-    keys = Object.keys;
-  } else {
-    keys = function (obj) {
-      var i,
-        res = [];
-      for (i in obj) {
-        if (hasOwnProp(obj, i)) {
-          res.push(i);
-        }
-      }
-      return res;
-    };
-  }
-  var defaultCalendar = {
-    sameDay: '[Today at] LT',
-    nextDay: '[Tomorrow at] LT',
-    nextWeek: 'dddd [at] LT',
-    lastDay: '[Yesterday at] LT',
-    lastWeek: '[Last] dddd [at] LT',
-    sameElse: 'L'
-  };
-  function calendar(key, mom, now) {
-    var output = this._calendar[key] || this._calendar['sameElse'];
-    return isFunction(output) ? output.call(mom, now) : output;
-  }
-  function zeroFill(number, targetLength, forceSign) {
-    var absNumber = '' + Math.abs(number),
-      zerosToFill = targetLength - absNumber.length,
-      sign = number >= 0;
-    return (sign ? forceSign ? '+' : '' : '-') + Math.pow(10, Math.max(0, zerosToFill)).toString().substr(1) + absNumber;
-  }
-  var formattingTokens = /(\[[^\[]*\])|(\\)?([Hh]mm(ss)?|Mo|MM?M?M?|Do|DDDo|DD?D?D?|ddd?d?|do?|w[o|w]?|W[o|W]?|Qo?|N{1,5}|YYYYYY|YYYYY|YYYY|YY|y{2,4}|yo?|gg(ggg?)?|GG(GGG?)?|e|E|a|A|hh?|HH?|kk?|mm?|ss?|S{1,9}|x|X|zz?|ZZ?|.)/g,
-    localFormattingTokens = /(\[[^\[]*\])|(\\)?(LTS|LT|LL?L?L?|l{1,4})/g,
-    formatFunctions = {},
-    formatTokenFunctions = {};
-
-  // token:    'M'
-  // padded:   ['MM', 2]
-  // ordinal:  'Mo'
-  // callback: function () { this.month() + 1 }
-  function addFormatToken(token, padded, ordinal, callback) {
-    var func = callback;
-    if (typeof callback === 'string') {
-      func = function () {
-        return this[callback]();
-      };
-    }
-    if (token) {
-      formatTokenFunctions[token] = func;
-    }
-    if (padded) {
-      formatTokenFunctions[padded[0]] = function () {
-        return zeroFill(func.apply(this, arguments), padded[1], padded[2]);
-      };
-    }
-    if (ordinal) {
-      formatTokenFunctions[ordinal] = function () {
-        return this.localeData().ordinal(func.apply(this, arguments), token);
-      };
-    }
-  }
-  function removeFormattingTokens(input) {
-    if (input.match(/\[[\s\S]/)) {
-      return input.replace(/^\[|\]$/g, '');
-    }
-    return input.replace(/\\/g, '');
-  }
-  function makeFormatFunction(format) {
-    var array = format.match(formattingTokens),
-      i,
-      length;
-    for (i = 0, length = array.length; i < length; i++) {
-      if (formatTokenFunctions[array[i]]) {
-        array[i] = formatTokenFunctions[array[i]];
-      } else {
-        array[i] = removeFormattingTokens(array[i]);
-      }
-    }
-    return function (mom) {
-      var output = '',
-        i;
-      for (i = 0; i < length; i++) {
-        output += isFunction(array[i]) ? array[i].call(mom, format) : array[i];
-      }
-      return output;
-    };
-  }
-
-  // format date using native date object
-  function formatMoment(m, format) {
-    if (!m.isValid()) {
-      return m.localeData().invalidDate();
-    }
-    format = expandFormat(format, m.localeData());
-    formatFunctions[format] = formatFunctions[format] || makeFormatFunction(format);
-    return formatFunctions[format](m);
-  }
-  function expandFormat(format, locale) {
-    var i = 5;
-    function replaceLongDateFormatTokens(input) {
-      return locale.longDateFormat(input) || input;
-    }
-    localFormattingTokens.lastIndex = 0;
-    while (i >= 0 && localFormattingTokens.test(format)) {
-      format = format.replace(localFormattingTokens, replaceLongDateFormatTokens);
-      localFormattingTokens.lastIndex = 0;
-      i -= 1;
-    }
-    return format;
-  }
-  var defaultLongDateFormat = {
-    LTS: 'h:mm:ss A',
-    LT: 'h:mm A',
-    L: 'MM/DD/YYYY',
-    LL: 'MMMM D, YYYY',
-    LLL: 'MMMM D, YYYY h:mm A',
-    LLLL: 'dddd, MMMM D, YYYY h:mm A'
-  };
-  function longDateFormat(key) {
-    var format = this._longDateFormat[key],
-      formatUpper = this._longDateFormat[key.toUpperCase()];
-    if (format || !formatUpper) {
-      return format;
-    }
-    this._longDateFormat[key] = formatUpper.match(formattingTokens).map(function (tok) {
-      if (tok === 'MMMM' || tok === 'MM' || tok === 'DD' || tok === 'dddd') {
-        return tok.slice(1);
-      }
-      return tok;
-    }).join('');
-    return this._longDateFormat[key];
-  }
-  var defaultInvalidDate = 'Invalid date';
-  function invalidDate() {
-    return this._invalidDate;
-  }
-  var defaultOrdinal = '%d',
-    defaultDayOfMonthOrdinalParse = /\d{1,2}/;
-  function ordinal(number) {
-    return this._ordinal.replace('%d', number);
-  }
-  var defaultRelativeTime = {
-    future: 'in %s',
-    past: '%s ago',
-    s: 'a few seconds',
-    ss: '%d seconds',
-    m: 'a minute',
-    mm: '%d minutes',
-    h: 'an hour',
-    hh: '%d hours',
-    d: 'a day',
-    dd: '%d days',
-    w: 'a week',
-    ww: '%d weeks',
-    M: 'a month',
-    MM: '%d months',
-    y: 'a year',
-    yy: '%d years'
-  };
-  function relativeTime(number, withoutSuffix, string, isFuture) {
-    var output = this._relativeTime[string];
-    return isFunction(output) ? output(number, withoutSuffix, string, isFuture) : output.replace(/%d/i, number);
-  }
-  function pastFuture(diff, output) {
-    var format = this._relativeTime[diff > 0 ? 'future' : 'past'];
-    return isFunction(format) ? format(output) : format.replace(/%s/i, output);
   }
   var aliases = {
     D: 'date',
@@ -84331,6 +84432,94 @@ var ZXingHtml5QrcodeDecoder = function () {
       return a.priority - b.priority;
     });
     return units;
+  }
+  function zeroFill(number, targetLength, forceSign) {
+    var absNumber = '' + Math.abs(number),
+      zerosToFill = targetLength - absNumber.length,
+      sign = number >= 0;
+    return (sign ? forceSign ? '+' : '' : '-') + Math.pow(10, Math.max(0, zerosToFill)).toString().substr(1) + absNumber;
+  }
+  var formattingTokens = /(\[[^\[]*\])|(\\e)|(\\)?(eHHmm|[Hh]mm(ss)?|Mo|MM?M?M?|Do|DDDo|DD?D?D?|ddd?d?|do?|w[o|w]?|W[o|W]?|Qo?|N{1,5}|YYYYYY|YYYYY|YYYY|YY|y{2,4}|yo?|gg(ggg?)?|GG(GGG?)?|e|E|a|A|hh?|HH?|kk?|mm?|ss?|S{1,9}|x|X|zz?|ZZ?|.)/g,
+    localFormattingTokens = /(\[[^\[]*\])|(\\)?(LTS|LT|LL?L?L?|l{1,4})/g,
+    formatFunctions = {},
+    formatTokenFunctions = {};
+
+  // token:    'M'
+  // padded:   ['MM', 2]
+  // ordinal:  'Mo'
+  // callback: function () { this.month() + 1 }
+  function addFormatToken(token, padded, ordinal, callback) {
+    var func = callback;
+    if (typeof callback === 'string') {
+      func = function () {
+        return this[callback]();
+      };
+    }
+    if (token) {
+      formatTokenFunctions[token] = func;
+    }
+    if (padded) {
+      formatTokenFunctions[padded[0]] = function () {
+        return zeroFill(func.apply(this, arguments), padded[1], padded[2]);
+      };
+    }
+    if (ordinal) {
+      formatTokenFunctions[ordinal] = function () {
+        return this.localeData().ordinal(func.apply(this, arguments), token);
+      };
+    }
+  }
+  function removeFormattingTokens(input) {
+    if (input.match(/\[[\s\S]/)) {
+      return input.replace(/^\[|\]$/g, '');
+    }
+    return input.replace(/\\/g, '');
+  }
+  function makeFormatFunction(format) {
+    var array = format.match(formattingTokens),
+      i,
+      length;
+    for (i = 0, length = array.length; i < length; i++) {
+      if (formatTokenFunctions[array[i]]) {
+        array[i] = formatTokenFunctions[array[i]];
+      } else {
+        array[i] = removeFormattingTokens(array[i]);
+      }
+    }
+    return function (mom) {
+      var output = '',
+        i;
+      for (i = 0; i < length; i++) {
+        output += isFunction(array[i]) ? array[i].call(mom, format) : array[i];
+      }
+      return output;
+    };
+  }
+
+  // format date using native date object
+  function formatMoment(m, format) {
+    if (!m.isValid()) {
+      return m.localeData().invalidDate();
+    }
+    format = expandFormat(format, m.localeData());
+    var cacheKey = '$' + format;
+    if (!hasOwnProp(formatFunctions, cacheKey)) {
+      formatFunctions[cacheKey] = makeFormatFunction(format);
+    }
+    return formatFunctions[cacheKey](m);
+  }
+  function expandFormat(format, locale) {
+    var i = 5;
+    function replaceLongDateFormatTokens(input) {
+      return locale.longDateFormat(input) || input;
+    }
+    localFormattingTokens.lastIndex = 0;
+    while (i >= 0 && localFormattingTokens.test(format)) {
+      format = format.replace(localFormattingTokens, replaceLongDateFormatTokens);
+      localFormattingTokens.lastIndex = 0;
+      i -= 1;
+    }
+    return format;
   }
   var match1 = /\d/,
     //       0 - 9
@@ -84508,11 +84697,11 @@ var ZXingHtml5QrcodeDecoder = function () {
         hooks.updateOffset(this, keepTime);
         return this;
       } else {
-        return get(this, unit);
+        return get$2(this, unit);
       }
     };
   }
-  function get(mom, unit) {
+  function get$2(mom, unit) {
     if (!mom.isValid()) {
       return NaN;
     }
@@ -84602,7 +84791,7 @@ var ZXingHtml5QrcodeDecoder = function () {
     }
     return this;
   }
-  function mod(n, x) {
+  function mod$1(n, x) {
     return (n % x + x) % x;
   }
   var indexOf;
@@ -84624,7 +84813,7 @@ var ZXingHtml5QrcodeDecoder = function () {
     if (isNaN(year) || isNaN(month)) {
       return NaN;
     }
-    var modMonth = mod(month, 12);
+    var modMonth = mod$1(month, 12);
     year += (month - modMonth) / 12;
     return modMonth === 1 ? isLeapYear(year) ? 29 : 28 : 31 - modMonth % 7 % 2;
   }
@@ -84670,7 +84859,17 @@ var ZXingHtml5QrcodeDecoder = function () {
     defaultLocaleMonthsShort = 'Jan_Feb_Mar_Apr_May_Jun_Jul_Aug_Sep_Oct_Nov_Dec'.split('_'),
     MONTHS_IN_FORMAT = /D[oD]?(\[[^\[\]]*\]|\s)+MMMM?/,
     defaultMonthsShortRegex = matchWord,
-    defaultMonthsRegex = matchWord;
+    defaultMonthsRegex = matchWord,
+    monthsParseProperties = ['monthsParse', 'longMonthsParse', 'shortMonthsParse', 'monthsRegex', 'monthsShortRegex', 'monthsStrictRegex', 'monthsShortStrictRegex'];
+  function clearMonthsParseCache(locale, config) {
+    var i, prop;
+    for (i = 0; i < monthsParseProperties.length; i++) {
+      prop = monthsParseProperties[i];
+      if (!hasOwnProp(config, prop)) {
+        delete locale['_' + prop];
+      }
+    }
+  }
   function localeMonths(m, format) {
     if (!m) {
       return isArray(this._months) ? this._months : this._months['standalone'];
@@ -84683,7 +84882,7 @@ var ZXingHtml5QrcodeDecoder = function () {
     }
     return isArray(this._monthsShort) ? this._monthsShort[m.month()] : this._monthsShort[MONTHS_IN_FORMAT.test(format) ? 'format' : 'standalone'][m.month()];
   }
-  function handleStrictParse(monthName, format, strict) {
+  function handleStrictParse$1(monthName, format, strict) {
     var i,
       ii,
       mom,
@@ -84728,7 +84927,7 @@ var ZXingHtml5QrcodeDecoder = function () {
   function localeMonthsParse(monthName, format, strict) {
     var i, mom, regex;
     if (this._monthsParseExact) {
-      return handleStrictParse.call(this, monthName, format, strict);
+      return handleStrictParse$1.call(this, monthName, format, strict);
     }
     if (!this._monthsParse) {
       this._monthsParse = [];
@@ -84791,7 +84990,7 @@ var ZXingHtml5QrcodeDecoder = function () {
       hooks.updateOffset(this, true);
       return this;
     } else {
-      return get(this, 'Month');
+      return get$2(this, 'Month');
     }
   }
   function getDaysInMonth() {
@@ -84862,141 +85061,6 @@ var ZXingHtml5QrcodeDecoder = function () {
     this._monthsStrictRegex = new RegExp('^(' + longPieces.join('|') + ')', 'i');
     this._monthsShortStrictRegex = new RegExp('^(' + shortPieces.join('|') + ')', 'i');
   }
-  function createDate(y, m, d, h, M, s, ms) {
-    // can't just apply() to create a date:
-    // https://stackoverflow.com/q/181348
-    var date;
-    // the date constructor remaps years 0-99 to 1900-1999
-    if (y < 100 && y >= 0) {
-      // preserve leap years using a full 400 year cycle, then reset
-      date = new Date(y + 400, m, d, h, M, s, ms);
-      if (isFinite(date.getFullYear())) {
-        date.setFullYear(y);
-      }
-    } else {
-      date = new Date(y, m, d, h, M, s, ms);
-    }
-    return date;
-  }
-  function createUTCDate(y) {
-    var date, args;
-    // the Date.UTC function remaps years 0-99 to 1900-1999
-    if (y < 100 && y >= 0) {
-      args = Array.prototype.slice.call(arguments);
-      // preserve leap years using a full 400 year cycle, then reset
-      args[0] = y + 400;
-      date = new Date(Date.UTC.apply(null, args));
-      if (isFinite(date.getUTCFullYear())) {
-        date.setUTCFullYear(y);
-      }
-    } else {
-      date = new Date(Date.UTC.apply(null, arguments));
-    }
-    return date;
-  }
-
-  // start-of-first-week - start-of-year
-  function firstWeekOffset(year, dow, doy) {
-    var
-      // first-week day -- which january is always in the first week (4 for iso, 1 for other)
-      fwd = 7 + dow - doy,
-      // first-week day local weekday -- which local weekday is fwd
-      fwdlw = (7 + createUTCDate(year, 0, fwd).getUTCDay() - dow) % 7;
-    return -fwdlw + fwd - 1;
-  }
-
-  // https://en.wikipedia.org/wiki/ISO_week_date#Calculating_a_date_given_the_year.2C_week_number_and_weekday
-  function dayOfYearFromWeeks(year, week, weekday, dow, doy) {
-    var localWeekday = (7 + weekday - dow) % 7,
-      weekOffset = firstWeekOffset(year, dow, doy),
-      dayOfYear = 1 + 7 * (week - 1) + localWeekday + weekOffset,
-      resYear,
-      resDayOfYear;
-    if (dayOfYear <= 0) {
-      resYear = year - 1;
-      resDayOfYear = daysInYear(resYear) + dayOfYear;
-    } else if (dayOfYear > daysInYear(year)) {
-      resYear = year + 1;
-      resDayOfYear = dayOfYear - daysInYear(year);
-    } else {
-      resYear = year;
-      resDayOfYear = dayOfYear;
-    }
-    return {
-      year: resYear,
-      dayOfYear: resDayOfYear
-    };
-  }
-  function weekOfYear(mom, dow, doy) {
-    var weekOffset = firstWeekOffset(mom.year(), dow, doy),
-      week = Math.floor((mom.dayOfYear() - weekOffset - 1) / 7) + 1,
-      resWeek,
-      resYear;
-    if (week < 1) {
-      resYear = mom.year() - 1;
-      resWeek = week + weeksInYear(resYear, dow, doy);
-    } else if (week > weeksInYear(mom.year(), dow, doy)) {
-      resWeek = week - weeksInYear(mom.year(), dow, doy);
-      resYear = mom.year() + 1;
-    } else {
-      resYear = mom.year();
-      resWeek = week;
-    }
-    return {
-      week: resWeek,
-      year: resYear
-    };
-  }
-  function weeksInYear(year, dow, doy) {
-    var weekOffset = firstWeekOffset(year, dow, doy),
-      weekOffsetNext = firstWeekOffset(year + 1, dow, doy);
-    return (daysInYear(year) - weekOffset + weekOffsetNext) / 7;
-  }
-
-  // FORMATTING
-
-  addFormatToken('w', ['ww', 2], 'wo', 'week');
-  addFormatToken('W', ['WW', 2], 'Wo', 'isoWeek');
-
-  // PARSING
-
-  addRegexToken('w', match1to2, match1to2NoLeadingZero);
-  addRegexToken('ww', match1to2, match2);
-  addRegexToken('W', match1to2, match1to2NoLeadingZero);
-  addRegexToken('WW', match1to2, match2);
-  addWeekParseToken(['w', 'ww', 'W', 'WW'], function (input, week, config, token) {
-    week[token.substr(0, 1)] = toInt(input);
-  });
-
-  // HELPERS
-
-  // LOCALES
-
-  function localeWeek(mom) {
-    return weekOfYear(mom, this._week.dow, this._week.doy).week;
-  }
-  var defaultLocaleWeek = {
-    dow: 0,
-    // Sunday is the first day of the week.
-    doy: 6 // The week that contains Jan 6th is the first week of the year.
-  };
-  function localeFirstDayOfWeek() {
-    return this._week.dow;
-  }
-  function localeFirstDayOfYear() {
-    return this._week.doy;
-  }
-
-  // MOMENTS
-
-  function getSetWeek(input) {
-    var week = this.localeData().week(this);
-    return input == null ? week : this.add((input - week) * 7, 'd');
-  }
-  function getSetISOWeek(input) {
-    var week = weekOfYear(this, 1, 4).week;
-    return input == null ? week : this.add((input - week) * 7, 'd');
-  }
 
   // FORMATTING
 
@@ -85012,12 +85076,16 @@ var ZXingHtml5QrcodeDecoder = function () {
   });
   addFormatToken('e', 0, 0, 'weekday');
   addFormatToken('E', 0, 0, 'isoWeekday');
+  addFormatToken('eHHmm', 0, 0, function () {
+    return '' + this.weekday() + zeroFill(this.hours(), 2) + zeroFill(this.minutes(), 2);
+  });
 
   // PARSING
 
   addRegexToken('d', match1to2);
   addRegexToken('e', match1to2);
   addRegexToken('E', match1to2);
+  addRegexToken('eHHmm', match5to6);
   addRegexToken('dd', function (isStrict, locale) {
     return locale.weekdaysMinRegex(isStrict);
   });
@@ -85038,6 +85106,12 @@ var ZXingHtml5QrcodeDecoder = function () {
   });
   addWeekParseToken(['d', 'e', 'E'], function (input, week, config, token) {
     week[token] = toInt(input);
+  });
+  addWeekParseToken('eHHmm', function (input, week, config) {
+    var weekdayEnd = input.length - 4;
+    week.e = toInt(input.substr(0, weekdayEnd));
+    config._a[HOUR] = toInt(input.substr(weekdayEnd, 2));
+    config._a[MINUTE] = toInt(input.substr(weekdayEnd + 2));
   });
 
   // HELPERS
@@ -85071,7 +85145,17 @@ var ZXingHtml5QrcodeDecoder = function () {
     defaultLocaleWeekdaysMin = 'Su_Mo_Tu_We_Th_Fr_Sa'.split('_'),
     defaultWeekdaysRegex = matchWord,
     defaultWeekdaysShortRegex = matchWord,
-    defaultWeekdaysMinRegex = matchWord;
+    defaultWeekdaysMinRegex = matchWord,
+    weekdaysParseProperties = ['weekdaysParse', 'fullWeekdaysParse', 'shortWeekdaysParse', 'minWeekdaysParse', 'weekdaysRegex', 'weekdaysShortRegex', 'weekdaysMinRegex', 'weekdaysStrictRegex', 'weekdaysShortStrictRegex', 'weekdaysMinStrictRegex'];
+  function clearWeekdaysParseCache(locale, config) {
+    var i, prop;
+    for (i = 0; i < weekdaysParseProperties.length; i++) {
+      prop = weekdaysParseProperties[i];
+      if (!hasOwnProp(config, prop)) {
+        delete locale['_' + prop];
+      }
+    }
+  }
   function localeWeekdays(m, format) {
     var weekdays = isArray(this._weekdays) ? this._weekdays : this._weekdays[m && m !== true && this._weekdays.isFormat.test(format) ? 'format' : 'standalone'];
     return m === true ? shiftWeekdays(weekdays, this._week.dow) : m ? weekdays[m.day()] : weekdays;
@@ -85082,7 +85166,7 @@ var ZXingHtml5QrcodeDecoder = function () {
   function localeWeekdaysMin(m) {
     return m === true ? shiftWeekdays(this._weekdaysMin, this._week.dow) : m ? this._weekdaysMin[m.day()] : this._weekdaysMin;
   }
-  function handleStrictParse$1(weekdayName, format, strict) {
+  function handleStrictParse(weekdayName, format, strict) {
     var i,
       ii,
       mom,
@@ -85149,7 +85233,7 @@ var ZXingHtml5QrcodeDecoder = function () {
   function localeWeekdaysParse(weekdayName, format, strict) {
     var i, mom, regex;
     if (this._weekdaysParseExact) {
-      return handleStrictParse$1.call(this, weekdayName, format, strict);
+      return handleStrictParse.call(this, weekdayName, format, strict);
     }
     if (!this._weekdaysParse) {
       this._weekdaysParse = [];
@@ -85189,7 +85273,7 @@ var ZXingHtml5QrcodeDecoder = function () {
     if (!this.isValid()) {
       return input != null ? this : NaN;
     }
-    var day = get(this, 'Day');
+    var day = get$2(this, 'Day');
     if (input != null) {
       input = parseWeekday(input, this.localeData());
       return this.add(input - day, 'd');
@@ -85309,6 +85393,298 @@ var ZXingHtml5QrcodeDecoder = function () {
     this._weekdaysStrictRegex = new RegExp('^(' + longPieces.join('|') + ')', 'i');
     this._weekdaysShortStrictRegex = new RegExp('^(' + shortPieces.join('|') + ')', 'i');
     this._weekdaysMinStrictRegex = new RegExp('^(' + minPieces.join('|') + ')', 'i');
+  }
+  function set(config) {
+    var prop, i;
+    clearMonthsParseCache(this, config);
+    clearWeekdaysParseCache(this, config);
+    for (i in config) {
+      if (hasOwnProp(config, i)) {
+        prop = config[i];
+        if (isFunction(prop)) {
+          this[i] = prop;
+        } else {
+          this['_' + i] = prop;
+        }
+      }
+    }
+    this._config = config;
+    // Lenient ordinal parsing accepts just a number in addition to
+    // number + (possibly) stuff coming from _dayOfMonthOrdinalParse.
+    // TODO: Remove "ordinalParse" fallback in next major release.
+    this._dayOfMonthOrdinalParseLenient = new RegExp((this._dayOfMonthOrdinalParse.source || this._ordinalParse.source) + '|' + /\d{1,2}/.source);
+  }
+  function mergeConfigs(parentConfig, childConfig) {
+    var res = extend({}, parentConfig),
+      prop;
+    for (prop in childConfig) {
+      if (hasOwnProp(childConfig, prop)) {
+        if (isObject(parentConfig[prop]) && isObject(childConfig[prop])) {
+          res[prop] = {};
+          extend(res[prop], parentConfig[prop]);
+          extend(res[prop], childConfig[prop]);
+        } else if (childConfig[prop] != null) {
+          res[prop] = childConfig[prop];
+        } else {
+          delete res[prop];
+        }
+      }
+    }
+    for (prop in parentConfig) {
+      if (hasOwnProp(parentConfig, prop) && !hasOwnProp(childConfig, prop) && isObject(parentConfig[prop])) {
+        // make sure changes to properties don't modify parent config
+        res[prop] = extend({}, res[prop]);
+      }
+    }
+    return res;
+  }
+  function Locale(config) {
+    if (config != null) {
+      this.set(config);
+    }
+  }
+  var keys;
+  if (Object.keys) {
+    keys = Object.keys;
+  } else {
+    keys = function (obj) {
+      var i,
+        res = [];
+      for (i in obj) {
+        if (hasOwnProp(obj, i)) {
+          res.push(i);
+        }
+      }
+      return res;
+    };
+  }
+  var defaultCalendar = {
+    sameDay: '[Today at] LT',
+    nextDay: '[Tomorrow at] LT',
+    nextWeek: 'dddd [at] LT',
+    lastDay: '[Yesterday at] LT',
+    lastWeek: '[Last] dddd [at] LT',
+    sameElse: 'L'
+  };
+  function calendar$1(key, mom, now) {
+    var output = this._calendar[key] || this._calendar['sameElse'];
+    return isFunction(output) ? output.call(mom, now) : output;
+  }
+  var defaultLongDateFormat = {
+    LTS: 'h:mm:ss A',
+    LT: 'h:mm A',
+    L: 'MM/DD/YYYY',
+    LL: 'MMMM D, YYYY',
+    LLL: 'MMMM D, YYYY h:mm A',
+    LLLL: 'dddd, MMMM D, YYYY h:mm A'
+  };
+  function longDateFormat(key) {
+    var format = this._longDateFormat[key],
+      formatUpper = this._longDateFormat[key.toUpperCase()],
+      formatCache = this._longDateFormatCache;
+    if (format || !formatUpper) {
+      return format;
+    }
+    if (formatCache && formatCache[key] && formatCache[key].formatUpper === formatUpper) {
+      return formatCache[key].format;
+    }
+    format = formatUpper.match(formattingTokens).map(function (tok) {
+      if (tok === 'MMMM' || tok === 'MM' || tok === 'DD' || tok === 'dddd') {
+        return tok.slice(1);
+      }
+      return tok;
+    }).join('');
+    if (!formatCache) {
+      formatCache = this._longDateFormatCache = {};
+    }
+    formatCache[key] = {
+      formatUpper: formatUpper,
+      format: format
+    };
+    return format;
+  }
+  var defaultInvalidDate = 'Invalid date';
+  function invalidDate() {
+    return this._invalidDate;
+  }
+  var defaultOrdinal = '%d',
+    defaultDayOfMonthOrdinalParse = /\d{1,2}/;
+  function ordinal(number) {
+    return this._ordinal.replace('%d', number);
+  }
+  var defaultRelativeTime = {
+    future: 'in %s',
+    past: '%s ago',
+    s: 'a few seconds',
+    ss: '%d seconds',
+    m: 'a minute',
+    mm: '%d minutes',
+    h: 'an hour',
+    hh: '%d hours',
+    d: 'a day',
+    dd: '%d days',
+    w: 'a week',
+    ww: '%d weeks',
+    M: 'a month',
+    MM: '%d months',
+    y: 'a year',
+    yy: '%d years'
+  };
+  function relativeTimeWithoutPostformat(number, withoutSuffix, string, isFuture) {
+    var output = this._relativeTime[string];
+    return isFunction(output) ? output(number, withoutSuffix, string, isFuture) : output.replace(/%d/i, number);
+  }
+  function relativeTime$1(number, withoutSuffix, string, isFuture) {
+    return this.postformat(relativeTimeWithoutPostformat.call(this, number, withoutSuffix, string, isFuture));
+  }
+  function pastFutureWithoutPostformat(diff, output) {
+    var format = this._relativeTime[diff > 0 ? 'future' : 'past'];
+    return isFunction(format) ? format(output) : format.replace(/%s/i, output);
+  }
+  function pastFuture(diff, output) {
+    return this.postformat(pastFutureWithoutPostformat.call(this, diff, output));
+  }
+  function createDate(y, m, d, h, M, s, ms) {
+    // can't just apply() to create a date:
+    // https://stackoverflow.com/q/181348
+    var date;
+    // the date constructor remaps years 0-99 to 1900-1999
+    if (y < 100 && y >= 0) {
+      // preserve leap years using a full 400 year cycle, then reset
+      date = new Date(y + 400, m, d, h, M, s, ms);
+      if (isFinite(date.getFullYear())) {
+        date.setFullYear(y);
+      }
+    } else {
+      date = new Date(y, m, d, h, M, s, ms);
+    }
+    return date;
+  }
+  function createUTCDate(y) {
+    var date, args;
+    // the Date.UTC function remaps years 0-99 to 1900-1999
+    if (y < 100 && y >= 0) {
+      args = Array.prototype.slice.call(arguments);
+      // preserve leap years using a full 400 year cycle, then reset
+      args[0] = y + 400;
+      date = new Date(Date.UTC.apply(null, args));
+      if (isFinite(date.getUTCFullYear())) {
+        date.setUTCFullYear(y);
+      }
+    } else {
+      date = new Date(Date.UTC.apply(null, arguments));
+    }
+    return date;
+  }
+
+  // start-of-first-week - start-of-year
+  function firstWeekOffset(year, dow, doy) {
+    var
+      // first-week day -- which january is always in the first week (4 for iso, 1 for other)
+      fwd = 7 + dow - doy,
+      // first-week day local weekday -- which local weekday is fwd
+      fwdlw = (7 + createUTCDate(year, 0, fwd).getUTCDay() - dow) % 7;
+    return -fwdlw + fwd - 1;
+  }
+
+  // https://en.wikipedia.org/wiki/ISO_week_date#Calculating_a_date_given_the_year.2C_week_number_and_weekday
+  function dayOfYearFromWeeks(year, week, weekday, dow, doy) {
+    var localWeekday = (7 + weekday - dow) % 7,
+      weekOffset = firstWeekOffset(year, dow, doy),
+      dayOfYear = 1 + 7 * (week - 1) + localWeekday + weekOffset,
+      resYear,
+      resDayOfYear;
+    if (dayOfYear <= 0) {
+      resYear = year - 1;
+      resDayOfYear = daysInYear(resYear) + dayOfYear;
+    } else if (dayOfYear > daysInYear(year)) {
+      resYear = year + 1;
+      resDayOfYear = dayOfYear - daysInYear(year);
+    } else {
+      resYear = year;
+      resDayOfYear = dayOfYear;
+    }
+    return {
+      year: resYear,
+      dayOfYear: resDayOfYear
+    };
+  }
+  function weekOfYearFromDayOfYear(year, dayOfYear, dow, doy) {
+    var weekOffset = firstWeekOffset(year, dow, doy),
+      week = Math.floor((dayOfYear - weekOffset - 1) / 7) + 1,
+      resWeek,
+      resYear;
+    if (week < 1) {
+      resYear = year - 1;
+      resWeek = week + weeksInYear(resYear, dow, doy);
+    } else if (week > weeksInYear(year, dow, doy)) {
+      resWeek = week - weeksInYear(year, dow, doy);
+      resYear = year + 1;
+    } else {
+      resYear = year;
+      resWeek = week;
+    }
+    return {
+      week: resWeek,
+      year: resYear
+    };
+  }
+  function weekOfYear(mom, dow, doy) {
+    return weekOfYearFromDayOfYear(mom.year(), mom.dayOfYear(), dow, doy);
+  }
+  function weekOfYearFromDate(year, month, date, dow, doy) {
+    var dayOfYear = Math.round((createUTCDate(year, month, date) - createUTCDate(year, 0, 1)) / 864e5) + 1;
+    return weekOfYearFromDayOfYear(year, dayOfYear, dow, doy);
+  }
+  function weeksInYear(year, dow, doy) {
+    var weekOffset = firstWeekOffset(year, dow, doy),
+      weekOffsetNext = firstWeekOffset(year + 1, dow, doy);
+    return (daysInYear(year) - weekOffset + weekOffsetNext) / 7;
+  }
+
+  // FORMATTING
+
+  addFormatToken('w', ['ww', 2], 'wo', 'week');
+  addFormatToken('W', ['WW', 2], 'Wo', 'isoWeek');
+
+  // PARSING
+
+  addRegexToken('w', match1to2, match1to2NoLeadingZero);
+  addRegexToken('ww', match1to2, match2);
+  addRegexToken('W', match1to2, match1to2NoLeadingZero);
+  addRegexToken('WW', match1to2, match2);
+  addWeekParseToken(['w', 'ww', 'W', 'WW'], function (input, week, config, token) {
+    week[token.substr(0, 1)] = toInt(input);
+  });
+
+  // HELPERS
+
+  // LOCALES
+
+  function localeWeek(mom) {
+    return weekOfYear(mom, this._week.dow, this._week.doy).week;
+  }
+  var defaultLocaleWeek = {
+    dow: 0,
+    // Sunday is the first day of the week.
+    doy: 6 // The week that contains Jan 6th is the first week of the year.
+  };
+  function localeFirstDayOfWeek() {
+    return this._week.dow;
+  }
+  function localeFirstDayOfYear() {
+    return this._week.doy;
+  }
+
+  // MOMENTS
+
+  function getSetWeek(input) {
+    var week = this.localeData().week(this);
+    return input == null ? week : this.add((input - week) * 7, 'd');
+  }
+  function getSetISOWeek(input) {
+    var week = weekOfYear(this, 1, 4).week;
+    return input == null ? week : this.add((input - week) * 7, 'd');
   }
 
   // FORMATTING
@@ -85483,27 +85859,42 @@ var ZXingHtml5QrcodeDecoder = function () {
     return globalLocale;
   }
   function isLocaleNameSane(name) {
-    // Prevent names that look like filesystem paths, i.e contain '/' or '\'
-    // Ensure name is available and function returns boolean
-    return !!(name && name.match('^[^/\\\\]*$'));
+    // Only canonical locale module names are safe to append to the require path.
+    return typeof name === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(name);
   }
   function loadLocale(name) {
     var oldLocale = null,
-      aliasedRequire;
+      aliasedRequire,
+      normalizedName;
+
+    // Preserve exact custom locale names before trying the canonical built-in name.
+    // Use hasOwnProp rather than a plain lookup so that names like "__proto__",
+    // "constructor", or "prototype" can't resolve to an inherited Object.prototype
+    // property instead of a real (or missing) locale entry.
+    if (hasOwnProp(locales, name)) {
+      return locales[name];
+    }
+    normalizedName = normalizeLocale(name);
+    if (hasOwnProp(locales, normalizedName)) {
+      return locales[normalizedName];
+    }
+
     // TODO: Find a better way to register and load all the locales in Node
-    if (locales[name] === undefined && "object" !== 'undefined' && module && module.exports && isLocaleNameSane(name)) {
+    if ( true && module && module.exports && isLocaleNameSane(normalizedName)) {
       try {
         oldLocale = globalLocale._abbr;
         aliasedRequire = undefined;
-        __webpack_require__(35358)("./" + name);
+        __webpack_require__(35358)("./" + normalizedName);
         getSetGlobalLocale(oldLocale);
       } catch (e) {
         // mark as not found to avoid repeating expensive file require call causing high CPU
         // when trying to find en-US, en_US, en-us for every format call
-        locales[name] = null; // null means not found
+        locales[normalizedName] = null; // null means not found
       }
     }
-    return locales[name];
+    if (hasOwnProp(locales, normalizedName)) {
+      return locales[normalizedName];
+    }
   }
 
   // This function will load locale and then set the global locale.  If
@@ -85575,16 +85966,18 @@ var ZXingHtml5QrcodeDecoder = function () {
     }
   }
   function updateLocale(name, config) {
+    var locale,
+      tmpLocale = loadLocale(name),
+      parentConfig = baseConfig;
+    if (tmpLocale != null) {
+      name = tmpLocale._abbr;
+    }
     if (config != null) {
-      var locale,
-        tmpLocale,
-        parentConfig = baseConfig;
       if (locales[name] != null && locales[name].parentLocale != null) {
         // Update existing child locale in-place to avoid memory-leaks
         locales[name].set(mergeConfigs(locales[name]._config, config));
       } else {
         // MERGE
-        tmpLocale = loadLocale(name);
         if (tmpLocale != null) {
           parentConfig = tmpLocale._config;
         }
@@ -85845,14 +86238,47 @@ var ZXingHtml5QrcodeDecoder = function () {
     }
     return c;
   }
-  function currentDateArray(config) {
+  function currentDateArray(config, now, forWeek) {
+    var hadWeekContext = Object.prototype.hasOwnProperty.call(config, '_isDefaultDatePartsForWeek'),
+      weekContext = config._isDefaultDatePartsForWeek;
+
     // hooks is actually the exported moment object
-    var nowValue = new Date(hooks.now());
+    config._isDefaultDatePartsForWeek = !!forWeek;
+    try {
+      return hooks._getDefaultDateParts(config, now, forWeek);
+    } finally {
+      if (hadWeekContext) {
+        config._isDefaultDatePartsForWeek = weekContext;
+      } else {
+        delete config._isDefaultDatePartsForWeek;
+      }
+    }
+  }
+  function currentDateNow(config) {
+    var now = config._defaultDatePartsNow;
+    if (!now) {
+      return hooks.now();
+    }
+    if (!now.hasValue) {
+      now.value = hooks.now();
+      now.hasValue = true;
+    }
+    return now.value;
+  }
+
+  // Internal hook for extensions that supply omitted calendar fields.
+  function getDefaultDateParts(config, now, forWeek) {
+    var useWeekDefaults = forWeek || config._isDefaultDatePartsForWeek,
+      nowValue = useWeekDefaults ? createLocal(now) : new Date(now);
+    if (useWeekDefaults) {
+      return [nowValue.year(), nowValue.month(), nowValue.date()];
+    }
     if (config._useUTC) {
       return [nowValue.getUTCFullYear(), nowValue.getUTCMonth(), nowValue.getUTCDate()];
     }
     return [nowValue.getFullYear(), nowValue.getMonth(), nowValue.getDate()];
   }
+  hooks._getDefaultDateParts = getDefaultDateParts;
 
   // convert an array to a date.
   // the array should mirror the parameters below
@@ -85862,22 +86288,27 @@ var ZXingHtml5QrcodeDecoder = function () {
     var i,
       date,
       input = [],
+      now,
       currentDate,
       expectedWeekday,
-      yearToUse;
+      yearToUse,
+      dateIsDefaulted;
     if (config._d) {
       return;
     }
-    currentDate = currentDateArray(config);
+    if (config._a[YEAR] == null || config._a[MONTH] == null || config._a[DATE] == null) {
+      now = currentDateNow(config);
+      currentDate = currentDateArray(config, now);
+    }
 
     //compute day of the year from weeks and weekdays
     if (config._w && config._a[DATE] == null && config._a[MONTH] == null) {
-      dayOfYearFromWeekInfo(config);
+      dayOfYearFromWeekInfo(config, currentDateArray(config, now, true));
     }
 
     //if the day of the year is set, figure out what it is
     if (config._dayOfYear != null) {
-      yearToUse = defaults(config._a[YEAR], currentDate[YEAR]);
+      yearToUse = config._a[YEAR] != null ? config._a[YEAR] : currentDate[YEAR];
       if (config._dayOfYear > daysInYear(yearToUse) || config._dayOfYear === 0) {
         getParsingFlags(config)._overflowDayOfYear = true;
       }
@@ -85885,6 +86316,7 @@ var ZXingHtml5QrcodeDecoder = function () {
       config._a[MONTH] = date.getUTCMonth();
       config._a[DATE] = date.getUTCDate();
     }
+    dateIsDefaulted = config._a[YEAR] == null || config._a[MONTH] == null || config._a[DATE] == null;
 
     // Default to current date.
     // * if no year, month, day of month are given, default to today
@@ -85918,11 +86350,11 @@ var ZXingHtml5QrcodeDecoder = function () {
     }
 
     // check for mismatching day of week
-    if (config._w && typeof config._w.d !== 'undefined' && config._w.d !== expectedWeekday) {
+    if (config._w && typeof config._w.d !== 'undefined' && !dateIsDefaulted && config._w.d !== expectedWeekday) {
       getParsingFlags(config).weekdayMismatch = true;
     }
   }
-  function dayOfYearFromWeekInfo(config) {
+  function dayOfYearFromWeekInfo(config, currentDate) {
     var w, weekYear, week, weekday, dow, doy, temp, weekdayOverflow, curWeek;
     w = config._w;
     if (w.GG != null || w.W != null || w.E != null) {
@@ -85933,7 +86365,7 @@ var ZXingHtml5QrcodeDecoder = function () {
       // how we interpret now (local, utc, fixed offset). So create
       // a now version of current config (take local/utc/offset flags, and
       // create now).
-      weekYear = defaults(w.GG, config._a[YEAR], weekOfYear(createLocal(), 1, 4).year);
+      weekYear = defaults(w.GG, config._a[YEAR], weekOfYearFromDate(currentDate[YEAR], currentDate[MONTH], currentDate[DATE], 1, 4).year);
       week = defaults(w.W, 1);
       weekday = defaults(w.E, 1);
       if (weekday < 1 || weekday > 7) {
@@ -85942,7 +86374,7 @@ var ZXingHtml5QrcodeDecoder = function () {
     } else {
       dow = config._locale._week.dow;
       doy = config._locale._week.doy;
-      curWeek = weekOfYear(createLocal(), dow, doy);
+      curWeek = weekOfYearFromDate(currentDate[YEAR], currentDate[MONTH], currentDate[DATE], dow, doy);
       weekYear = defaults(w.gg, config._a[YEAR], curWeek.year);
 
       // Default to current week.
@@ -86088,6 +86520,7 @@ var ZXingHtml5QrcodeDecoder = function () {
       currentScore,
       validFormatFound,
       bestFormatIsValid = false,
+      defaultDatePartsNow = {},
       configfLen = config._f.length;
     if (configfLen === 0) {
       getParsingFlags(config).invalidFormat = true;
@@ -86101,9 +86534,10 @@ var ZXingHtml5QrcodeDecoder = function () {
       if (config._useUTC != null) {
         tempConfig._useUTC = config._useUTC;
       }
+      tempConfig._defaultDatePartsNow = defaultDatePartsNow;
       tempConfig._f = config._f[i];
       configFromStringAndFormat(tempConfig);
-      if (isValid(tempConfig)) {
+      if (isValid$2(tempConfig)) {
         validFormatFound = true;
       }
 
@@ -86155,7 +86589,7 @@ var ZXingHtml5QrcodeDecoder = function () {
       format = config._f;
     config._locale = config._locale || getLocale(config._l);
     if (input === null || format === undefined && input === '') {
-      return createInvalid({
+      return createInvalid$1({
         nullInput: true
       });
     }
@@ -86173,7 +86607,7 @@ var ZXingHtml5QrcodeDecoder = function () {
     } else {
       configFromInput(config);
     }
-    if (!isValid(config)) {
+    if (!isValid$2(config)) {
       config._d = null;
     }
     return config;
@@ -86231,7 +86665,7 @@ var ZXingHtml5QrcodeDecoder = function () {
       if (this.isValid() && other.isValid()) {
         return other < this ? this : other;
       } else {
-        return createInvalid();
+        return createInvalid$1();
       }
     }),
     prototypeMax = deprecate('moment().max is deprecated, use moment.min instead. http://momentjs.com/guides/#/warnings/min-max/', function () {
@@ -86239,7 +86673,7 @@ var ZXingHtml5QrcodeDecoder = function () {
       if (this.isValid() && other.isValid()) {
         return other > this ? this : other;
       } else {
-        return createInvalid();
+        return createInvalid$1();
       }
     });
 
@@ -86256,9 +86690,17 @@ var ZXingHtml5QrcodeDecoder = function () {
     if (!moments.length) {
       return createLocal();
     }
-    res = moments[0];
-    for (i = 1; i < moments.length; ++i) {
-      if (!moments[i].isValid() || moments[i][fn](res)) {
+    for (i = 0; i < moments.length; ++i) {
+      if (isMoment(moments[i])) {
+        res = moments[i];
+        break;
+      }
+    }
+    if (!res) {
+      return createInvalid$1();
+    }
+    for (++i; i < moments.length; ++i) {
+      if (isMoment(moments[i]) && (!moments[i].isValid() || moments[i][fn](res))) {
         res = moments[i];
       }
     }
@@ -86303,7 +86745,7 @@ var ZXingHtml5QrcodeDecoder = function () {
   function isValid$1() {
     return this._isValid;
   }
-  function createInvalid$1() {
+  function createInvalid() {
     return createDuration(NaN);
   }
   function Duration(duration) {
@@ -86354,7 +86796,7 @@ var ZXingHtml5QrcodeDecoder = function () {
       diffs = 0,
       i;
     for (i = 0; i < len; i++) {
-      if (dontConvert && array1[i] !== array2[i] || !dontConvert && toInt(array1[i]) !== toInt(array2[i])) {
+      if (toInt(array1[i]) !== toInt(array2[i])) {
         diffs++;
       }
     }
@@ -86382,8 +86824,12 @@ var ZXingHtml5QrcodeDecoder = function () {
   addRegexToken('Z', matchShortOffset);
   addRegexToken('ZZ', matchShortOffset);
   addParseToken(['Z', 'ZZ'], function (input, array, config) {
+    var offset = offsetFromString(matchShortOffset, input);
     config._useUTC = true;
-    config._tzm = offsetFromString(matchShortOffset, input);
+    config._tzm = offset;
+    if (offset === null) {
+      getParsingFlags(config).invalidOffset = input;
+    }
   });
 
   // HELPERS
@@ -86403,6 +86849,9 @@ var ZXingHtml5QrcodeDecoder = function () {
     chunk = matches[matches.length - 1] || [];
     parts = (chunk + '').match(chunkOffset) || ['-', 0, 0];
     minutes = +(parts[1] * 60) + toInt(parts[2]);
+    if (toInt(parts[2]) > 59 || (parts[0] === '+' ? minutes > 14 * 60 : minutes > 12 * 60)) {
+      return null;
+    }
     return minutes === 0 ? 0 : parts[0] === '+' ? minutes : -minutes;
   }
 
@@ -86469,7 +86918,7 @@ var ZXingHtml5QrcodeDecoder = function () {
       }
       if (offset !== input) {
         if (!keepLocalTime || this._changeInProgress) {
-          addSubtract(this, createDuration(input - offset, 'm'), 1, false);
+          addSubtract$1(this, createDuration(input - offset, 'm'), 1, false);
         } else if (!this._changeInProgress) {
           this._changeInProgress = true;
           hooks.updateOffset(this, true);
@@ -86620,7 +87069,7 @@ var ZXingHtml5QrcodeDecoder = function () {
     return ret;
   }
   createDuration.fn = Duration.prototype;
-  createDuration.invalid = createInvalid$1;
+  createDuration.invalid = createInvalid;
   function parseIso(inp, sign) {
     // We'd normally use ~~inp for this, but unfortunately it also
     // converts floats to ints.
@@ -86669,11 +87118,11 @@ var ZXingHtml5QrcodeDecoder = function () {
         period = tmp;
       }
       dur = createDuration(val, period);
-      addSubtract(this, dur, direction);
+      addSubtract$1(this, dur, direction);
       return this;
     };
   }
-  function addSubtract(mom, duration, isAdding, updateOffset) {
+  function addSubtract$1(mom, duration, isAdding, updateOffset) {
     var milliseconds = duration._milliseconds,
       days = absRound(duration._days),
       months = absRound(duration._months);
@@ -86683,10 +87132,10 @@ var ZXingHtml5QrcodeDecoder = function () {
     }
     updateOffset = updateOffset == null ? true : updateOffset;
     if (months) {
-      setMonth(mom, get(mom, 'Month') + months * isAdding);
+      setMonth(mom, get$2(mom, 'Month') + months * isAdding);
     }
     if (days) {
-      set$1(mom, 'Date', get(mom, 'Date') + days * isAdding);
+      set$1(mom, 'Date', get$2(mom, 'Date') + days * isAdding);
     }
     if (milliseconds) {
       mom._d.setTime(mom._d.valueOf() + milliseconds * isAdding);
@@ -86695,8 +87144,8 @@ var ZXingHtml5QrcodeDecoder = function () {
       hooks.updateOffset(mom, days || months);
     }
   }
-  var add = createAdder(1, 'add'),
-    subtract = createAdder(-1, 'subtract');
+  var add$1 = createAdder(1, 'add'),
+    subtract$1 = createAdder(-1, 'subtract');
   function isString(input) {
     return typeof input === 'string' || input instanceof String;
   }
@@ -86744,7 +87193,7 @@ var ZXingHtml5QrcodeDecoder = function () {
     var diff = myMoment.diff(now, 'days', true);
     return diff < -6 ? 'sameElse' : diff < -1 ? 'lastWeek' : diff < 0 ? 'lastDay' : diff < 1 ? 'sameDay' : diff < 2 ? 'nextDay' : diff < 7 ? 'nextWeek' : 'sameElse';
   }
-  function calendar$1(time, formats) {
+  function calendar(time, formats) {
     // Support for single parameter, formats only overload to the calendar function
     if (arguments.length === 1) {
       if (!arguments[0]) {
@@ -86766,7 +87215,7 @@ var ZXingHtml5QrcodeDecoder = function () {
       output = formats && (isFunction(formats[format]) ? formats[format].call(this, now) : formats[format]);
     return this.format(output || this.localeData().calendar(format, this, createLocal(now)));
   }
-  function clone() {
+  function clone$1() {
     return new Moment(this);
   }
   function isAfter(input, units) {
@@ -86898,7 +87347,7 @@ var ZXingHtml5QrcodeDecoder = function () {
   function toString() {
     return this.clone().locale('en').format('ddd MMM DD YYYY HH:mm:ss [GMT]ZZ');
   }
-  function toISOString(keepOffset) {
+  function toISOString$1(keepOffset) {
     if (!this.isValid()) {
       return null;
     }
@@ -87009,7 +87458,7 @@ var ZXingHtml5QrcodeDecoder = function () {
     MS_PER_400_YEARS = (365 * 400 + 97) * 24 * MS_PER_HOUR;
 
   // actual modulo - handles negative numbers (for dates before 1970):
-  function mod$1(dividend, divisor) {
+  function mod(dividend, divisor) {
     return (dividend % divisor + divisor) % divisor;
   }
   function localStartOfDate(y, m, d) {
@@ -87059,15 +87508,15 @@ var ZXingHtml5QrcodeDecoder = function () {
         break;
       case 'hour':
         time = this._d.valueOf();
-        time -= mod$1(time + (this._isUTC ? 0 : this.utcOffset() * MS_PER_MINUTE), MS_PER_HOUR);
+        time -= mod(time + (this._isUTC ? 0 : this.utcOffset() * MS_PER_MINUTE), MS_PER_HOUR);
         break;
       case 'minute':
         time = this._d.valueOf();
-        time -= mod$1(time, MS_PER_MINUTE);
+        time -= mod(time, MS_PER_MINUTE);
         break;
       case 'second':
         time = this._d.valueOf();
-        time -= mod$1(time, MS_PER_SECOND);
+        time -= mod(time, MS_PER_SECOND);
         break;
     }
     this._d.setTime(time);
@@ -87103,22 +87552,22 @@ var ZXingHtml5QrcodeDecoder = function () {
         break;
       case 'hour':
         time = this._d.valueOf();
-        time += MS_PER_HOUR - mod$1(time + (this._isUTC ? 0 : this.utcOffset() * MS_PER_MINUTE), MS_PER_HOUR) - 1;
+        time += MS_PER_HOUR - mod(time + (this._isUTC ? 0 : this.utcOffset() * MS_PER_MINUTE), MS_PER_HOUR) - 1;
         break;
       case 'minute':
         time = this._d.valueOf();
-        time += MS_PER_MINUTE - mod$1(time, MS_PER_MINUTE) - 1;
+        time += MS_PER_MINUTE - mod(time, MS_PER_MINUTE) - 1;
         break;
       case 'second':
         time = this._d.valueOf();
-        time += MS_PER_SECOND - mod$1(time, MS_PER_SECOND) - 1;
+        time += MS_PER_SECOND - mod(time, MS_PER_SECOND) - 1;
         break;
     }
     this._d.setTime(time);
     hooks.updateOffset(this, true);
     return this;
   }
-  function valueOf() {
+  function valueOf$1() {
     return this._d.valueOf() - (this._offset || 0) * 60000;
   }
   function unix() {
@@ -87147,8 +87596,8 @@ var ZXingHtml5QrcodeDecoder = function () {
     // new Date(NaN).toJSON() === null
     return this.isValid() ? this.toISOString() : null;
   }
-  function isValid$2() {
-    return isValid(this);
+  function isValid() {
+    return isValid$2(this);
   }
   function parsingFlags() {
     return extend({}, getParsingFlags(this));
@@ -87268,7 +87717,7 @@ var ZXingHtml5QrcodeDecoder = function () {
     }
   }
   function localeErasConvertYear(era, year) {
-    var dir = era.since <= era.until ? +1 : -1;
+    var dir = era.since <= era.until ? 1 : -1;
     if (year === undefined) {
       return hooks(era.since).year();
     } else {
@@ -87333,7 +87782,7 @@ var ZXingHtml5QrcodeDecoder = function () {
       val,
       eras = this.localeData().eras();
     for (i = 0, l = eras.length; i < l; ++i) {
-      dir = eras[i].since <= eras[i].until ? +1 : -1;
+      dir = eras[i].since <= eras[i].until ? 1 : -1;
 
       // truncate time
       val = this.clone().startOf('day').valueOf();
@@ -87624,93 +88073,93 @@ var ZXingHtml5QrcodeDecoder = function () {
   function getZoneName() {
     return this._isUTC ? 'Coordinated Universal Time' : '';
   }
-  var proto = Moment.prototype;
-  proto.add = add;
-  proto.calendar = calendar$1;
-  proto.clone = clone;
-  proto.diff = diff;
-  proto.endOf = endOf;
-  proto.format = format;
-  proto.from = from;
-  proto.fromNow = fromNow;
-  proto.to = to;
-  proto.toNow = toNow;
-  proto.get = stringGet;
-  proto.invalidAt = invalidAt;
-  proto.isAfter = isAfter;
-  proto.isBefore = isBefore;
-  proto.isBetween = isBetween;
-  proto.isSame = isSame;
-  proto.isSameOrAfter = isSameOrAfter;
-  proto.isSameOrBefore = isSameOrBefore;
-  proto.isValid = isValid$2;
-  proto.lang = lang;
-  proto.locale = locale;
-  proto.localeData = localeData;
-  proto.max = prototypeMax;
-  proto.min = prototypeMin;
-  proto.parsingFlags = parsingFlags;
-  proto.set = stringSet;
-  proto.startOf = startOf;
-  proto.subtract = subtract;
-  proto.toArray = toArray;
-  proto.toObject = toObject;
-  proto.toDate = toDate;
-  proto.toISOString = toISOString;
-  proto.inspect = inspect;
+  var proto$2 = Moment.prototype;
+  proto$2.add = add$1;
+  proto$2.calendar = calendar;
+  proto$2.clone = clone$1;
+  proto$2.diff = diff;
+  proto$2.endOf = endOf;
+  proto$2.format = format;
+  proto$2.from = from;
+  proto$2.fromNow = fromNow;
+  proto$2.to = to;
+  proto$2.toNow = toNow;
+  proto$2.get = stringGet;
+  proto$2.invalidAt = invalidAt;
+  proto$2.isAfter = isAfter;
+  proto$2.isBefore = isBefore;
+  proto$2.isBetween = isBetween;
+  proto$2.isSame = isSame;
+  proto$2.isSameOrAfter = isSameOrAfter;
+  proto$2.isSameOrBefore = isSameOrBefore;
+  proto$2.isValid = isValid;
+  proto$2.lang = lang;
+  proto$2.locale = locale;
+  proto$2.localeData = localeData;
+  proto$2.max = prototypeMax;
+  proto$2.min = prototypeMin;
+  proto$2.parsingFlags = parsingFlags;
+  proto$2.set = stringSet;
+  proto$2.startOf = startOf;
+  proto$2.subtract = subtract$1;
+  proto$2.toArray = toArray;
+  proto$2.toObject = toObject;
+  proto$2.toDate = toDate;
+  proto$2.toISOString = toISOString$1;
+  proto$2.inspect = inspect;
   if (typeof Symbol !== 'undefined' && Symbol.for != null) {
-    proto[Symbol.for('nodejs.util.inspect.custom')] = function () {
+    proto$2[Symbol.for('nodejs.util.inspect.custom')] = function () {
       return 'Moment<' + this.format() + '>';
     };
   }
-  proto.toJSON = toJSON;
-  proto.toString = toString;
-  proto.unix = unix;
-  proto.valueOf = valueOf;
-  proto.creationData = creationData;
-  proto.eraName = getEraName;
-  proto.eraNarrow = getEraNarrow;
-  proto.eraAbbr = getEraAbbr;
-  proto.eraYear = getEraYear;
-  proto.year = getSetYear;
-  proto.isLeapYear = getIsLeapYear;
-  proto.weekYear = getSetWeekYear;
-  proto.isoWeekYear = getSetISOWeekYear;
-  proto.quarter = proto.quarters = getSetQuarter;
-  proto.month = getSetMonth;
-  proto.daysInMonth = getDaysInMonth;
-  proto.week = proto.weeks = getSetWeek;
-  proto.isoWeek = proto.isoWeeks = getSetISOWeek;
-  proto.weeksInYear = getWeeksInYear;
-  proto.weeksInWeekYear = getWeeksInWeekYear;
-  proto.isoWeeksInYear = getISOWeeksInYear;
-  proto.isoWeeksInISOWeekYear = getISOWeeksInISOWeekYear;
-  proto.date = getSetDayOfMonth;
-  proto.day = proto.days = getSetDayOfWeek;
-  proto.weekday = getSetLocaleDayOfWeek;
-  proto.isoWeekday = getSetISODayOfWeek;
-  proto.dayOfYear = getSetDayOfYear;
-  proto.hour = proto.hours = getSetHour;
-  proto.minute = proto.minutes = getSetMinute;
-  proto.second = proto.seconds = getSetSecond;
-  proto.millisecond = proto.milliseconds = getSetMillisecond;
-  proto.utcOffset = getSetOffset;
-  proto.utc = setOffsetToUTC;
-  proto.local = setOffsetToLocal;
-  proto.parseZone = setOffsetToParsedOffset;
-  proto.hasAlignedHourOffset = hasAlignedHourOffset;
-  proto.isDST = isDaylightSavingTime;
-  proto.isLocal = isLocal;
-  proto.isUtcOffset = isUtcOffset;
-  proto.isUtc = isUtc;
-  proto.isUTC = isUtc;
-  proto.zoneAbbr = getZoneAbbr;
-  proto.zoneName = getZoneName;
-  proto.dates = deprecate('dates accessor is deprecated. Use date instead.', getSetDayOfMonth);
-  proto.months = deprecate('months accessor is deprecated. Use month instead', getSetMonth);
-  proto.years = deprecate('years accessor is deprecated. Use year instead', getSetYear);
-  proto.zone = deprecate('moment().zone is deprecated, use moment().utcOffset instead. http://momentjs.com/guides/#/warnings/zone/', getSetZone);
-  proto.isDSTShifted = deprecate('isDSTShifted is deprecated. See http://momentjs.com/guides/#/warnings/dst-shifted/ for more information', isDaylightSavingTimeShifted);
+  proto$2.toJSON = toJSON;
+  proto$2.toString = toString;
+  proto$2.unix = unix;
+  proto$2.valueOf = valueOf$1;
+  proto$2.creationData = creationData;
+  proto$2.eraName = getEraName;
+  proto$2.eraNarrow = getEraNarrow;
+  proto$2.eraAbbr = getEraAbbr;
+  proto$2.eraYear = getEraYear;
+  proto$2.year = getSetYear;
+  proto$2.isLeapYear = getIsLeapYear;
+  proto$2.weekYear = getSetWeekYear;
+  proto$2.isoWeekYear = getSetISOWeekYear;
+  proto$2.quarter = proto$2.quarters = getSetQuarter;
+  proto$2.month = getSetMonth;
+  proto$2.daysInMonth = getDaysInMonth;
+  proto$2.week = proto$2.weeks = getSetWeek;
+  proto$2.isoWeek = proto$2.isoWeeks = getSetISOWeek;
+  proto$2.weeksInYear = getWeeksInYear;
+  proto$2.weeksInWeekYear = getWeeksInWeekYear;
+  proto$2.isoWeeksInYear = getISOWeeksInYear;
+  proto$2.isoWeeksInISOWeekYear = getISOWeeksInISOWeekYear;
+  proto$2.date = getSetDayOfMonth;
+  proto$2.day = proto$2.days = getSetDayOfWeek;
+  proto$2.weekday = getSetLocaleDayOfWeek;
+  proto$2.isoWeekday = getSetISODayOfWeek;
+  proto$2.dayOfYear = getSetDayOfYear;
+  proto$2.hour = proto$2.hours = getSetHour;
+  proto$2.minute = proto$2.minutes = getSetMinute;
+  proto$2.second = proto$2.seconds = getSetSecond;
+  proto$2.millisecond = proto$2.milliseconds = getSetMillisecond;
+  proto$2.utcOffset = getSetOffset;
+  proto$2.utc = setOffsetToUTC;
+  proto$2.local = setOffsetToLocal;
+  proto$2.parseZone = setOffsetToParsedOffset;
+  proto$2.hasAlignedHourOffset = hasAlignedHourOffset;
+  proto$2.isDST = isDaylightSavingTime;
+  proto$2.isLocal = isLocal;
+  proto$2.isUtcOffset = isUtcOffset;
+  proto$2.isUtc = isUtc;
+  proto$2.isUTC = isUtc;
+  proto$2.zoneAbbr = getZoneAbbr;
+  proto$2.zoneName = getZoneName;
+  proto$2.dates = deprecate('dates accessor is deprecated. Use date instead.', getSetDayOfMonth);
+  proto$2.months = deprecate('months accessor is deprecated. Use month instead', getSetMonth);
+  proto$2.years = deprecate('years accessor is deprecated. Use year instead', getSetYear);
+  proto$2.zone = deprecate('moment().zone is deprecated, use moment().utcOffset instead. http://momentjs.com/guides/#/warnings/zone/', getSetZone);
+  proto$2.isDSTShifted = deprecate('isDSTShifted is deprecated. See http://momentjs.com/guides/#/warnings/dst-shifted/ for more information', isDaylightSavingTimeShifted);
   function createUnix(input) {
     return createLocal(input * 1000);
   }
@@ -87721,13 +88170,13 @@ var ZXingHtml5QrcodeDecoder = function () {
     return string;
   }
   var proto$1 = Locale.prototype;
-  proto$1.calendar = calendar;
+  proto$1.calendar = calendar$1;
   proto$1.longDateFormat = longDateFormat;
   proto$1.invalidDate = invalidDate;
   proto$1.ordinal = ordinal;
   proto$1.preparse = preParsePostFormat;
   proto$1.postformat = preParsePostFormat;
-  proto$1.relativeTime = relativeTime;
+  proto$1.relativeTime = relativeTime$1;
   proto$1.pastFuture = pastFuture;
   proto$1.set = set;
   proto$1.eras = localeEras;
@@ -87856,7 +88305,7 @@ var ZXingHtml5QrcodeDecoder = function () {
   hooks.lang = deprecate('moment.lang is deprecated. Use moment.locale instead.', getSetGlobalLocale);
   hooks.langData = deprecate('moment.langData is deprecated. Use moment.localeData instead.', getLocale);
   var mathAbs = Math.abs;
-  function abs() {
+  function abs$1() {
     var data = this._data;
     this._milliseconds = mathAbs(this._milliseconds);
     this._days = mathAbs(this._days);
@@ -87869,7 +88318,7 @@ var ZXingHtml5QrcodeDecoder = function () {
     data.years = mathAbs(data.years);
     return this;
   }
-  function addSubtract$1(duration, input, value, direction) {
+  function addSubtract(duration, input, value, direction) {
     var other = createDuration(input, value);
     duration._milliseconds += direction * other._milliseconds;
     duration._days += direction * other._days;
@@ -87878,13 +88327,13 @@ var ZXingHtml5QrcodeDecoder = function () {
   }
 
   // supports only 2.0-style add(1, 's') or add(duration)
-  function add$1(input, value) {
-    return addSubtract$1(this, input, value, 1);
+  function add(input, value) {
+    return addSubtract(this, input, value, 1);
   }
 
   // supports only 2.0-style subtract(1, 's') or subtract(duration)
-  function subtract$1(input, value) {
-    return addSubtract$1(this, input, value, -1);
+  function subtract(input, value) {
+    return addSubtract(this, input, value, -1);
   }
   function absCeil(number) {
     if (number < 0) {
@@ -88000,11 +88449,11 @@ var ZXingHtml5QrcodeDecoder = function () {
     asMonths = makeAs('M'),
     asQuarters = makeAs('Q'),
     asYears = makeAs('y'),
-    valueOf$1 = asMilliseconds;
-  function clone$1() {
+    valueOf = asMilliseconds;
+  function clone() {
     return createDuration(this);
   }
-  function get$2(units) {
+  function get(units) {
     units = normalizeUnits(units);
     return this.isValid() ? this[units + 's']() : NaN;
   }
@@ -88042,9 +88491,9 @@ var ZXingHtml5QrcodeDecoder = function () {
 
   // helper function for moment.fn.from, moment.fn.fromNow, and moment.duration.fn.humanize
   function substituteTimeAgo(string, number, withoutSuffix, isFuture, locale) {
-    return locale.relativeTime(number || 1, !!withoutSuffix, string, isFuture);
+    return relativeTimeWithoutPostformat.call(locale, number || 1, !!withoutSuffix, string, isFuture);
   }
-  function relativeTime$1(posNegDuration, withoutSuffix, thresholds, locale) {
+  function relativeTime(posNegDuration, withoutSuffix, thresholds, locale) {
     var duration = createDuration(posNegDuration).abs(),
       seconds = round(duration.as('s')),
       minutes = round(duration.as('m')),
@@ -88106,23 +88555,23 @@ var ZXingHtml5QrcodeDecoder = function () {
       withSuffix = argWithSuffix;
     }
     if (typeof argThresholds === 'object') {
-      th = Object.assign({}, thresholds, argThresholds);
+      th = extend(extend({}, thresholds), argThresholds || {});
       if (argThresholds.s != null && argThresholds.ss == null) {
         th.ss = argThresholds.s - 1;
       }
     }
     locale = this.localeData();
-    output = relativeTime$1(this, !withSuffix, th, locale);
+    output = relativeTime(this, !withSuffix, th, locale);
     if (withSuffix) {
-      output = locale.pastFuture(+this, output);
+      output = pastFutureWithoutPostformat.call(locale, +this, output);
     }
     return locale.postformat(output);
   }
-  var abs$1 = Math.abs;
+  var abs = Math.abs;
   function sign(x) {
     return (x > 0) - (x < 0) || +x;
   }
-  function toISOString$1() {
+  function toISOString() {
     // for ISO strings we do not use the normal bubbling rules:
     //  * milliseconds bubble up until they become hours
     //  * days do not bubble at all
@@ -88133,9 +88582,9 @@ var ZXingHtml5QrcodeDecoder = function () {
     if (!this.isValid()) {
       return this.localeData().invalidDate();
     }
-    var seconds = abs$1(this._milliseconds) / 1000,
-      days = abs$1(this._days),
-      months = abs$1(this._months),
+    var seconds = abs(this._milliseconds) / 1000,
+      days = abs(this._days),
+      months = abs(this._months),
       minutes,
       hours,
       years,
@@ -88169,41 +88618,41 @@ var ZXingHtml5QrcodeDecoder = function () {
     hmsSign = sign(this._milliseconds) !== sign(total) ? '-' : '';
     return totalSign + 'P' + (years ? ymSign + years + 'Y' : '') + (months ? ymSign + months + 'M' : '') + (days ? daysSign + days + 'D' : '') + (hours || minutes || seconds ? 'T' : '') + (hours ? hmsSign + hours + 'H' : '') + (minutes ? hmsSign + minutes + 'M' : '') + (seconds ? hmsSign + s + 'S' : '');
   }
-  var proto$2 = Duration.prototype;
-  proto$2.isValid = isValid$1;
-  proto$2.abs = abs;
-  proto$2.add = add$1;
-  proto$2.subtract = subtract$1;
-  proto$2.as = as;
-  proto$2.asMilliseconds = asMilliseconds;
-  proto$2.asSeconds = asSeconds;
-  proto$2.asMinutes = asMinutes;
-  proto$2.asHours = asHours;
-  proto$2.asDays = asDays;
-  proto$2.asWeeks = asWeeks;
-  proto$2.asMonths = asMonths;
-  proto$2.asQuarters = asQuarters;
-  proto$2.asYears = asYears;
-  proto$2.valueOf = valueOf$1;
-  proto$2._bubble = bubble;
-  proto$2.clone = clone$1;
-  proto$2.get = get$2;
-  proto$2.milliseconds = milliseconds;
-  proto$2.seconds = seconds;
-  proto$2.minutes = minutes;
-  proto$2.hours = hours;
-  proto$2.days = days;
-  proto$2.weeks = weeks;
-  proto$2.months = months;
-  proto$2.years = years;
-  proto$2.humanize = humanize;
-  proto$2.toISOString = toISOString$1;
-  proto$2.toString = toISOString$1;
-  proto$2.toJSON = toISOString$1;
-  proto$2.locale = locale;
-  proto$2.localeData = localeData;
-  proto$2.toIsoString = deprecate('toIsoString() is deprecated. Please use toISOString() instead (notice the capitals)', toISOString$1);
-  proto$2.lang = lang;
+  var proto = Duration.prototype;
+  proto.isValid = isValid$1;
+  proto.abs = abs$1;
+  proto.add = add;
+  proto.subtract = subtract;
+  proto.as = as;
+  proto.asMilliseconds = asMilliseconds;
+  proto.asSeconds = asSeconds;
+  proto.asMinutes = asMinutes;
+  proto.asHours = asHours;
+  proto.asDays = asDays;
+  proto.asWeeks = asWeeks;
+  proto.asMonths = asMonths;
+  proto.asQuarters = asQuarters;
+  proto.asYears = asYears;
+  proto.valueOf = valueOf;
+  proto._bubble = bubble;
+  proto.clone = clone;
+  proto.get = get;
+  proto.milliseconds = milliseconds;
+  proto.seconds = seconds;
+  proto.minutes = minutes;
+  proto.hours = hours;
+  proto.days = days;
+  proto.weeks = weeks;
+  proto.months = months;
+  proto.years = years;
+  proto.humanize = humanize;
+  proto.toISOString = toISOString;
+  proto.toString = toISOString;
+  proto.toJSON = toISOString;
+  proto.locale = locale;
+  proto.localeData = localeData;
+  proto.toIsoString = deprecate('toIsoString() is deprecated. Please use toISOString() instead (notice the capitals)', toISOString);
+  proto.lang = lang;
 
   // FORMATTING
 
@@ -88223,9 +88672,9 @@ var ZXingHtml5QrcodeDecoder = function () {
 
   //! moment.js
 
-  hooks.version = '2.30.1';
+  hooks.version = '2.31.0';
   setHookCallback(createLocal);
-  hooks.fn = proto;
+  hooks.fn = proto$2;
   hooks.min = min;
   hooks.max = max;
   hooks.now = now;
@@ -88234,7 +88683,7 @@ var ZXingHtml5QrcodeDecoder = function () {
   hooks.months = listMonths;
   hooks.isDate = isDate;
   hooks.locale = getSetGlobalLocale;
-  hooks.invalid = createInvalid;
+  hooks.invalid = createInvalid$1;
   hooks.duration = createDuration;
   hooks.isMoment = isMoment;
   hooks.weekdays = listWeekdays;
@@ -88251,7 +88700,7 @@ var ZXingHtml5QrcodeDecoder = function () {
   hooks.relativeTimeRounding = getSetRelativeTimeRounding;
   hooks.relativeTimeThreshold = getSetRelativeTimeThreshold;
   hooks.calendarFormat = getCalendarFormat;
-  hooks.prototype = proto;
+  hooks.prototype = proto$2;
 
   // currently HTML5 input type only supports 24-hour formats
   hooks.HTML5_FMT = {
@@ -385932,7 +386381,7 @@ function decode(qs) {
   let pairs = qs.split('&');
   for (let i = 0, l = pairs.length; i < l; i++) {
     let pair = pairs[i].split('=');
-    qry[decodeURIComponent(pair[0])] = decodeURIComponent(pair[1]);
+    qry[decodeURIComponent(pair[0])] = decodeURIComponent(pair.slice(1).join('='));
   }
   return qry;
 }
@@ -386069,8 +386518,6 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   NodeWebSocket: () => (/* reexport safe */ _transports_websocket_node_js__WEBPACK_IMPORTED_MODULE_8__.WS),
 /* harmony export */   NodeXHR: () => (/* reexport safe */ _transports_polling_xhr_node_js__WEBPACK_IMPORTED_MODULE_7__.XHR),
 /* harmony export */   Socket: () => (/* reexport safe */ _socket_js__WEBPACK_IMPORTED_MODULE_0__.Socket),
-/* harmony export */   SocketWithUpgrade: () => (/* reexport safe */ _socket_js__WEBPACK_IMPORTED_MODULE_0__.SocketWithUpgrade),
-/* harmony export */   SocketWithoutUpgrade: () => (/* reexport safe */ _socket_js__WEBPACK_IMPORTED_MODULE_0__.SocketWithoutUpgrade),
 /* harmony export */   Transport: () => (/* reexport safe */ _transport_js__WEBPACK_IMPORTED_MODULE_1__.Transport),
 /* harmony export */   TransportError: () => (/* reexport safe */ _transport_js__WEBPACK_IMPORTED_MODULE_1__.TransportError),
 /* harmony export */   WebSocket: () => (/* reexport safe */ _transports_websocket_node_js__WEBPACK_IMPORTED_MODULE_8__.WS),
@@ -386092,7 +386539,6 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _transports_polling_xhr_node_js__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./transports/polling-xhr.js */ 66700);
 /* harmony import */ var _transports_websocket_node_js__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./transports/websocket.js */ 63151);
 /* harmony import */ var _transports_webtransport_js__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./transports/webtransport.js */ 3089);
-
 
 
 const protocol = _socket_js__WEBPACK_IMPORTED_MODULE_0__.Socket.protocol;
@@ -386119,9 +386565,7 @@ const protocol = _socket_js__WEBPACK_IMPORTED_MODULE_0__.Socket.protocol;
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   Socket: () => (/* binding */ Socket),
-/* harmony export */   SocketWithUpgrade: () => (/* binding */ SocketWithUpgrade),
-/* harmony export */   SocketWithoutUpgrade: () => (/* binding */ SocketWithoutUpgrade)
+/* harmony export */   Socket: () => (/* binding */ Socket)
 /* harmony export */ });
 /* harmony import */ var _transports_index_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./transports/index.js */ 66896);
 /* harmony import */ var _util_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./util.js */ 53509);
@@ -386139,6 +386583,8 @@ __webpack_require__.r(__webpack_exports__);
 
 const withEventListeners = typeof addEventListener === "function" && typeof removeEventListener === "function";
 const OFFLINE_EVENT_LISTENERS = [];
+// the maximum delay of setTimeout() (about 24.8 days), a larger value makes the timer fire immediately
+const MAX_TIMER_DELAY = 2147483647;
 if (withEventListeners) {
   // within a ServiceWorker, any event handler for the 'offline' event must be added on the initial evaluation of the
   // script, so we create one single event listener here which will forward the event to the socket instances
@@ -386148,39 +386594,29 @@ if (withEventListeners) {
 }
 /**
  * This class provides a WebSocket-like interface to connect to an Engine.IO server. The connection will be established
- * with one of the available low-level transports, like HTTP long-polling, WebSocket or WebTransport.
+ * with one of the available low-level transports, like HTTP long-polling, WebSocket, or WebTransport.
  *
- * This class comes without upgrade mechanism, which means that it will keep the first low-level transport that
- * successfully establishes the connection.
- *
- * In order to allow tree-shaking, there are no transports included, that's why the `transports` option is mandatory.
+ * This class comes with an upgrade mechanism, which means that once the connection is established with the first
+ * low-level transport, it will try to upgrade to a better transport.
  *
  * @example
- * import { SocketWithoutUpgrade, WebSocket } from "engine.io-client";
+ * import { Socket } from "engine.io-client";
  *
- * const socket = new SocketWithoutUpgrade({
- *   transports: [WebSocket]
- * });
+ * const socket = new Socket();
  *
  * socket.on("open", () => {
  *   socket.send("hello");
  * });
  *
- * @see SocketWithUpgrade
- * @see Socket
  */
-class SocketWithoutUpgrade extends _socket_io_component_emitter__WEBPACK_IMPORTED_MODULE_4__.Emitter {
-  /**
-   * Socket constructor.
-   *
-   * @param {String|Object} uri - uri or options
-   * @param {Object} opts - options
-   */
-  constructor(uri, opts) {
+class Socket extends _socket_io_component_emitter__WEBPACK_IMPORTED_MODULE_4__.Emitter {
+  constructor(uri, opts = {}) {
+    var _a, _b;
     super();
     this.binaryType = _globals_node_js__WEBPACK_IMPORTED_MODULE_6__.defaultBinaryType;
     this.writeBuffer = [];
     this._prevBufferLen = 0;
+    this._upgrades = [];
     this._pingInterval = -1;
     this._pingTimeout = -1;
     this._maxPayload = -1;
@@ -386210,13 +386646,22 @@ class SocketWithoutUpgrade extends _socket_io_component_emitter__WEBPACK_IMPORTE
     }
     this.hostname = opts.hostname || (typeof location !== "undefined" ? location.hostname : "localhost");
     this.port = opts.port || (typeof location !== "undefined" && location.port ? location.port : this.secure ? "443" : "80");
-    this.transports = [];
-    this._transportsByName = {};
-    opts.transports.forEach(t => {
-      const transportName = t.prototype.name;
-      this.transports.push(transportName);
-      this._transportsByName[transportName] = t;
-    });
+    if (opts.transportImplementations && opts.transports) {
+      throw new Error("specifying both 'transportImplementations' and 'transports' options is not supported");
+    }
+    if (opts.transportImplementations || ((_a = opts.transports) === null || _a === void 0 ? void 0 : _a.length) && typeof opts.transports[0] === "function") {
+      // 'transports' option as an array of transport implementations is kept for backward compatibility
+      this.transports = [];
+      this._transportsByName = Object.create(null);
+      ((_b = opts.transportImplementations) !== null && _b !== void 0 ? _b : opts.transports).forEach(t => {
+        const transportName = t.prototype.name;
+        this.transports.push(transportName);
+        this._transportsByName[transportName] = t;
+      });
+    } else {
+      this.transports = opts.transports ? [...opts.transports] : ["polling", "websocket", "webtransport"];
+      this._transportsByName = _transports_index_js__WEBPACK_IMPORTED_MODULE_0__.transports;
+    }
     this.opts = Object.assign({
       path: "/engine.io",
       agent: false,
@@ -386301,7 +386746,7 @@ class SocketWithoutUpgrade extends _socket_io_component_emitter__WEBPACK_IMPORTE
       }, 0);
       return;
     }
-    const transportName = this.opts.rememberUpgrade && SocketWithoutUpgrade.priorWebsocketSuccess && this.transports.indexOf("websocket") !== -1 ? "websocket" : this.transports[0];
+    const transportName = this.opts.rememberUpgrade && Socket.priorWebsocketSuccess && this.transports.indexOf("websocket") !== -1 ? "websocket" : this.transports[0];
     this.readyState = "opening";
     const transport = this.createTransport(transportName);
     transport.open();
@@ -386322,15 +386767,121 @@ class SocketWithoutUpgrade extends _socket_io_component_emitter__WEBPACK_IMPORTE
     transport.on("drain", this._onDrain.bind(this)).on("packet", this._onPacket.bind(this)).on("error", this._onError.bind(this)).on("close", reason => this._onClose("transport close", reason));
   }
   /**
+   * Probes a transport.
+   *
+   * @param {String} name - transport name
+   * @private
+   */
+  _probe(name) {
+    let transport = this.createTransport(name);
+    let failed = false;
+    Socket.priorWebsocketSuccess = false;
+    const onTransportOpen = () => {
+      if (failed) return;
+      transport.send([{
+        type: "ping",
+        data: "probe"
+      }]);
+      transport.once("packet", msg => {
+        if (failed) return;
+        if ("pong" === msg.type && "probe" === msg.data) {
+          this.upgrading = true;
+          this.emitReserved("upgrading", transport);
+          if (!transport) return;
+          Socket.priorWebsocketSuccess = "websocket" === transport.name;
+          this.transport.pause(() => {
+            if (failed) return;
+            if ("closed" === this.readyState) return;
+            cleanup();
+            this.setTransport(transport);
+            transport.send([{
+              type: "upgrade"
+            }]);
+            this.upgrading = false;
+            this.emitReserved("upgrade", transport);
+            transport = null;
+            this.flush();
+          });
+        } else {
+          const err = new Error("probe error");
+          // @ts-ignore
+          err.transport = transport.name;
+          freezeTransport();
+          this.emitReserved("upgradeError", err);
+        }
+      });
+    };
+    function freezeTransport() {
+      if (failed) return;
+      // Any callback called by transport should be ignored since now
+      failed = true;
+      cleanup();
+      transport.close();
+      transport = null;
+    }
+    // Handle any error that happens while probing
+    const onerror = err => {
+      const error = new Error("probe error: " + err);
+      // @ts-ignore
+      error.transport = transport.name;
+      freezeTransport();
+      this.emitReserved("upgradeError", error);
+    };
+    function onTransportClose() {
+      onerror("transport closed");
+    }
+    // When the socket is closed while we're probing
+    function onclose() {
+      onerror("socket closed");
+    }
+    // When the socket is upgraded while we're probing
+    function onupgrade(to) {
+      if (transport && to.name !== transport.name) {
+        freezeTransport();
+      }
+    }
+    // Remove all listeners on the transport and on self
+    const cleanup = () => {
+      transport.removeListener("open", onTransportOpen);
+      transport.removeListener("error", onerror);
+      transport.removeListener("close", onTransportClose);
+      this.off("close", onclose);
+      this.off("upgrading", onupgrade);
+    };
+    transport.once("open", onTransportOpen);
+    transport.once("error", onerror);
+    transport.once("close", onTransportClose);
+    this.once("close", onclose);
+    this.once("upgrading", onupgrade);
+    if (this._upgrades.indexOf("webtransport") !== -1 && name !== "webtransport") {
+      // favor WebTransport
+      this.setTimeoutFn(() => {
+        if (!failed) {
+          transport.open();
+        }
+      }, 200);
+    } else {
+      transport.open();
+    }
+  }
+  /**
    * Called when connection is deemed open.
    *
    * @private
    */
   onOpen() {
+    if (this.readyState === "closing" && this.writeBuffer.length === 0) {
+      return this._doClose();
+    }
     this.readyState = "open";
-    SocketWithoutUpgrade.priorWebsocketSuccess = "websocket" === this.transport.name;
+    Socket.priorWebsocketSuccess = "websocket" === this.transport.name;
     this.emitReserved("open");
     this.flush();
+    if ("open" === this.readyState && this.opts.upgrade) {
+      for (let i = 0; i < this._upgrades.length; i++) {
+        this._probe(this._upgrades[i]);
+      }
+    }
   }
   /**
    * Handles a packet.
@@ -386375,6 +386926,7 @@ class SocketWithoutUpgrade extends _socket_io_component_emitter__WEBPACK_IMPORTE
     this.emitReserved("handshake", data);
     this.id = data.sid;
     this.transport.query.sid = data.sid;
+    this._upgrades = this._filterUpgrades(data.upgrades);
     this._pingInterval = data.pingInterval;
     this._pingTimeout = data.pingTimeout;
     this._maxPayload = data.maxPayload;
@@ -386390,7 +386942,7 @@ class SocketWithoutUpgrade extends _socket_io_component_emitter__WEBPACK_IMPORTE
    */
   _resetPingTimeout() {
     this.clearTimeoutFn(this._pingTimeoutTimer);
-    const delay = this._pingInterval + this._pingTimeout;
+    const delay = Math.min(this._pingInterval + this._pingTimeout, MAX_TIMER_DELAY);
     this._pingTimeoutTime = Date.now() + delay;
     this._pingTimeoutTimer = this.setTimeoutFn(() => {
       this._onClose("ping timeout");
@@ -386476,26 +387028,10 @@ class SocketWithoutUpgrade extends _socket_io_component_emitter__WEBPACK_IMPORTE
     }
     return hasExpired;
   }
-  /**
-   * Sends a message.
-   *
-   * @param {String} msg - message.
-   * @param {Object} options.
-   * @param {Function} fn - callback function.
-   * @return {Socket} for chaining.
-   */
   write(msg, options, fn) {
     this._sendPacket("message", msg, options, fn);
     return this;
   }
-  /**
-   * Sends a message. Alias of {@link Socket#write}.
-   *
-   * @param {String} msg - message.
-   * @param {Object} options.
-   * @param {Function} fn - callback function.
-   * @return {Socket} for chaining.
-   */
   send(msg, options, fn) {
     this._sendPacket("message", msg, options, fn);
     return this;
@@ -386503,7 +387039,7 @@ class SocketWithoutUpgrade extends _socket_io_component_emitter__WEBPACK_IMPORTE
   /**
    * Sends a packet.
    *
-   * @param {String} type: packet type.
+   * @param {String} type - packet type.
    * @param {String} data.
    * @param {Object} options.
    * @param {Function} fn - callback function.
@@ -386516,7 +387052,7 @@ class SocketWithoutUpgrade extends _socket_io_component_emitter__WEBPACK_IMPORTE
     }
     if ("function" === typeof options) {
       fn = options;
-      options = null;
+      options = {};
     }
     if ("closing" === this.readyState || "closed" === this.readyState) {
       return;
@@ -386537,14 +387073,10 @@ class SocketWithoutUpgrade extends _socket_io_component_emitter__WEBPACK_IMPORTE
    * Closes the connection.
    */
   close() {
-    const close = () => {
-      this._onClose("forced close");
-      this.transport.close();
-    };
     const cleanupAndClose = () => {
       this.off("upgrade", cleanupAndClose);
       this.off("upgradeError", cleanupAndClose);
-      close();
+      this._doClose();
     };
     const waitForUpgrade = () => {
       // wait for upgrade to finish since we can't send packets while pausing a transport
@@ -386552,22 +387084,31 @@ class SocketWithoutUpgrade extends _socket_io_component_emitter__WEBPACK_IMPORTE
       this.once("upgradeError", cleanupAndClose);
     };
     if ("opening" === this.readyState || "open" === this.readyState) {
+      const wasOpening = this.readyState === "opening";
       this.readyState = "closing";
       if (this.writeBuffer.length) {
         this.once("drain", () => {
           if (this.upgrading) {
             waitForUpgrade();
           } else {
-            close();
+            this._doClose();
           }
         });
       } else if (this.upgrading) {
         waitForUpgrade();
-      } else {
-        close();
+      } else if (wasOpening) {} else {
+        this._doClose();
       }
     }
     return this;
+  }
+  /**
+   * Internal close logic - closes the transport and notifies listeners.
+   *
+   * @private
+   */
+  _doClose() {
+    this._onClose("forced close");
   }
   /**
    * Called upon transport error
@@ -386575,7 +387116,10 @@ class SocketWithoutUpgrade extends _socket_io_component_emitter__WEBPACK_IMPORTE
    * @private
    */
   _onError(err) {
-    SocketWithoutUpgrade.priorWebsocketSuccess = false;
+    Socket.priorWebsocketSuccess = false;
+    if (this.readyState === "closing") {
+      return this._doClose();
+    }
     if (this.opts.tryAllTransports && this.transports.length > 1 && this.readyState === "opening") {
       this.transports.shift();
       return this._open();
@@ -386621,145 +387165,6 @@ class SocketWithoutUpgrade extends _socket_io_component_emitter__WEBPACK_IMPORTE
       this._prevBufferLen = 0;
     }
   }
-}
-SocketWithoutUpgrade.protocol = engine_io_parser__WEBPACK_IMPORTED_MODULE_5__.protocol;
-/**
- * This class provides a WebSocket-like interface to connect to an Engine.IO server. The connection will be established
- * with one of the available low-level transports, like HTTP long-polling, WebSocket or WebTransport.
- *
- * This class comes with an upgrade mechanism, which means that once the connection is established with the first
- * low-level transport, it will try to upgrade to a better transport.
- *
- * In order to allow tree-shaking, there are no transports included, that's why the `transports` option is mandatory.
- *
- * @example
- * import { SocketWithUpgrade, WebSocket } from "engine.io-client";
- *
- * const socket = new SocketWithUpgrade({
- *   transports: [WebSocket]
- * });
- *
- * socket.on("open", () => {
- *   socket.send("hello");
- * });
- *
- * @see SocketWithoutUpgrade
- * @see Socket
- */
-class SocketWithUpgrade extends SocketWithoutUpgrade {
-  constructor() {
-    super(...arguments);
-    this._upgrades = [];
-  }
-  onOpen() {
-    super.onOpen();
-    if ("open" === this.readyState && this.opts.upgrade) {
-      for (let i = 0; i < this._upgrades.length; i++) {
-        this._probe(this._upgrades[i]);
-      }
-    }
-  }
-  /**
-   * Probes a transport.
-   *
-   * @param {String} name - transport name
-   * @private
-   */
-  _probe(name) {
-    let transport = this.createTransport(name);
-    let failed = false;
-    SocketWithoutUpgrade.priorWebsocketSuccess = false;
-    const onTransportOpen = () => {
-      if (failed) return;
-      transport.send([{
-        type: "ping",
-        data: "probe"
-      }]);
-      transport.once("packet", msg => {
-        if (failed) return;
-        if ("pong" === msg.type && "probe" === msg.data) {
-          this.upgrading = true;
-          this.emitReserved("upgrading", transport);
-          if (!transport) return;
-          SocketWithoutUpgrade.priorWebsocketSuccess = "websocket" === transport.name;
-          this.transport.pause(() => {
-            if (failed) return;
-            if ("closed" === this.readyState) return;
-            cleanup();
-            this.setTransport(transport);
-            transport.send([{
-              type: "upgrade"
-            }]);
-            this.emitReserved("upgrade", transport);
-            transport = null;
-            this.upgrading = false;
-            this.flush();
-          });
-        } else {
-          const err = new Error("probe error");
-          // @ts-ignore
-          err.transport = transport.name;
-          this.emitReserved("upgradeError", err);
-        }
-      });
-    };
-    function freezeTransport() {
-      if (failed) return;
-      // Any callback called by transport should be ignored since now
-      failed = true;
-      cleanup();
-      transport.close();
-      transport = null;
-    }
-    // Handle any error that happens while probing
-    const onerror = err => {
-      const error = new Error("probe error: " + err);
-      // @ts-ignore
-      error.transport = transport.name;
-      freezeTransport();
-      this.emitReserved("upgradeError", error);
-    };
-    function onTransportClose() {
-      onerror("transport closed");
-    }
-    // When the socket is closed while we're probing
-    function onclose() {
-      onerror("socket closed");
-    }
-    // When the socket is upgraded while we're probing
-    function onupgrade(to) {
-      if (transport && to.name !== transport.name) {
-        freezeTransport();
-      }
-    }
-    // Remove all listeners on the transport and on self
-    const cleanup = () => {
-      transport.removeListener("open", onTransportOpen);
-      transport.removeListener("error", onerror);
-      transport.removeListener("close", onTransportClose);
-      this.off("close", onclose);
-      this.off("upgrading", onupgrade);
-    };
-    transport.once("open", onTransportOpen);
-    transport.once("error", onerror);
-    transport.once("close", onTransportClose);
-    this.once("close", onclose);
-    this.once("upgrading", onupgrade);
-    if (this._upgrades.indexOf("webtransport") !== -1 && name !== "webtransport") {
-      // favor WebTransport
-      this.setTimeoutFn(() => {
-        if (!failed) {
-          transport.open();
-        }
-      }, 200);
-    } else {
-      transport.open();
-    }
-  }
-  onHandshake(data) {
-    this._upgrades = this._filterUpgrades(data.upgrades);
-    super.onHandshake(data);
-  }
   /**
    * Filters upgrades, returning only those matching client transports.
    *
@@ -386774,34 +387179,7 @@ class SocketWithUpgrade extends SocketWithoutUpgrade {
     return filteredUpgrades;
   }
 }
-/**
- * This class provides a WebSocket-like interface to connect to an Engine.IO server. The connection will be established
- * with one of the available low-level transports, like HTTP long-polling, WebSocket or WebTransport.
- *
- * This class comes with an upgrade mechanism, which means that once the connection is established with the first
- * low-level transport, it will try to upgrade to a better transport.
- *
- * @example
- * import { Socket } from "engine.io-client";
- *
- * const socket = new Socket();
- *
- * socket.on("open", () => {
- *   socket.send("hello");
- * });
- *
- * @see SocketWithoutUpgrade
- * @see SocketWithUpgrade
- */
-class Socket extends SocketWithUpgrade {
-  constructor(uri, opts = {}) {
-    const o = typeof uri === "object" ? uri : opts;
-    if (!o.transports || o.transports && typeof o.transports[0] === "string") {
-      o.transports = (o.transports || ["polling", "websocket", "webtransport"]).map(transportName => _transports_index_js__WEBPACK_IMPORTED_MODULE_0__.transports[transportName]).filter(t => !!t);
-    }
-    super(uri, o);
-  }
-}
+Socket.protocol = engine_io_parser__WEBPACK_IMPORTED_MODULE_5__.protocol;
 
 /***/ }),
 
@@ -387037,7 +387415,9 @@ class Fetch extends _polling_js__WEBPACK_IMPORTED_MODULE_0__.Polling {
       method: isPost ? "POST" : "GET",
       body: isPost ? data : null,
       headers,
-      credentials: this.opts.withCredentials ? "include" : "omit"
+      // same behavior as XMLHttpRequest: cookies are always sent for same-origin requests, and only with
+      // `withCredentials: true` for cross-origin requests
+      credentials: this.opts.withCredentials ? "include" : "same-origin"
     }).then(res => {
       var _a;
       // @ts-ignore getSetCookie() was added in Node.js v19.7.0
@@ -387095,8 +387475,8 @@ class BaseXHR extends _polling_js__WEBPACK_IMPORTED_MODULE_0__.Polling {
   /**
    * Sends data.
    *
-   * @param {String} data to send.
-   * @param {Function} called upon flush.
+   * @param {String} data - data to send.
+   * @param {Function} fn - called upon flush.
    * @private
    */
   doWrite(data, fn) {
@@ -387443,17 +387823,10 @@ class Polling extends _transport_js__WEBPACK_IMPORTED_MODULE_0__.Transport {
    * @protected
    */
   doClose() {
-    const close = () => {
+    if (this.readyState === "open") {
       this.write([{
         type: "close"
       }]);
-    };
-    if ("open" === this.readyState) {
-      close();
-    } else {
-      // in case we're trying to close while
-      // handshaking is in progress (GH-164)
-      this.once("open", close);
     }
   }
   /**
@@ -387524,7 +387897,7 @@ class BaseWS extends _transport_js__WEBPACK_IMPORTED_MODULE_0__.Transport {
     // React Native only supports the 'headers' option, and will print a warning if anything else is passed
     const opts = isReactNative ? {} : (0,_util_js__WEBPACK_IMPORTED_MODULE_1__.pick)(this.opts, "agent", "perMessageDeflate", "pfx", "key", "passphrase", "cert", "ca", "ciphers", "rejectUnauthorized", "localAddress", "protocolVersion", "origin", "maxPayload", "family", "checkServerIdentity");
     if (this.opts.extraHeaders) {
-      opts.headers = this.opts.extraHeaders;
+      opts.headers = Object.assign({}, this.opts.extraHeaders);
     }
     try {
       this.ws = this.createSocket(uri, protocols, opts);
@@ -387756,15 +388129,15 @@ function installTimerFunctions(obj, opts) {
     obj.clearTimeoutFn = _globals_node_js__WEBPACK_IMPORTED_MODULE_0__.globalThisShim.clearTimeout.bind(_globals_node_js__WEBPACK_IMPORTED_MODULE_0__.globalThisShim);
   }
 }
-// base64 encoded buffers are about 33% bigger (https://en.wikipedia.org/wiki/Base64)
-const BASE64_OVERHEAD = 1.33;
 // we could also have used `new Blob([obj]).size`, but it isn't supported in IE9
 function byteLength(obj) {
+  var _a;
   if (typeof obj === "string") {
     return utf8Length(obj);
   }
-  // arraybuffer or blob
-  return Math.ceil((obj.byteLength || obj.size) * BASE64_OVERHEAD);
+  // arraybuffer or blob, which are base64 encoded with HTTP long-polling: each group of 3 bytes gives 4 characters,
+  // and the last group is padded (https://en.wikipedia.org/wiki/Base64)
+  return Math.ceil(((_a = obj.byteLength) !== null && _a !== void 0 ? _a : obj.size) / 3) * 4;
 }
 function utf8Length(str) {
   let c = 0,
@@ -398041,7 +398414,7 @@ function deconstructPacket(packet) {
     buffers: buffers
   };
 }
-function _deconstructPacket(data, buffers) {
+function _deconstructPacket(data, buffers, toJSON) {
   if (!data) return data;
   if ((0,_is_binary_js__WEBPACK_IMPORTED_MODULE_0__.isBinary)(data)) {
     const placeholder = {
@@ -398057,6 +398430,9 @@ function _deconstructPacket(data, buffers) {
     }
     return newData;
   } else if (typeof data === "object" && !(data instanceof Date)) {
+    if (data.toJSON && typeof data.toJSON === "function" && !toJSON) {
+      return _deconstructPacket(data.toJSON(), buffers, true);
+    }
     const newData = {};
     for (const key in data) {
       if (Object.prototype.hasOwnProperty.call(data, key)) {
@@ -398072,18 +398448,22 @@ function _deconstructPacket(data, buffers) {
  *
  * @param {Object} packet - event packet with placeholders
  * @param {Array} buffers - binary buffers to put in placeholder positions
+ * @param {number} maxDepth - maximum depth for nested structures
  * @return {Object} reconstructed packet
  * @public
  */
-function reconstructPacket(packet, buffers) {
-  packet.data = _reconstructPacket(packet.data, buffers);
+function reconstructPacket(packet, buffers, maxDepth) {
+  packet.data = _reconstructPacket(packet.data, buffers, 0, maxDepth);
   delete packet.attachments; // no longer useful
   return packet;
 }
-function _reconstructPacket(data, buffers) {
+function _reconstructPacket(data, buffers, depth, maxDepth) {
   if (!data) return data;
+  if (depth > maxDepth) {
+    throw new Error("Maximum nesting depth exceeded");
+  }
   if (data && data._placeholder === true) {
-    const isIndexValid = typeof data.num === "number" && data.num >= 0 && data.num < buffers.length;
+    const isIndexValid = Number.isInteger(data.num) && data.num >= 0 && data.num < buffers.length;
     if (isIndexValid) {
       return buffers[data.num]; // appropriate buffer (should be natural order anyway)
     } else {
@@ -398091,12 +398471,12 @@ function _reconstructPacket(data, buffers) {
     }
   } else if (Array.isArray(data)) {
     for (let i = 0; i < data.length; i++) {
-      data[i] = _reconstructPacket(data[i], buffers);
+      data[i] = _reconstructPacket(data[i], buffers, depth + 1, maxDepth);
     }
   } else if (typeof data === "object") {
     for (const key in data) {
       if (Object.prototype.hasOwnProperty.call(data, key)) {
-        data[key] = _reconstructPacket(data[key], buffers);
+        data[key] = _reconstructPacket(data[key], buffers, depth + 1, maxDepth);
       }
     }
   }
@@ -398116,19 +398496,29 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   Decoder: () => (/* binding */ Decoder),
 /* harmony export */   Encoder: () => (/* binding */ Encoder),
-/* harmony export */   PacketType: () => (/* binding */ PacketType),
+/* harmony export */   PacketType: () => (/* reexport safe */ _types_js__WEBPACK_IMPORTED_MODULE_0__.PacketType),
 /* harmony export */   isPacketValid: () => (/* binding */ isPacketValid),
 /* harmony export */   protocol: () => (/* binding */ protocol)
 /* harmony export */ });
-/* harmony import */ var _socket_io_component_emitter__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @socket.io/component-emitter */ 65000);
-/* harmony import */ var _binary_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./binary.js */ 98943);
-/* harmony import */ var _is_binary_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./is-binary.js */ 33850);
-/* harmony import */ var debug__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! debug */ 4877);
+/* harmony import */ var _types_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./types.js */ 96185);
+/* harmony import */ var _socket_io_component_emitter__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @socket.io/component-emitter */ 65000);
+/* harmony import */ var _binary_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./binary.js */ 98943);
+/* harmony import */ var _is_binary_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./is-binary.js */ 33850);
+/* harmony import */ var debug__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! debug */ 4877);
+
 
 
 
  // debug()
-const debug = debug__WEBPACK_IMPORTED_MODULE_3__("socket.io-parser"); // debug()
+const debug = debug__WEBPACK_IMPORTED_MODULE_4__("socket.io-parser"); // debug()
+/**
+ * Maximum number of elements in EVENT and ACK packet payloads.
+ */
+const MAX_PAYLOAD_ELEMENTS = 100;
+/**
+ * Maximum depth for nested structures during binary packet reconstruction.
+ */
+const MAX_BINARY_DEPTH = 100;
 /**
  * These strings must not be used as event names, as they have a special meaning.
  */
@@ -398150,16 +398540,7 @@ const RESERVED_EVENTS = ["connect",
  * @public
  */
 const protocol = 5;
-var PacketType;
-(function (PacketType) {
-  PacketType[PacketType["CONNECT"] = 0] = "CONNECT";
-  PacketType[PacketType["DISCONNECT"] = 1] = "DISCONNECT";
-  PacketType[PacketType["EVENT"] = 2] = "EVENT";
-  PacketType[PacketType["ACK"] = 3] = "ACK";
-  PacketType[PacketType["CONNECT_ERROR"] = 4] = "CONNECT_ERROR";
-  PacketType[PacketType["BINARY_EVENT"] = 5] = "BINARY_EVENT";
-  PacketType[PacketType["BINARY_ACK"] = 6] = "BINARY_ACK";
-})(PacketType || (PacketType = {}));
+
 /**
  * A socket.io Encoder instance
  */
@@ -398167,7 +398548,7 @@ class Encoder {
   /**
    * Encoder constructor
    *
-   * @param {function} replacer - custom replacer to pass down to JSON.parse
+   * @param {function} replacer - custom replacer to pass down to JSON.stringify()
    */
   constructor(replacer) {
     this.replacer = replacer;
@@ -398180,10 +398561,10 @@ class Encoder {
    */
   encode(obj) {
     debug("encoding packet %j", obj);
-    if (obj.type === PacketType.EVENT || obj.type === PacketType.ACK) {
-      if ((0,_is_binary_js__WEBPACK_IMPORTED_MODULE_2__.hasBinary)(obj)) {
+    if (obj.type === _types_js__WEBPACK_IMPORTED_MODULE_0__.PacketType.EVENT || obj.type === _types_js__WEBPACK_IMPORTED_MODULE_0__.PacketType.ACK) {
+      if ((0,_is_binary_js__WEBPACK_IMPORTED_MODULE_3__.hasBinary)(obj)) {
         return this.encodeAsBinary({
-          type: obj.type === PacketType.EVENT ? PacketType.BINARY_EVENT : PacketType.BINARY_ACK,
+          type: obj.type === _types_js__WEBPACK_IMPORTED_MODULE_0__.PacketType.EVENT ? _types_js__WEBPACK_IMPORTED_MODULE_0__.PacketType.BINARY_EVENT : _types_js__WEBPACK_IMPORTED_MODULE_0__.PacketType.BINARY_ACK,
           nsp: obj.nsp,
           data: obj.data,
           id: obj.id
@@ -398199,7 +398580,7 @@ class Encoder {
     // first is type
     let str = "" + obj.type;
     // attachments if we have them
-    if (obj.type === PacketType.BINARY_EVENT || obj.type === PacketType.BINARY_ACK) {
+    if (obj.type === _types_js__WEBPACK_IMPORTED_MODULE_0__.PacketType.BINARY_EVENT || obj.type === _types_js__WEBPACK_IMPORTED_MODULE_0__.PacketType.BINARY_ACK) {
       str += obj.attachments + "-";
     }
     // if we have a namespace other than `/`
@@ -398224,7 +398605,7 @@ class Encoder {
    * a list of buffers.
    */
   encodeAsBinary(obj) {
-    const deconstruction = (0,_binary_js__WEBPACK_IMPORTED_MODULE_1__.deconstructPacket)(obj);
+    const deconstruction = (0,_binary_js__WEBPACK_IMPORTED_MODULE_2__.deconstructPacket)(obj);
     const pack = this.encodeAsString(deconstruction.packet);
     const buffers = deconstruction.buffers;
     buffers.unshift(pack); // add packet info to beginning of data list
@@ -398236,15 +398617,18 @@ class Encoder {
  *
  * @return {Object} decoder
  */
-class Decoder extends _socket_io_component_emitter__WEBPACK_IMPORTED_MODULE_0__.Emitter {
+class Decoder extends _socket_io_component_emitter__WEBPACK_IMPORTED_MODULE_1__.Emitter {
   /**
    * Decoder constructor
    */
   constructor(opts) {
     super();
+    this.reconstructor = null;
     this.opts = Object.assign({
       reviver: undefined,
-      maxAttachments: 10
+      maxAttachments: 10,
+      maxPayloadElements: MAX_PAYLOAD_ELEMENTS,
+      maxBinaryDepth: MAX_BINARY_DEPTH
     }, typeof opts === "function" ? {
       reviver: opts
     } : opts);
@@ -398261,20 +398645,16 @@ class Decoder extends _socket_io_component_emitter__WEBPACK_IMPORTED_MODULE_0__.
         throw new Error("got plaintext data when reconstructing a packet");
       }
       packet = this.decodeString(obj);
-      const isBinaryEvent = packet.type === PacketType.BINARY_EVENT;
-      if (isBinaryEvent || packet.type === PacketType.BINARY_ACK) {
-        packet.type = isBinaryEvent ? PacketType.EVENT : PacketType.ACK;
+      const isBinaryEvent = packet.type === _types_js__WEBPACK_IMPORTED_MODULE_0__.PacketType.BINARY_EVENT;
+      if (isBinaryEvent || packet.type === _types_js__WEBPACK_IMPORTED_MODULE_0__.PacketType.BINARY_ACK) {
+        packet.type = isBinaryEvent ? _types_js__WEBPACK_IMPORTED_MODULE_0__.PacketType.EVENT : _types_js__WEBPACK_IMPORTED_MODULE_0__.PacketType.ACK;
         // binary packet's json
-        this.reconstructor = new BinaryReconstructor(packet);
-        // no attachments, labeled binary but no binary data to follow
-        if (packet.attachments === 0) {
-          super.emitReserved("decoded", packet);
-        }
+        this.reconstructor = new BinaryReconstructor(packet, this.opts);
       } else {
         // non-binary full packet
         super.emitReserved("decoded", packet);
       }
-    } else if ((0,_is_binary_js__WEBPACK_IMPORTED_MODULE_2__.isBinary)(obj) || obj.base64) {
+    } else if ((0,_is_binary_js__WEBPACK_IMPORTED_MODULE_3__.isBinary)(obj) || obj.base64) {
       // raw binary data
       if (!this.reconstructor) {
         throw new Error("got binary data when not reconstructing a packet");
@@ -398302,19 +398682,20 @@ class Decoder extends _socket_io_component_emitter__WEBPACK_IMPORTED_MODULE_0__.
     const p = {
       type: Number(str.charAt(0))
     };
-    if (PacketType[p.type] === undefined) {
+    if (_types_js__WEBPACK_IMPORTED_MODULE_0__.PacketType[p.type] === undefined) {
       throw new Error("unknown packet type " + p.type);
     }
     // look up attachments if type binary
-    if (p.type === PacketType.BINARY_EVENT || p.type === PacketType.BINARY_ACK) {
+    if (p.type === _types_js__WEBPACK_IMPORTED_MODULE_0__.PacketType.BINARY_EVENT || p.type === _types_js__WEBPACK_IMPORTED_MODULE_0__.PacketType.BINARY_ACK) {
       const start = i + 1;
       while (str.charAt(++i) !== "-" && i != str.length) {}
       const buf = str.substring(start, i);
+      // @ts-expect-error
       if (buf != Number(buf) || str.charAt(i) !== "-") {
         throw new Error("Illegal attachments");
       }
       const n = Number(buf);
-      if (!isInteger(n) || n < 0) {
+      if (!isInteger(n) || n < 1) {
         throw new Error("Illegal attachments");
       } else if (n > this.opts.maxAttachments) {
         throw new Error("too many attachments");
@@ -398335,10 +398716,12 @@ class Decoder extends _socket_io_component_emitter__WEBPACK_IMPORTED_MODULE_0__.
     }
     // look up id
     const next = str.charAt(i + 1);
+    // @ts-expect-error
     if ("" !== next && Number(next) == next) {
       const start = i + 1;
       while (++i) {
         const c = str.charAt(i);
+        // @ts-expect-error
         if (null == c || Number(c) != c) {
           --i;
           break;
@@ -398348,13 +398731,11 @@ class Decoder extends _socket_io_component_emitter__WEBPACK_IMPORTED_MODULE_0__.
       p.id = Number(str.substring(start, i + 1));
     }
     // look up json data
-    if (str.charAt(++i)) {
-      const payload = this.tryParse(str.substr(i));
-      if (Decoder.isPayloadValid(p.type, payload)) {
-        p.data = payload;
-      } else {
-        throw new Error("invalid payload");
-      }
+    if (++i < str.length) {
+      p.data = this.tryParse(str.substring(i));
+    }
+    if (!Decoder.isPayloadValid(p.type, p.data, this.opts.maxPayloadElements)) {
+      throw new Error("invalid payload");
     }
     debug("decoded %s as %j", str, p);
     return p;
@@ -398363,23 +398744,23 @@ class Decoder extends _socket_io_component_emitter__WEBPACK_IMPORTED_MODULE_0__.
     try {
       return JSON.parse(str, this.opts.reviver);
     } catch (e) {
-      return false;
+      return undefined;
     }
   }
-  static isPayloadValid(type, payload) {
+  static isPayloadValid(type, payload, maxPayloadElements = MAX_PAYLOAD_ELEMENTS) {
     switch (type) {
-      case PacketType.CONNECT:
-        return isObject(payload);
-      case PacketType.DISCONNECT:
+      case _types_js__WEBPACK_IMPORTED_MODULE_0__.PacketType.CONNECT:
+        return payload === undefined || isObject(payload);
+      case _types_js__WEBPACK_IMPORTED_MODULE_0__.PacketType.DISCONNECT:
         return payload === undefined;
-      case PacketType.CONNECT_ERROR:
+      case _types_js__WEBPACK_IMPORTED_MODULE_0__.PacketType.CONNECT_ERROR:
         return typeof payload === "string" || isObject(payload);
-      case PacketType.EVENT:
-      case PacketType.BINARY_EVENT:
-        return Array.isArray(payload) && (typeof payload[0] === "number" || typeof payload[0] === "string" && RESERVED_EVENTS.indexOf(payload[0]) === -1);
-      case PacketType.ACK:
-      case PacketType.BINARY_ACK:
-        return Array.isArray(payload);
+      case _types_js__WEBPACK_IMPORTED_MODULE_0__.PacketType.EVENT:
+      case _types_js__WEBPACK_IMPORTED_MODULE_0__.PacketType.BINARY_EVENT:
+        return Array.isArray(payload) && (typeof payload[0] === "number" || typeof payload[0] === "string" && RESERVED_EVENTS.indexOf(payload[0]) === -1) && payload.length <= maxPayloadElements;
+      case _types_js__WEBPACK_IMPORTED_MODULE_0__.PacketType.ACK:
+      case _types_js__WEBPACK_IMPORTED_MODULE_0__.PacketType.BINARY_ACK:
+        return Array.isArray(payload) && payload.length <= maxPayloadElements;
     }
   }
   /**
@@ -398401,10 +398782,10 @@ class Decoder extends _socket_io_component_emitter__WEBPACK_IMPORTED_MODULE_0__.
  * @return {BinaryReconstructor} initialized reconstructor
  */
 class BinaryReconstructor {
-  constructor(packet) {
-    this.packet = packet;
+  constructor(packet, opts) {
     this.buffers = [];
     this.reconPack = packet;
+    this.opts = opts;
   }
   /**
    * Method to be called when binary data received from connection
@@ -398418,7 +398799,7 @@ class BinaryReconstructor {
     this.buffers.push(binData);
     if (this.buffers.length === this.reconPack.attachments) {
       // done with buffer list
-      const packet = (0,_binary_js__WEBPACK_IMPORTED_MODULE_1__.reconstructPacket)(this.reconPack, this.buffers);
+      const packet = (0,_binary_js__WEBPACK_IMPORTED_MODULE_2__.reconstructPacket)(this.reconPack, this.buffers, this.opts.maxBinaryDepth);
       this.finishedReconstruction();
       return packet;
     }
@@ -398448,15 +398829,15 @@ function isObject(value) {
 }
 function isDataValid(type, payload) {
   switch (type) {
-    case PacketType.CONNECT:
+    case _types_js__WEBPACK_IMPORTED_MODULE_0__.PacketType.CONNECT:
       return payload === undefined || isObject(payload);
-    case PacketType.DISCONNECT:
+    case _types_js__WEBPACK_IMPORTED_MODULE_0__.PacketType.DISCONNECT:
       return payload === undefined;
-    case PacketType.EVENT:
-      return Array.isArray(payload) && (typeof payload[0] === "number" || typeof payload[0] === "string" && RESERVED_EVENTS.indexOf(payload[0]) === -1);
-    case PacketType.ACK:
-      return Array.isArray(payload);
-    case PacketType.CONNECT_ERROR:
+    case _types_js__WEBPACK_IMPORTED_MODULE_0__.PacketType.EVENT:
+      return Array.isArray(payload) && (typeof payload[0] === "number" || typeof payload[0] === "string" && RESERVED_EVENTS.indexOf(payload[0]) === -1) && payload.length <= MAX_PAYLOAD_ELEMENTS;
+    case _types_js__WEBPACK_IMPORTED_MODULE_0__.PacketType.ACK:
+      return Array.isArray(payload) && payload.length <= MAX_PAYLOAD_ELEMENTS;
+    case _types_js__WEBPACK_IMPORTED_MODULE_0__.PacketType.CONNECT_ERROR:
       return typeof payload === "string" || isObject(payload);
     default:
       return false;
@@ -398510,7 +398891,7 @@ function hasBinary(obj, toJSON) {
   if (isBinary(obj)) {
     return true;
   }
-  if (obj.toJSON && typeof obj.toJSON === "function" && arguments.length === 1) {
+  if (obj.toJSON && typeof obj.toJSON === "function" && !toJSON) {
     return hasBinary(obj.toJSON(), true);
   }
   for (const key in obj) {
@@ -398520,6 +398901,30 @@ function hasBinary(obj, toJSON) {
   }
   return false;
 }
+
+/***/ }),
+
+/***/ 96185:
+/*!****************************************************************!*\
+  !*** ./node_modules/socket.io-parser/build/esm-debug/types.js ***!
+  \****************************************************************/
+/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   PacketType: () => (/* binding */ PacketType)
+/* harmony export */ });
+var PacketType;
+(function (PacketType) {
+  PacketType[PacketType["CONNECT"] = 0] = "CONNECT";
+  PacketType[PacketType["DISCONNECT"] = 1] = "DISCONNECT";
+  PacketType[PacketType["EVENT"] = 2] = "EVENT";
+  PacketType[PacketType["ACK"] = 3] = "ACK";
+  PacketType[PacketType["CONNECT_ERROR"] = 4] = "CONNECT_ERROR";
+  PacketType[PacketType["BINARY_EVENT"] = 5] = "BINARY_EVENT";
+  PacketType[PacketType["BINARY_ACK"] = 6] = "BINARY_ACK";
+})(PacketType || (PacketType = {}));
 
 /***/ }),
 
