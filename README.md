@@ -160,7 +160,8 @@ FUXA_TEST_PG=postgres://fuxa:fuxa@127.0.0.1:55432/fuxa npm test
 docker compose -f test/compose.postgres.yml down
 ```
 
-The GitHub workflow `.github/workflows/server_tests.yml` runs them on every server change.
+`npm run test:parallel` runs them several files at a time. The GitHub workflow `.github/workflows/server_tests.yml` does
+that on every server change.
 
 ### Client tests
 

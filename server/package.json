@@ -5,6 +5,7 @@
   "main": "main.js",
   "scripts": {
     "test": "mocha --recursive --ignore 'test/.simulator/**' --timeout 10000",
+    "test:parallel": "node scripts/test-parallel.js",
     "start": "node main.js",
     "migrate-storage": "node scripts/migrate-storage.js",
     "plugins": "node scripts/plugins.js",

@@ -2,6 +2,11 @@
 const Utils = require('../../runtime/utils');
 
 describe('Utils Help functions - Types', () => {
+    let expect;
+    before(async () => {
+        expect = (await import('chai')).expect;
+    });
+
     describe('isEmptyObject', () => {
         it('should return true for an empty object', () => {
             const result = Utils.isEmptyObject({});
