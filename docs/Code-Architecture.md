@@ -98,7 +98,7 @@ client's `HmiService`):
 | Other | `host-interfaces`, `heartbeat` |
 
 A socket handler first waits for `requireProject(socket, event)`. Live data goes only through `runtime.live`
-(`emitToRunning`, `forEachSocketInRunning`, `emitToAll`) or `runtime.emitDeviceValues`, never `io.emit`
+(`emitToRunning`, `forEachSocketInRunning`, `forEachSocketOfUser`, `emitToAll`) or `runtime.emitDeviceValues`, never `io.emit`
 (a test enforces it).
 
 ### Project

@@ -21,6 +21,7 @@ The default scheduling mode allows you to select specific days of the week for y
 
 - **Days**: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday
 - **Time Range**: Define start time and end time for timer mode, or start time and duration for event mode
+- **Overnight timers**: an end time earlier than the start time (22:00 - 06:00) ends on the next day. Select the day the timer starts: with Monday selected it runs from Monday 22:00 to Tuesday 06:00. The same applies in month mode.
 - **Visual Indicators**: Selected days are highlighted in the schedule display
 
 ### Month Mode

@@ -203,6 +203,13 @@ have access. With `secureEnabled: false` every browser receives the live data, a
 `secureOnlyEditor: true` the views need no sign-in: every browser receives the live data of the running project,
 whatever its permission. To restrict the views to the project's groups, turn `secureOnlyEditor` off.
 
+The script console goes only to administrators. When the groups or roles of a user change, or the user is removed, its
+open browsers get the new rights at once on the server where the change was made (see the
+[Known limitations](index.md#known-limitations) for several servers).
+
+A history request returns at most `daqMaxPoints` values (2 000 000 by default, set in `settings.js`); a larger one is
+refused with a message asking for a shorter period or fewer tags.
+
 * **No access**: a browser whose user may not access the running project shows a persistent message
   ("You have no access to the running project ...") and receives no live data of it. Its tag writes are answered
   as unauthorized and its history (DAQ) queries with an `unauthorized` error. With `secureOnlyEditor: false` this

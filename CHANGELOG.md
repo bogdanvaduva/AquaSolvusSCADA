@@ -202,6 +202,21 @@ ODBC, WebSockets, widgets). The README shows how to run the AquaSolvusSCADA imag
 Stored names (PostgreSQL database/user/schema `fuxa` of the examples, tables, `FUXA_*` variables, files) are
 unchanged. `client/test/brand.test.cjs` checks the compose image and the install pages.
 
+Merged with upstream FUXA (2027-01-01, v1.3.7): the fixes left out on 2026-12-29 are now ported.
+**A changed or removed user loses its rights at once** (GHSA-jv39-q4rr-596x): a browser that was already connected
+kept the rights of its token after an administrator was demoted or removed; the live connection now follows the
+current user, and its access to the project is checked again. A user created by another server of a shared PostgreSQL
+users store is read from the store. **With roles, an old groups value (255) is not an administrator** on the live
+connection (GHSA-v489-xwwf-87q3). **The console of the server scripts goes only to administrators**
+(GHSA-7w69-58ph-rj7m), for the open project, the other running projects and the scaled mode. **Node-RED**: the
+WebSocket gate can't be passed with an unusual address (GHSA-h4cj-qw92-fj9v), and the administrator is checked against
+the current users, not the token (GHSA-hv6j-2h5h-vpc7). **A chart's history request on the live connection is limited**
+to `daqMaxPoints` values (2 000 000), as the REST API. **A text parameter of a client script stays text** also when it
+contains the name of a system function. **Overnight timers of the Scheduler** (#2852): a timer such as 22:00 - 06:00
+ends on the morning after the selected day; it used to switch off on the morning of the selected day and stay on the
+next one. **winston 3.19** (#2765): rotated log files no longer stay open and fill the disk. Also from upstream: the
+intended behaviors of the secure mode in `SECURITY.md` and an S7 simulator for tests.
+
 Merged with upstream FUXA (2026-12-29, selective): **device list paginator and sorting** (#2880) — the paginator
 and the column sorting are connected again when the device list is shown. **ADS tag scaling** (#2886) — the
 scale, the deadband and the scale scripts of a tag are applied to ADS values. **ADS reconnect leak** (#2865) —
@@ -218,13 +233,8 @@ client script parameter values are passed as data (not code), the projects API s
 (admin from current store, not username; connection-string credential redaction; free JSON fields removed
 from all device types), and the API rate-limits before body parsing with auth-path normalization and
 compressed request bodies refused.
-Dropped (conflict with fork refactors, to avoid breaking changes): the rest of upstream #2884 (Node-RED WS
-gate/parser differential, socket permission refresh on user change, script console broadcast scoping,
-and some users/runtime admin-store checks) — these touch files heavily
-refactored here and need manual porting; the scheduler overnight-timer fix (#2852, conflicts with the
-refactored scheduler service), the winston bump (#2765, package-lock conflict), the Node-RED install doc
-change (conflicts with the rebranded doc), and upstream build/release commits (the client build is committed
-separately).
+Not taken: the Node-RED install doc change (conflicts with the rebranded doc) and upstream build/release commits (the
+client build is committed separately). The parts left out that day were ported on 2027-01-01 (see the next entry).
 
 Merged with upstream FUXA (2026-12-22): **filter in the alarm settings list** (#2817) — the list of alarms in
 Automate › Alarms has a filter box: it keeps the alarms whose name or device/variable contains what you type,

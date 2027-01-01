@@ -59,7 +59,7 @@ The editor always works on the open project. To edit another project, open it in
 | Editing with live values | Yes | No |
 
 Each running project checks its own alarms, sends its own notifications and runs its own scripts (with its own tags);
-its alarm status and script console output go only to the views of that project. Its schedulers run their slots with
+its alarm status goes only to the views of that project, its script console output only to the administrators among them. Its schedulers run their slots with
 its own tags and actions, and their states go only to its views. Recipes and reports run only for the open project.
 
 The views of a running project send their alarm, script and scheduler requests with `?project=<name>`, so the
